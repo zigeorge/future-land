@@ -147,10 +147,9 @@ func pay_buyback() -> bool:
 	return true
 
 
-## True on the morning after the last day of the story year.
+## True on the morning after the last day of the story year, until an ending has played.
 func is_deadline_reached() -> bool:
-	return get_days_remaining() <= 0 and has_story_flag(&"main_quest_started") \
-		and not has_story_flag(&"ending_complete")
+	return get_days_remaining() <= 0 and not has_story_flag(&"ending_complete")
 
 
 ## 100000 -> "100,000".

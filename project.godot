@@ -32,6 +32,7 @@ DialogueManager="*res://src/autoload/dialogue_manager.gd"
 AudioManager="*res://src/autoload/audio_manager.gd"
 Settings="*res://src/autoload/settings.gd"
 SaveManager="*res://src/autoload/save_manager.gd"
+Leaderboard="*res://src/autoload/leaderboard.gd"
 
 [display]
 

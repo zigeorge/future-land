@@ -36,8 +36,8 @@ func _ready() -> void:
 		# The backdrop already shows the logo; put the buttons over its
 		# "Loading..." bar at the bottom.
 		title_label.hide()
-		panel.offset_top = 100.0
-		panel.offset_bottom = 160.0
+		panel.offset_top = 86.0
+		panel.offset_bottom = 146.0
 
 
 ## Adds a button; disabled buttons are shown greyed out.

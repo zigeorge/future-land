@@ -1,0 +1,4 @@
+{
+  "about": "The web app address of the Google Sheet behind the online leaderboard (tools/leaderboard_sheet.gs). Empty = the leaderboard screen says it isn't set up yet.",
+  "url": ""
+}

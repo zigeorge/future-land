@@ -28,6 +28,12 @@ func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
 
 
+## After a game over there is nothing left to continue.
+func delete_save() -> void:
+	if has_save():
+		DirAccess.remove_absolute(SAVE_PATH)
+
+
 func save_game() -> bool:
 	var data := {"version": SAVE_VERSION}
 	var systems := _saved_systems()

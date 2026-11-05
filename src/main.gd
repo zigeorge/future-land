@@ -25,6 +25,7 @@ var _debug_keys := false
 
 func _ready() -> void:
 	_debug_keys = debug_keys_enabled()
+	Leaderboard.set_test_mode(_debug_keys)
 	EventBus.level_change_requested.connect(change_level)
 	EventBus.shop_requested.connect(open_shop)
 	EventBus.ending_requested.connect(_show_ending)
@@ -80,6 +81,7 @@ func _show_title() -> void:
 	_menu.add_option(&"continue", "Continue", SaveManager.has_save())
 	_menu.add_option(&"new", "New Game")
 	_menu.add_option(&"settings", "Settings")
+	_menu.add_option(&"leaderboard", "Leaderboard")
 	if can_exit():
 		_menu.add_option(&"exit", "Exit Game")
 	match await _choose():
@@ -99,6 +101,7 @@ func _show_pause_menu() -> void:
 	_menu.add_option(&"save", "Save Game")
 	_menu.add_option(&"load", "Load Game", SaveManager.has_save())
 	_menu.add_option(&"settings", "Settings")
+	_menu.add_option(&"leaderboard", "Leaderboard")
 	_menu.add_option(&"title", "Quit to Title")
 	if can_exit():
 		_menu.add_option(&"exit", "Exit Game")
@@ -112,6 +115,7 @@ func _show_pause_menu() -> void:
 			_close_menu()
 			_load()
 		&"title":
+			Leaderboard.send_pending()
 			_show_title()
 		&"exit":
 			_confirm_exit()
@@ -140,17 +144,18 @@ static func can_exit() -> bool:
 	return not OS.has_feature("web")
 
 
-## Waits for a choice in the open menu; Settings opens over it and returns to it.
+## Waits for a choice in the open menu; Settings and the leaderboard open over it
+## and return to it.
 func _choose() -> StringName:
 	while true:
 		_menu.focus_first()
 		var id: StringName = await _menu.chosen
-		if id != &"settings":
+		if id != &"settings" and id != &"leaderboard":
 			return id
-		var settings := SettingsMenu.new()
+		var screen: Control = SettingsMenu.new() if id == &"settings" else LeaderboardMenu.new()
 		_menu.hide()
-		$UI.add_child(settings)
-		await settings.closed
+		$UI.add_child(screen)
+		await Signal(screen, &"closed")
 		_menu.show()
 	return &""
 
@@ -235,7 +240,8 @@ func _end_day() -> void:
 
 # --- Year end -----------------------------------------------------------------
 
-## The morning after the last day: the official comes for the decision.
+## The morning after the last day: the official comes for the decision. Also
+## checked on loading, so quitting and continuing can't dodge it.
 func _check_deadline() -> void:
 	if not GameState.is_deadline_reached():
 		return
@@ -244,6 +250,8 @@ func _check_deadline() -> void:
 	while DialogueManager.is_active():
 		await EventBus.dialogue_finished
 		await get_tree().process_frame
+	if not GameState.is_deadline_reached():
+		return
 	var can_pay := GameState.money >= GameState.BUYBACK_PRICE or GameState.has_story_flag(&"land_repurchase_paid")
 	DialogueManager.start(&"year_end_resolution_farm_saved" if can_pay else &"year_end_resolution_demolition")
 
@@ -251,6 +259,8 @@ func _check_deadline() -> void:
 func _show_ending(kind: String) -> void:
 	var saved := kind == "saved"
 	if not saved:
+		# Game over: the save goes first, so closing the game now can't dodge it.
+		SaveManager.delete_save()
 		# Demolition: the screen fades to red as the robots move in.
 		fade.color = Color(0.35, 0.02, 0.02)
 		EventBus.notification_requested.emit("The demolition robots move in...")
@@ -261,17 +271,23 @@ func _show_ending(kind: String) -> void:
 	fade.color = Color.BLACK
 	_menu = _open_menu("The Farm Endures" if saved else "The Farm Is Demolished", false,
 		"You raised the money and bought back your land. A year ago this was just a place to live; now it's home." if saved
-		else "You couldn't raise enough money in time. The city cleared the land, and your family's farm is gone.")
+		else "You couldn't raise %s g in time. The city cleared the land, and your family's farm is gone. You'll have to start over from the first day." % GameState.format_money(GameState.BUYBACK_PRICE))
 	if saved:
 		_menu.add_option(&"continue", "Keep farming")
+	else:
+		_menu.add_option(&"start_over", "Start Over")
 	_menu.add_option(&"title", "Title screen")
 	_menu.focus_first()
 	if not saved:
 		(_menu.get_node("Dim") as ColorRect).color = Color(0.3, 0.02, 0.02, 0.92)
 	var choice: StringName = await _menu.chosen
+	if saved:
+		SaveManager.save_game()
 	if choice == &"continue":
 		_close_menu()
-		SaveManager.save_game()
+	elif choice == &"start_over":
+		_close_menu()
+		_new_game()
 	else:
 		_show_title()
 
@@ -281,6 +297,7 @@ func _show_ending(kind: String) -> void:
 func _new_game() -> void:
 	GameState.new_game()
 	TimeManager.reset()
+	AudioManager.play_season(TimeManager.season)
 	_load_level(start_level, &"")
 	var screen := AVATAR_SELECT_SCENE.instantiate()
 	$UI.add_child(screen)
@@ -302,6 +319,8 @@ func _load() -> void:
 	var loaded := SaveManager.load_game()
 	AudioManager.play_season(TimeManager.season)
 	EventBus.notification_requested.emit("Game loaded" if loaded else "No save file")
+	if loaded:
+		_check_deadline()
 
 
 ## Saved with the game: the current map and where the player stands.
