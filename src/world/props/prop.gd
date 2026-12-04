@@ -21,6 +21,14 @@ func _ready() -> void:
 	_fit()
 
 
+## Shows another picture at the same height (the width follows its shape).
+func set_texture(texture: Texture2D) -> void:
+	if world_size != Vector2.ZERO:
+		world_size.x = world_size.y * texture.get_width() / texture.get_height()
+	sprite.texture = texture
+	_fit()
+
+
 func _apply_season(season: int) -> void:
 	sprite.texture = seasonal_textures[season]
 	_fit()

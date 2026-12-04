@@ -202,10 +202,10 @@ position = Vector2(696, 318)
 position = Vector2(912, 308)
 
 [node name="SolarPanel" parent="Entities" unique_id=1325879781 instance=ExtResource("10_d5bhp")]
-position = Vector2(1056, 228)
+position = Vector2(1068, 228)
 
 [node name="SolarPanel2" parent="Entities" unique_id=943684338 instance=ExtResource("10_d5bhp")]
-position = Vector2(1086, 228)
+position = Vector2(1098, 228)
 
 [node name="TreePine" parent="Entities" unique_id=2003065443 instance=ExtResource("11_j2obx")]
 position = Vector2(38, 45)

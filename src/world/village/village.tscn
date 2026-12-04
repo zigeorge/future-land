@@ -24,6 +24,15 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/villager_botanist.png" id="vil_villager_botanist"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/villager_little_boy.png" id="vil_villager_little_boy"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/villager_mechanic.png" id="vil_villager_mechanic"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/banker.png" id="bld_banker_sheet"]
+[ext_resource type="PackedScene" path="res://src/world/props/house_bank.tscn" id="bld_house_bank"]
+[ext_resource type="PackedScene" path="res://src/world/props/house_government.tscn" id="bld_house_government"]
+[ext_resource type="PackedScene" path="res://src/world/props/house_villager_teal.tscn" id="bld_house_villager_teal"]
+[ext_resource type="PackedScene" path="res://src/world/props/house_villager_orange.tscn" id="bld_house_villager_orange"]
+[ext_resource type="PackedScene" path="res://src/world/props/house_villager_tall.tscn" id="bld_house_villager_tall"]
+[ext_resource type="PackedScene" path="res://src/world/props/house_villager_porch.tscn" id="bld_house_villager_porch"]
+[ext_resource type="PackedScene" path="res://src/world/props/house_villager_green_modern.tscn" id="bld_house_villager_green_modern"]
+[ext_resource type="PackedScene" path="res://src/world/props/house_villager_rustic.tscn" id="bld_house_villager_rustic"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2cqhi"]
 size = Vector2(16, 64)
@@ -81,7 +90,7 @@ position = Vector2(88, 400)
 [node name="Fence2" parent="Entities" unique_id=2038091080 instance=ExtResource("4_gsbav")]
 position = Vector2(88, 480)
 
-[node name="HouseFarm" parent="Entities" unique_id=1159252712 instance=ExtResource("5_paxek")]
+[node name="HouseChief" parent="Entities" unique_id=1159252712 instance=ExtResource("5_paxek")]
 position = Vector2(560, 344)
 
 [node name="NPC" parent="Entities" unique_id=1630605801 instance=ExtResource("6_8w0ef")]
@@ -495,12 +504,12 @@ wanders = true
 wander_area = Rect2(700, 480, 160, 70)
 
 [node name="VillagerTeacher" parent="Entities" instance=ExtResource("6_8w0ef")]
-position = Vector2(820, 260)
+position = Vector2(820, 280)
 npc_name = "Teacher"
 greetings = PackedStringArray("Good day!", "The children love visiting farms.", "Learning never stops.")
 walk_sheet = ExtResource("vil_villager_teacher")
 wanders = true
-wander_area = Rect2(700, 170, 300, 160)
+wander_area = Rect2(700, 232, 300, 90)
 
 [node name="VillagerGardener" parent="Entities" instance=ExtResource("6_8w0ef")]
 position = Vector2(300, 500)
@@ -511,12 +520,12 @@ wanders = true
 wander_area = Rect2(120, 470, 320, 60)
 
 [node name="VillagerBotanist" parent="Entities" instance=ExtResource("6_8w0ef")]
-position = Vector2(260, 680)
+position = Vector2(260, 650)
 npc_name = "Botanist"
 greetings = PackedStringArray("These plants are fascinating.", "Seen any rare flowers?", "Hi there!")
 walk_sheet = ExtResource("vil_villager_botanist")
 wanders = true
-wander_area = Rect2(110, 630, 360, 120)
+wander_area = Rect2(110, 610, 380, 80)
 
 [node name="VillagerLittleBoy" parent="Entities" instance=ExtResource("6_8w0ef")]
 position = Vector2(800, 740)
@@ -533,6 +542,36 @@ greetings = PackedStringArray("Need anything fixed?", "Those solar panels look g
 walk_sheet = ExtResource("vil_villager_mechanic")
 wanders = true
 wander_area = Rect2(900, 600, 110, 110)
+
+[node name="HouseBank" parent="Entities" instance=ExtResource("bld_house_bank")]
+position = Vector2(705, 318)
+
+[node name="HouseGovernment" parent="Entities" instance=ExtResource("bld_house_government")]
+position = Vector2(410, 318)
+
+[node name="HouseTeal" parent="Entities" instance=ExtResource("bld_house_villager_teal")]
+position = Vector2(200, 215)
+
+[node name="HouseOrange" parent="Entities" instance=ExtResource("bld_house_villager_orange")]
+position = Vector2(830, 215)
+
+[node name="HouseTall" parent="Entities" instance=ExtResource("bld_house_villager_tall")]
+position = Vector2(950, 215)
+
+[node name="HousePorch" parent="Entities" instance=ExtResource("bld_house_villager_porch")]
+position = Vector2(200, 770)
+
+[node name="HouseGreen" parent="Entities" instance=ExtResource("bld_house_villager_green_modern")]
+position = Vector2(330, 770)
+
+[node name="HouseRustic" parent="Entities" instance=ExtResource("bld_house_villager_rustic")]
+position = Vector2(460, 770)
+
+[node name="Banker" parent="Entities" instance=ExtResource("6_8w0ef")]
+position = Vector2(740, 338)
+npc_name = "Banker"
+greetings = PackedStringArray("Welcome to the bank.", "Your savings are safe with us.", "Good day to you.")
+walk_sheet = ExtResource("bld_banker_sheet")
 
 [node name="Warps" type="Node2D" parent="." unique_id=279517045]
 

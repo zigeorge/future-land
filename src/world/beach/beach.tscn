@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://src/world/forage_spawner.gd" id="10_1v7vd"]
 [ext_resource type="Script" path="res://src/components/level_warp.gd" id="11_wbf33"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/villager_boy_backpack.png" id="vil_villager_boy_backpack"]
+[ext_resource type="PackedScene" path="res://src/world/props/house_pub.tscn" id="bld_house_pub"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qjgwq"]
 size = Vector2(16, 80)
@@ -153,7 +154,7 @@ walk_sheet = ExtResource("9_708dv")
 y_sort_enabled = true
 script = ExtResource("10_1v7vd")
 count = 10
-area = Rect2i(2, 5, 56, 24)
+area = Rect2i(13, 5, 45, 24)
 
 [node name="VillagerBoyBackpack" parent="Entities" instance=ExtResource("8_j44ul")]
 position = Vector2(640, 320)
@@ -162,6 +163,9 @@ greetings = PackedStringArray("Race you to the water!", "I found a shell!", "Hi,
 walk_sheet = ExtResource("vil_villager_boy_backpack")
 wanders = true
 wander_area = Rect2(480, 220, 400, 220)
+
+[node name="HousePub" parent="Entities" instance=ExtResource("bld_house_pub")]
+position = Vector2(140, 120)
 
 [node name="Warps" type="Node2D" parent="." unique_id=1746260309]
 
