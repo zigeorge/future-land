@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_avatar")
 id = &"avatar_1"
-display_name = "Farmer"
+display_name = "Builder"
 sheet = ExtResource("2_sheet")
 row_down = 0
 row_up = 1

@@ -13,7 +13,8 @@ const NPC_NAMES_PATH := "res://data/npcs.json"
 static var _npc_names: Dictionary = {}
 
 ## Order shown on the avatar selection screen.
-const AVATAR_IDS: Array[StringName] = [&"avatar_1", &"avatar_2", &"avatar_3", &"avatar_4"]
+## avatar_2 (the old hard-hat Builder) is gone; avatar_1 is the Builder now.
+const AVATAR_IDS: Array[StringName] = [&"avatar_1", &"avatar_3", &"avatar_4"]
 
 
 static func get_item(id: StringName) -> ItemData:
@@ -24,7 +25,10 @@ static func get_crop(id: StringName) -> CropData:
 	return _load(CROPS_DIR, id) as CropData
 
 
+## Unknown looks (a save from before a look was removed) get the first one.
 static func get_avatar(id: StringName) -> AvatarData:
+	if id not in AVATAR_IDS:
+		id = AVATAR_IDS[0]
 	return _load(AVATARS_DIR, id) as AvatarData
 
 
