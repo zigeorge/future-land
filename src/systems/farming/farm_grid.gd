@@ -42,6 +42,7 @@ const DEBRIS_ART := {
 const SOIL_CELLS := 3
 ## How much debris a new farm starts with (Zheng: scattered randomly).
 const DEBRIS_COUNTS := {"weed": 70, "stone": 35, "branch": 35}
+const DEBRIS_FIELD_CELLS := 2000.0
 ## No debris this close (in tiles) to the farmhouse door.
 const CLEAR_AROUND_DOOR := 5
 ## Debris the player can't walk through (weeds stay passable).
@@ -106,6 +107,8 @@ func can_till(cell: Vector2i) -> bool:
 	for layer in _blocking_layers:
 		if layer.get_cell_source_id(cell) != -1:
 			return false
+	if _ground(cell) not in [-1, Terrain.Ground.GRASS, Terrain.Ground.FOREST]:
+		return false
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = to_global((Vector2(cell) + Vector2(0.5, 0.5)) * CELL_SIZE)
 	query.collision_mask = OBSTACLE_MASK
@@ -130,6 +133,13 @@ func till_problem(cell: Vector2i) -> String:
 			return "You can't dig up the path"
 		if source != -1:
 			return "You can't till water"
+	match _ground(cell):
+		Terrain.Ground.DIRT, Terrain.Ground.PAVING, Terrain.Ground.BRIDGE, Terrain.Ground.PIER:
+			return "You can't dig up the path"
+		Terrain.Ground.WATER, Terrain.Ground.DEEP:
+			return "You can't till water"
+		Terrain.Ground.SAND:
+			return "Nothing grows in sand"
 	if not can_till(cell):
 		return "Something is in the way"
 	return ""
@@ -230,6 +240,11 @@ func _clear(item: ItemData, cell: Vector2i) -> bool:
 	return cleared > 0
 
 
+## The painted ground type under `cell` (-1 = the map has no ground map).
+func _ground(cell: Vector2i) -> int:
+	return Terrain.ground_at(get_parent(), to_global((Vector2(cell) + Vector2(0.5, 0.5)) * CELL_SIZE))
+
+
 func _scatter_debris() -> void:
 	var farm := GameState.farm
 	var rng := RandomNumberGenerator.new()
@@ -242,8 +257,10 @@ func _scatter_debris() -> void:
 			var cell := Vector2i(x, y)
 			if (cell - door_cell).length() > CLEAR_AROUND_DOOR and can_till(cell) and not _touches_obstacle(cell):
 				free_cells.append(cell)
+	# The counts are for a field of DEBRIS_FIELD_CELLS; smaller fields get fewer.
+	var share := minf(1.0, float(area.get_area()) / DEBRIS_FIELD_CELLS)
 	for kind: String in DEBRIS_COUNTS:
-		for i in DEBRIS_COUNTS[kind]:
+		for i in maxi(3, roundi(DEBRIS_COUNTS[kind] * share)):
 			if free_cells.is_empty():
 				break
 			var cell: Vector2i = free_cells.pop_at(rng.randi() % free_cells.size())

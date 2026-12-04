@@ -18,6 +18,9 @@ static var _fish: Array[ItemData] = []
 
 
 static func is_water(level: Node, world_position: Vector2) -> bool:
+	var kind := Terrain.ground_at(level, world_position)
+	if kind != -1:
+		return kind in Terrain.WATER_TYPES
 	var ground := level.get_node_or_null("GroundTiles") as TileMapLayer if level else null
 	if ground == null:
 		return false

@@ -24,6 +24,8 @@ const EVERGREEN_PREFIX := "tree_pine"
 
 static var _material: ShaderMaterial
 static var _evergreen: ShaderMaterial
+## Other materials with the same tint / amount parameters (the ground).
+static var _others: Array[ShaderMaterial] = []
 
 
 ## The material every seasonal layer and leafy tree shares.
@@ -39,8 +41,19 @@ static func get_evergreen_material() -> ShaderMaterial:
 	return _evergreen
 
 
+## Keeps `material` (with tint and amount parameters) in step with the season.
+static func register(material: ShaderMaterial) -> void:
+	_others.assign(_others.filter(func(m: ShaderMaterial) -> bool: return is_instance_valid(m)))
+	_others.append(material)
+	material.set_shader_parameter("tint", get_material().get_shader_parameter("tint"))
+	material.set_shader_parameter("amount", get_material().get_shader_parameter("amount"))
+
+
 static func set_season(season: int) -> void:
 	var tint := TINTS[season]
+	for other in _others:
+		other.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))
+		other.set_shader_parameter("amount", AMOUNTS[season])
 	for pair in [[get_material(), AMOUNTS], [get_evergreen_material(), EVERGREEN_AMOUNTS]]:
 		var material: ShaderMaterial = pair[0]
 		material.set_shader_parameter("tint", Vector3(tint.r, tint.g, tint.b))

@@ -19,6 +19,8 @@ const WALK_SPEED := 35.0
 const BUBBLE_SECONDS := 3.0
 ## Names show when the player is this close (world units, 16 per tile).
 const NAME_DISTANCE := 96.0
+## auto_talk waits until the player is this close (the world is one big map).
+const AUTO_TALK_DISTANCE := 200.0
 
 ## Role, as in the dialogue sheet ("Village Chief"); the name shown above the
 ## NPC comes from data/npcs.json ("Arthur"), or is the role itself.
@@ -61,6 +63,7 @@ var _target: Variant = null  # where a villager is walking (Vector2)
 var _rest := 0.0             # seconds left standing still
 var _stuck := 0.0
 var _bubble: Label
+var _auto_talk_waiting := false
 
 @onready var name_label: Label = $NameLabel
 @onready var interactable: Interactable = $Interactable
@@ -107,7 +110,11 @@ func _physics_process(delta: float) -> void:
 		return
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player:
-		name_label.visible = global_position.distance_to(player.global_position) < NAME_DISTANCE and _bubble == null
+		var distance := global_position.distance_to(player.global_position)
+		name_label.visible = distance < NAME_DISTANCE and _bubble == null
+		if _auto_talk_waiting and distance < AUTO_TALK_DISTANCE:
+			_auto_talk_waiting = false
+			_try_auto_talk()
 	var move := Vector2.ZERO
 	if wanders and not DialogueManager.is_active():
 		move = _wander(delta)
@@ -198,6 +205,10 @@ func _try_auto_talk() -> void:
 	if not auto_talk or not _present or GameState.avatar_id == &"":
 		return
 	if done_flag != &"" and GameState.has_story_flag(done_flag):
+		return
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player == null or global_position.distance_to(player.global_position) >= AUTO_TALK_DISTANCE:
+		_auto_talk_waiting = true  # talk when the player comes near
 		return
 	await get_tree().create_timer(AUTO_TALK_DELAY).timeout
 	if is_inside_tree() and _present and not DialogueManager.is_active():

@@ -9,7 +9,7 @@ const MENU_SCENE := preload("res://src/ui/menus/game_menu.tscn")
 const BACKPACK_SCENE := preload("res://src/ui/inventory/backpack.tscn")
 const SHOP_SCENE := preload("res://src/ui/shop/shop.tscn")
 
-@export_file("*.tscn") var start_level := "res://src/world/farm/farm.tscn"
+@export_file("*.tscn") var start_level := "res://src/world/world.tscn"
 
 var _level: Level
 var _level_path := ""
@@ -266,11 +266,12 @@ func get_save_data() -> Dictionary:
 
 func load_save_data(data: Dictionary) -> void:
 	var path := str(data.get("level", start_level))
-	if not ResourceLoader.exists(path):
-		path = start_level
+	var same_map := ResourceLoader.exists(path)
+	if not same_map:
+		path = start_level  # a save from before the maps were joined: start at home
 	_load_level(path, &"")
 	var player := get_tree().get_first_node_in_group("player") as Player
-	if player and data.has("x"):
+	if player and data.has("x") and same_map:
 		player.teleport(Vector2(float(data["x"]), float(data["y"])))
 
 
