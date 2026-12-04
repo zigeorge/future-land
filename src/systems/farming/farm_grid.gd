@@ -155,11 +155,14 @@ func try_harvest(cell: Vector2i) -> bool:
 		return _pick_up_sprinkler(cell)
 	if not area.has_point(cell) or not GameState.farm.can_harvest(cell):
 		return false
+	# A full backpack leaves the crop in the ground, to pick when there's room.
+	var ripe := Registry.get_crop(GameState.farm.get_tile(cell).crop_id)
+	if GameState.inventory.room_for(ripe.harvest_item) < ripe.harvest_amount:
+		EventBus.notification_requested.emit("Backpack full! Make room to harvest.")
+		AudioManager.play_ui(&"error")
+		return true
 	var crop := GameState.farm.harvest(cell)
-	var leftover := GameState.inventory.add_item(crop.harvest_item, crop.harvest_amount)
-	if leftover > 0:
-		# TODO(gameplay): drop leftover items on the ground instead.
-		EventBus.notification_requested.emit("Inventory full!")
+	GameState.inventory.add_item(crop.harvest_item, crop.harvest_amount)
 	EventBus.crop_harvested.emit(cell, crop.id)
 	return true
 

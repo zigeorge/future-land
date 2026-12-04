@@ -28,6 +28,19 @@ func get_item_at(index: int) -> ItemData:
 	return slots[index].item
 
 
+## How many of `item` would fit (in its stacks and the empty slots).
+func room_for(item: ItemData) -> int:
+	if item == null:
+		return 0
+	var room := 0
+	for slot in slots:
+		if slot.is_empty():
+			room += item.max_stack
+		elif slot.item.id == item.id:
+			room += item.max_stack - slot.count
+	return room
+
+
 ## Adds items, stacking where possible. Returns how many did NOT fit.
 func add_item(item: ItemData, amount := 1) -> int:
 	if item == null or amount <= 0:
