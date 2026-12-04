@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://src/components/dialogue_spot.gd" id="1_spot"]
 [ext_resource type="Script" path="res://src/world/props/prop.gd" id="2_prop"]
-[ext_resource type="Texture2D" path="res://assets/art/environment/sign.png" id="3_sign"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/hd/wooden_sign.png" id="3_sign"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_post"]
 size = Vector2(4, 4)
@@ -13,7 +13,7 @@ size = Vector2(20, 16)
 [node name="Sign" type="StaticBody2D"]
 collision_mask = 0
 script = ExtResource("2_prop")
-world_size = Vector2(16, 16)
+world_size = Vector2(17, 20)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("3_sign")

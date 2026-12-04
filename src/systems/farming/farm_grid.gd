@@ -33,9 +33,13 @@ const CURSOR_COLOR := Color(1, 1, 1, 0.6)
 @export var wet_soil_texture: Texture2D
 
 const SPRINKLER_ICON := preload("res://assets/art/items/sprinkler.png")
-const WEED_SHEET := preload("res://assets/art/tilesets/environment/grass_tufts.png")
-const BRANCH_SHEET := preload("res://assets/art/environment/beach/driftwood.png")
-const STONE := preload("res://assets/art/environment/rock_small.png")
+const DEBRIS_ART := {
+	"weed": preload("res://assets/art/environment/hd/weed.png"),
+	"branch": preload("res://assets/art/environment/hd/branch.png"),
+	"stone": preload("res://assets/art/environment/hd/stone.png"),
+}
+## Soil textures repeat every this many cells (they're seamless).
+const SOIL_CELLS := 3
 ## How much debris a new farm starts with (Zheng: scattered randomly).
 const DEBRIS_COUNTS := {"weed": 70, "stone": 35, "branch": 35}
 ## No debris this close (in tiles) to the farmhouse door.
@@ -44,7 +48,6 @@ const CLEAR_AROUND_DOOR := 5
 const SOLID_DEBRIS := ["stone", "branch"]
 const SOLID_DEBRIS_SIZE := 12.0
 
-var _debris_art: Dictionary = {}  # "kind:variant" -> Texture2D, built in _ready
 ## Colliders for solid debris, on the "world" layer.
 var _debris_body := StaticBody2D.new()
 var _debris_shapes: Dictionary = {}  # Vector2i -> CollisionShape2D
@@ -69,10 +72,6 @@ func _ready() -> void:
 	add_child(_debris_body)
 	EventBus.farm_changed.connect(func(_cell: Vector2i) -> void: _refresh())
 	EventBus.game_loaded.connect(_refresh)
-	for i in 4:
-		_debris_art["weed:%d" % i] = _atlas(WEED_SHEET, Vector2i(i, 0))
-		_debris_art["branch:%d" % i] = _atlas(BRANCH_SHEET, Vector2i(i, 0))
-		_debris_art["stone:%d" % i] = STONE
 	_refresh()
 	if not GameState.farm.debris_generated:
 		# Wait a physics frame so buildings and trees can be detected.
@@ -284,13 +283,6 @@ func _touches_obstacle(cell: Vector2i) -> bool:
 	return not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
-static func _atlas(sheet: Texture2D, cell: Vector2i) -> AtlasTexture:
-	var atlas := AtlasTexture.new()
-	atlas.atlas = sheet
-	atlas.region = Rect2(cell * 128, Vector2(128, 128))
-	return atlas
-
-
 func _place_sprinkler(item: ItemData, cell: Vector2i) -> bool:
 	if not can_till(cell):
 		EventBus.notification_requested.emit("Place sprinklers on open grass next to your crops")
@@ -346,17 +338,18 @@ func _draw() -> void:
 		var rect := Rect2(cell * CELL_SIZE, Vector2.ONE * CELL_SIZE)
 		var soil_texture := wet_soil_texture if tile.watered else dry_soil_texture
 		if soil_texture:
-			draw_texture_rect(soil_texture, rect, false)
+			var part := soil_texture.get_size() / SOIL_CELLS
+			var corner := Vector2(posmod(cell.x, SOIL_CELLS), posmod(cell.y, SOIL_CELLS)) * part
+			draw_texture_rect_region(soil_texture, rect, Rect2(corner, part))
 		else:
 			draw_rect(rect, WET_SOIL_COLOR if tile.watered else SOIL_COLOR)
 		if tile.has_crop():
 			_draw_crop(tile, rect)
 	for cell: Vector2i in GameState.farm.debris:
 		var kind: String = GameState.farm.debris[cell]
-		var texture: Texture2D = _debris_art.get("%s:%d" % [kind, posmod(cell.x * 7 + cell.y * 3, 4)])
+		var texture: Texture2D = DEBRIS_ART.get(kind)
 		if texture:
-			var inset := 1.0 if kind == "stone" else 0.0
-			draw_texture_rect(texture, Rect2(cell * CELL_SIZE, Vector2.ONE * CELL_SIZE).grow(-inset), false)
+			_draw_debris(texture, cell, kind)
 	for cell: Vector2i in GameState.farm.sprinklers:
 		draw_texture_rect(SPRINKLER_ICON, Rect2(cell * CELL_SIZE, Vector2.ONE * CELL_SIZE), false)
 	if _cursor_cell != Vector2i.MAX:
@@ -373,6 +366,19 @@ func _refresh() -> void:
 			if crop and crop.get_stage_count() > 0:
 				texture_filter = Art.filter_for(crop.get_stage_texture(0), CELL_SIZE)
 	queue_redraw()
+
+
+## One piece of debris, sitting on the bottom of its cell; every other cell
+## is mirrored so a field of weeds doesn't look stamped.
+func _draw_debris(texture: Texture2D, cell: Vector2i, kind: String) -> void:
+	var fill := 0.8 if kind == "stone" else 0.95
+	var size := texture.get_size() * (CELL_SIZE * fill / maxf(texture.get_width(), texture.get_height()))
+	var bottom := Vector2(cell * CELL_SIZE) + Vector2(CELL_SIZE / 2.0, CELL_SIZE - 1.0)
+	var rect := Rect2(bottom - Vector2(size.x / 2.0, size.y), size)
+	if posmod(cell.x * 7 + cell.y * 3, 2) == 1:
+		rect.position.x += rect.size.x
+		rect.size.x = -rect.size.x
+	draw_texture_rect(texture, rect, false)
 
 
 func _draw_crop(tile: FarmState.FarmTile, rect: Rect2) -> void:

@@ -194,6 +194,15 @@ func _cast(rod: ItemData) -> void:
 		EventBus.notification_requested.emit("You caught a %s! (sells for %d g)" % [fish.display_name, fish.sell_price])
 
 
+## Turns to look at `point` (e.g. someone who's talking to the player).
+func face_towards(point: Vector2) -> void:
+	if point.distance_to(global_position) < 0.5:
+		return
+	facing = _to_cardinal(point - global_position)
+	interact_area.position = facing * INTERACT_REACH
+	_update_animation(false)
+
+
 func _get_farm_grid() -> FarmGrid:
 	return get_tree().get_first_node_in_group(FarmGrid.GROUP) as FarmGrid
 

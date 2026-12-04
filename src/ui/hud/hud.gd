@@ -4,6 +4,9 @@ extends Control
 ## Restyle freely in hud.tscn; the script only needs the %UniqueName nodes.
 
 const MESSAGE_SECONDS := 2.0
+## The theme's pixel font draws 5 like an S (500 reads as 800), so the
+## numbers that matter use a font with a clear 5.
+const NUMBER_FONT := preload("res://assets/fonts/Silkscreen-Regular.ttf")
 
 var _slots: Array[ItemSlot] = []
 var _message_tween: Tween
@@ -21,6 +24,8 @@ var _message_tween: Tween
 
 
 func _ready() -> void:
+	for label: Label in [clock_label, money_label, deadline_label, goal_label]:
+		label.add_theme_font_override(&"font", NUMBER_FONT)
 	_build_hotbar()
 	message_label.modulate.a = 0.0
 	EventBus.time_ticked.connect(func(_d: int, _h: int, _m: int) -> void: _update_time())

@@ -16,6 +16,14 @@
 [ext_resource type="PackedScene" path="res://src/world/props/tree_maple.tscn" id="15_uwqdo"]
 [ext_resource type="PackedScene" path="res://src/world/props/house_workshop.tscn" id="16_0fufc"]
 [ext_resource type="Script" path="res://src/components/level_warp.gd" id="16_xd1il"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/villager_granny.png" id="vil_villager_granny"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/villager_baker.png" id="vil_villager_baker"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/villager_girl_pigtail.png" id="vil_villager_girl_pigtail"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/villager_teacher.png" id="vil_villager_teacher"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/villager_gardener.png" id="vil_villager_gardener"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/villager_botanist.png" id="vil_villager_botanist"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/villager_little_boy.png" id="vil_villager_little_boy"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/villager_mechanic.png" id="vil_villager_mechanic"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2cqhi"]
 size = Vector2(16, 64)
@@ -82,7 +90,7 @@ npc_name = "Village Chief"
 dialogue_id = &"village_introduction"
 done_flag = &"village_introduction_complete"
 repeat_dialogue_id = &"chief_repeat"
-sprite_texture = ExtResource("7_e3wba")
+walk_sheet = ExtResource("7_e3wba")
 
 [node name="HouseShop" parent="Entities" unique_id=1803012030 instance=ExtResource("8_why8s")]
 position = Vector2(816, 432)
@@ -93,7 +101,7 @@ npc_name = "Merchant"
 dialogue_id = &"merchant_introduction"
 done_flag = &"merchant_introduction_complete"
 repeat_dialogue_id = &"repeatable_shop_greeting_merchant"
-sprite_texture = ExtResource("9_rbsni")
+walk_sheet = ExtResource("9_rbsni")
 
 [node name="Scarecrow" parent="Entities" unique_id=1009290082 instance=ExtResource("11_3736o")]
 position = Vector2(912, 672)
@@ -103,7 +111,7 @@ position = Vector2(880, 696)
 npc_name = "Technological Inventor"
 dialogue_id = &"repeatable_shop_greeting_technological_inventor"
 requires_flag = &"inventor_deal_accepted"
-sprite_texture = ExtResource("12_a0ed5")
+walk_sheet = ExtResource("12_a0ed5")
 
 [node name="Fence3" parent="Entities" unique_id=433643388 instance=ExtResource("4_gsbav")]
 position = Vector2(1048, 432)
@@ -461,6 +469,70 @@ position = Vector2(344, 320)
 
 [node name="Workshop" parent="Entities" unique_id=1475848363 instance=ExtResource("16_0fufc")]
 position = Vector2(864, 654)
+
+[node name="VillagerGranny" parent="Entities" instance=ExtResource("6_8w0ef")]
+position = Vector2(560, 440)
+npc_name = "Granny"
+greetings = PackedStringArray("Good morning, dear!", "Mind you eat your vegetables.", "Lovely weather for a stroll.")
+walk_sheet = ExtResource("vil_villager_granny")
+wanders = true
+wander_area = Rect2(470, 370, 190, 130)
+
+[node name="VillagerBaker" parent="Entities" instance=ExtResource("6_8w0ef")]
+position = Vector2(620, 380)
+npc_name = "Baker"
+greetings = PackedStringArray("Fresh bread tomorrow!", "Got any wheat for me?", "Morning, neighbour!")
+walk_sheet = ExtResource("vil_villager_baker")
+wanders = true
+wander_area = Rect2(470, 370, 190, 130)
+
+[node name="VillagerGirlPigtail" parent="Entities" instance=ExtResource("6_8w0ef")]
+position = Vector2(760, 500)
+npc_name = "Kid"
+greetings = PackedStringArray("Hello!", "Do you have a chicken?", "I like your hat!")
+walk_sheet = ExtResource("vil_villager_girl_pigtail")
+wanders = true
+wander_area = Rect2(700, 480, 160, 70)
+
+[node name="VillagerTeacher" parent="Entities" instance=ExtResource("6_8w0ef")]
+position = Vector2(820, 260)
+npc_name = "Teacher"
+greetings = PackedStringArray("Good day!", "The children love visiting farms.", "Learning never stops.")
+walk_sheet = ExtResource("vil_villager_teacher")
+wanders = true
+wander_area = Rect2(700, 170, 300, 160)
+
+[node name="VillagerGardener" parent="Entities" instance=ExtResource("6_8w0ef")]
+position = Vector2(300, 500)
+npc_name = "Gardener"
+greetings = PackedStringArray("Healthy soil, healthy crops.", "Water them every day!", "Morning!")
+walk_sheet = ExtResource("vil_villager_gardener")
+wanders = true
+wander_area = Rect2(120, 470, 320, 60)
+
+[node name="VillagerBotanist" parent="Entities" instance=ExtResource("6_8w0ef")]
+position = Vector2(260, 680)
+npc_name = "Botanist"
+greetings = PackedStringArray("These plants are fascinating.", "Seen any rare flowers?", "Hi there!")
+walk_sheet = ExtResource("vil_villager_botanist")
+wanders = true
+wander_area = Rect2(110, 630, 360, 120)
+
+[node name="VillagerLittleBoy" parent="Entities" instance=ExtResource("6_8w0ef")]
+position = Vector2(800, 740)
+npc_name = "Kid"
+greetings = PackedStringArray("Beep boop!", "Hi!", "Wanna play?")
+walk_sheet = ExtResource("vil_villager_little_boy")
+wanders = true
+wander_area = Rect2(700, 700, 300, 60)
+
+[node name="VillagerMechanic" parent="Entities" instance=ExtResource("6_8w0ef")]
+position = Vector2(960, 680)
+npc_name = "Mechanic"
+greetings = PackedStringArray("Need anything fixed?", "Those solar panels look good.", "Morning, farmer!")
+walk_sheet = ExtResource("vil_villager_mechanic")
+wanders = true
+wander_area = Rect2(900, 600, 110, 110)
 
 [node name="Warps" type="Node2D" parent="." unique_id=279517045]
 

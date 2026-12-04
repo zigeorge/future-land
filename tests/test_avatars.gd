@@ -39,7 +39,8 @@ func test_rebuilt_front_walk_alternates_feet() -> void:
 
 
 func test_side_walk_alternates_stride_and_standing() -> void:
-	var avatar := Registry.get_avatar(&"avatar_1")
+	var avatar := Registry.get_avatar(&"avatar_1").duplicate() as AvatarData
+	avatar.side_walk_with_passing = true
 	var frames := avatar.build_sprite_frames()
 	var idle := frames.get_frame_texture("idle_left", 0) as AtlasTexture
 	assert_eq(frames.get_frame_count("walk_left"), 4)

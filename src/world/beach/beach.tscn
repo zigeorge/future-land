@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/fisherman.png" id="9_708dv"]
 [ext_resource type="Script" path="res://src/world/forage_spawner.gd" id="10_1v7vd"]
 [ext_resource type="Script" path="res://src/components/level_warp.gd" id="11_wbf33"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/villager_boy_backpack.png" id="vil_villager_boy_backpack"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qjgwq"]
 size = Vector2(16, 80)
@@ -146,13 +147,21 @@ dialogue_id = &"beach_encounter"
 done_flag = &"fisherman_introduction_complete"
 repeat_dialogue_id = &"repeatable_shop_greeting_fisherman"
 appear_from_day = 7
-sprite_texture = ExtResource("9_708dv")
+walk_sheet = ExtResource("9_708dv")
 
 [node name="Finds" type="Node2D" parent="Entities" unique_id=750146539]
 y_sort_enabled = true
 script = ExtResource("10_1v7vd")
 count = 10
 area = Rect2i(2, 5, 56, 24)
+
+[node name="VillagerBoyBackpack" parent="Entities" instance=ExtResource("8_j44ul")]
+position = Vector2(640, 320)
+npc_name = "Kid"
+greetings = PackedStringArray("Race you to the water!", "I found a shell!", "Hi, farmer!")
+walk_sheet = ExtResource("vil_villager_boy_backpack")
+wanders = true
+wander_area = Rect2(480, 220, 400, 220)
 
 [node name="Warps" type="Node2D" parent="." unique_id=1746260309]
 

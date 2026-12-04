@@ -1,20 +1,27 @@
 class_name NPC
-extends StaticBody2D
-## A villager the player can talk to. Everything is set per instance in the
+extends CharacterBody2D
+## Someone the player can talk to. Everything is set per instance in the
 ## level's Inspector; the conversations live in data/dialogue/.
 ##
 ## Conversation choice: dialogue_id plays until its done_flag is set (the flag
-## is set by the dialogue file itself), then repeat_dialogue_id plays.
+## is set by the dialogue file itself), then repeat_dialogue_id plays. With no
+## conversation, the NPC just says one of `greetings` in a speech bubble.
 ## Presence: the NPC is only in the level from appear_from_day, while
 ## requires_flag is set and until hidden_by_flag is set. Changes wait until
 ## any running conversation has ended.
+## Villagers (`wanders`) walk between random spots in `wander_area` and stop
+## to greet the player.
 
 ## Size of an NPC in the world; the art may be any multiple of it (see Art).
 const WORLD_FRAME_SIZE := Vector2(16, 32)
 const AUTO_TALK_DELAY := 0.6
+const WALK_SPEED := 35.0
+const BUBBLE_SECONDS := 3.0
+## Names show when the player is this close (world units, 16 per tile).
+const NAME_DISTANCE := 96.0
 
 ## Role, as in the dialogue sheet ("Village Chief"); the name shown above the
-## NPC comes from data/npcs.json ("Arthur").
+## NPC comes from data/npcs.json ("Arthur"), or is the role itself.
 @export var npc_name := "Villager"
 
 @export_group("Dialogue")
@@ -26,6 +33,8 @@ const AUTO_TALK_DELAY := 0.6
 @export var repeat_dialogue_id: StringName
 ## Start the first conversation by itself when the player arrives.
 @export var auto_talk := false
+## Said in a bubble when there's no conversation to play.
+@export var greetings: PackedStringArray = []
 
 @export_group("Presence")
 @export var appear_from_day := 1
@@ -33,14 +42,25 @@ const AUTO_TALK_DELAY := 0.6
 @export var hidden_by_flag: StringName
 
 @export_group("Sprite")
-## Either a SpriteFrames (plays "idle_down", else the first animation)...
+## A player-style sheet (5 columns: idle, walk 1-4; rows down, up, left, right)...
+@export var walk_sheet: Texture2D
+## ...or a SpriteFrames (plays "idle_down", else the first animation)...
 @export var sprite_frames: SpriteFrames
-## ...or a horizontal strip of idle frames, each twice as tall as wide
-## (16x32 pixel art or 128x256 HD), e.g. assets/art/characters/banker.png.
+## ...or a horizontal strip of idle frames, each twice as tall as wide.
 @export var sprite_texture: Texture2D
 @export var idle_fps := 2.0
 
+@export_group("Walking")
+@export var wanders := false
+## Where a villager may walk, in the level's coordinates.
+@export var wander_area := Rect2()
+
+var facing := Vector2.DOWN
 var _present := true
+var _target: Variant = null  # where a villager is walking (Vector2)
+var _rest := 0.0             # seconds left standing still
+var _stuck := 0.0
+var _bubble: Label
 
 @onready var name_label: Label = $NameLabel
 @onready var interactable: Interactable = $Interactable
@@ -50,8 +70,10 @@ var _present := true
 
 
 func _ready() -> void:
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	name_label.text = Registry.get_npc_name(npc_name)
 	_setup_sprite()
+	_rest = randf_range(0.0, 3.0)
 	interactable.interacted.connect(_on_interacted)
 	EventBus.day_started.connect(func(_d: int, _s: int, _y: int) -> void: _refresh_presence())
 	EventBus.story_flag_changed.connect(func(_f: StringName, _v: Variant) -> void: _refresh_presence())
@@ -80,10 +102,82 @@ func get_current_dialogue() -> StringName:
 	return repeat_dialogue_id
 
 
-func _on_interacted(_player: Node) -> void:
+func _physics_process(delta: float) -> void:
+	if not _present:
+		return
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player:
+		name_label.visible = global_position.distance_to(player.global_position) < NAME_DISTANCE and _bubble == null
+	var move := Vector2.ZERO
+	if wanders and not DialogueManager.is_active():
+		move = _wander(delta)
+	velocity = move * WALK_SPEED
+	move_and_slide()
+	if move != Vector2.ZERO:
+		facing = Player._to_cardinal(move)
+		if get_real_velocity().length() < WALK_SPEED * 0.3:
+			_stuck += delta
+	_animate(move != Vector2.ZERO)
+
+
+## Which way to walk now (zero = standing).
+func _wander(delta: float) -> Vector2:
+	if _rest > 0.0:
+		_rest -= delta
+		return Vector2.ZERO
+	if not wander_area.has_area():
+		return Vector2.ZERO
+	if _target == null:
+		_target = Vector2(randf_range(wander_area.position.x, wander_area.end.x), randf_range(wander_area.position.y, wander_area.end.y))
+		_stuck = 0.0
+	var to: Vector2 = _target - global_position
+	if to.length() < 2.0 or _stuck > 1.5:
+		_target = null
+		_rest = randf_range(2.0, 6.0)
+		return Vector2.ZERO
+	return to.normalized()
+
+
+func _on_interacted(player: Node) -> void:
 	var dialogue := get_current_dialogue()
 	if dialogue != &"":
+		_turn_to(player as Node2D)
 		DialogueManager.start(dialogue)
+	elif not greetings.is_empty():
+		_greet(player as Node2D)
+
+
+## Stops, turns to the player and says hello in a bubble.
+func _greet(player: Node2D) -> void:
+	_rest = maxf(_rest, BUBBLE_SECONDS)
+	_turn_to(player)
+	if _bubble:
+		_bubble.queue_free()
+	_bubble = Label.new()
+	_bubble.text = greetings[randi() % greetings.size()]
+	_bubble.add_theme_font_size_override("font_size", 8)
+	_bubble.add_theme_constant_override("outline_size", 3)
+	_bubble.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	_bubble.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_bubble.size = Vector2(160, 11)
+	_bubble.position = Vector2(-80, -46)
+	_bubble.z_index = 10
+	add_child(_bubble)
+	name_label.visible = false
+	var bubble := _bubble
+	await get_tree().create_timer(BUBBLE_SECONDS).timeout
+	if is_instance_valid(bubble):
+		bubble.queue_free()
+
+
+## Faces the player (and the player faces back) for a chat.
+func _turn_to(player: Node2D) -> void:
+	if player == null:
+		return
+	facing = Player._to_cardinal(player.global_position - global_position)
+	_animate(false)
+	if player is Player:
+		(player as Player).face_towards(global_position)
 
 
 func _refresh_presence() -> void:
@@ -110,18 +204,16 @@ func _try_auto_talk() -> void:
 		DialogueManager.start(dialogue_id)
 
 
+func _animate(moving: bool) -> void:
+	if sprite.sprite_frames == null or walk_sheet == null:
+		return
+	var animation := StringName(("walk_" if moving else "idle_") + Player._direction_name(facing))
+	if sprite.sprite_frames.has_animation(animation) and sprite.animation != animation:
+		sprite.play(animation)
+
+
 func _setup_sprite() -> void:
-	var frames := sprite_frames
-	if frames == null and sprite_texture:
-		var frame_size := Vector2(sprite_texture.get_height() / 2.0, sprite_texture.get_height())
-		frames = SpriteFrames.new()
-		frames.rename_animation(&"default", &"idle_down")
-		frames.set_animation_speed(&"idle_down", idle_fps)
-		for i in int(sprite_texture.get_width() / frame_size.x):
-			var atlas := AtlasTexture.new()
-			atlas.atlas = sprite_texture
-			atlas.region = Rect2(Vector2(i * frame_size.x, 0), frame_size)
-			frames.add_frame(&"idle_down", atlas)
+	var frames := _build_frames()
 	placeholder.visible = frames == null
 	if frames == null:
 		return
@@ -132,3 +224,26 @@ func _setup_sprite() -> void:
 	var names := frames.get_animation_names()
 	if not names.is_empty():
 		sprite.play(&"idle_down" if frames.has_animation(&"idle_down") else StringName(names[0]))
+
+
+func _build_frames() -> SpriteFrames:
+	if walk_sheet:
+		var avatar := AvatarData.new()
+		avatar.sheet = walk_sheet
+		avatar.auto_walk_cycle = false
+		avatar.side_walk_with_passing = false
+		return avatar.build_sprite_frames()
+	if sprite_frames:
+		return sprite_frames
+	if sprite_texture == null:
+		return null
+	var frame_size := Vector2(sprite_texture.get_height() / 2.0, sprite_texture.get_height())
+	var frames := SpriteFrames.new()
+	frames.rename_animation(&"default", &"idle_down")
+	frames.set_animation_speed(&"idle_down", idle_fps)
+	for i in int(sprite_texture.get_width() / frame_size.x):
+		var atlas := AtlasTexture.new()
+		atlas.atlas = sprite_texture
+		atlas.region = Rect2(Vector2(i * frame_size.x, 0), frame_size)
+		frames.add_frame(&"idle_down", atlas)
+	return frames
