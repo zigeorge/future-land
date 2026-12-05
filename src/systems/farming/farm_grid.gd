@@ -80,7 +80,9 @@ func _ready() -> void:
 	if not GameState.farm.debris_generated:
 		# Wait a physics frame so buildings and trees can be detected.
 		await get_tree().physics_frame
-		_scatter_debris()
+		# The map may have been replaced meanwhile (New Game reloads it).
+		if is_inside_tree() and not GameState.farm.debris_generated:
+			_scatter_debris()
 
 
 func _process(_delta: float) -> void:
@@ -118,6 +120,8 @@ func can_till(cell: Vector2i) -> bool:
 ## Something built (a house, fence, tree...) on or right next to the tile.
 ## Debris doesn't count: it's cleared, not built around.
 func _near_obstacle(cell: Vector2i) -> bool:
+	if not is_inside_tree():
+		return false
 	var query := PhysicsShapeQueryParameters2D.new()
 	var area := RectangleShape2D.new()
 	area.size = KEEP_CLEAR
