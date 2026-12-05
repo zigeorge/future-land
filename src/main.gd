@@ -212,7 +212,9 @@ func _close_menu() -> void:
 
 
 func _can_pause() -> bool:
-	return _menu == null and not get_tree().paused and not DialogueManager.is_active() and not _transitioning
+	var player := get_tree().get_first_node_in_group("player")
+	var scripted: bool = player != null and player.get("scripted")
+	return _menu == null and not get_tree().paused and not DialogueManager.is_active() and not _transitioning and not scripted
 
 
 # --- Ending a day -------------------------------------------------------------

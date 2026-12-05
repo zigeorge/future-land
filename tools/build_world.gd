@@ -330,6 +330,11 @@ func _build() -> void:
 	_trees()
 	_decorate(decor)
 
+	var arrival := SaucerArrival.new()
+	arrival.name = "SaucerArrival"
+	_add(root, arrival)
+	arrival.npc = entities.get_node("Alexander")
+
 	var spawns := Node2D.new()
 	spawns.name = "SpawnPoints"
 	_add(root, spawns)

@@ -64,6 +64,10 @@ var _rest := 0.0             # seconds left standing still
 var _stuck := 0.0
 var _bubble: Label
 var _auto_talk_waiting := false
+var _walk_target: Variant = null  # Vector2 while a cutscene walks this NPC
+
+## A cutscene walked this NPC to the point it asked for.
+signal arrived
 
 @onready var name_label: Label = $NameLabel
 @onready var interactable: Interactable = $Interactable
@@ -116,7 +120,14 @@ func _physics_process(delta: float) -> void:
 			_auto_talk_waiting = false
 			_try_auto_talk()
 	var move := Vector2.ZERO
-	if wanders and not DialogueManager.is_active():
+	if _walk_target != null:
+		var to: Vector2 = _walk_target - global_position
+		if to.length() < 1.5:
+			_walk_target = null
+			arrived.emit()
+		else:
+			move = to.normalized()
+	elif wanders and not DialogueManager.is_active():
 		move = _wander(delta)
 	velocity = move * WALK_SPEED
 	move_and_slide()
@@ -143,6 +154,23 @@ func _wander(delta: float) -> Vector2:
 		_rest = randf_range(2.0, 6.0)
 		return Vector2.ZERO
 	return to.normalized()
+
+
+## Cutscenes: turn to face the player.
+func face_player(player: Node2D) -> void:
+	facing = Player._to_cardinal(player.global_position - global_position)
+	_animate(false)
+
+
+## Cutscenes: show the walk towards `direction` (the cutscene moves the NPC).
+func play_walk(direction: Vector2) -> void:
+	facing = Player._to_cardinal(direction)
+	_animate(true)
+
+
+## Cutscenes: walk to `point`, then emit `arrived`.
+func walk_to_point(point: Vector2) -> void:
+	_walk_target = point
 
 
 func _on_interacted(player: Node) -> void:

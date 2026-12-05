@@ -16,7 +16,12 @@ const INTERACT_REACH := 12.0
 		if is_node_ready():
 			camera.zoom = Vector2.ONE * camera_zoom
 
+signal arrived
+
 var facing := Vector2.DOWN
+## A cutscene moves the player: the keys do nothing (see walk_to_point).
+var scripted := false
+var _walk_target: Variant = null  # Vector2 while a cutscene walks the player
 
 var _avatar: AvatarData
 ## True while waiting for a bite; the player can't move.
@@ -40,7 +45,9 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	var direction := Vector2.ZERO
-	if not DialogueManager.is_active() and not _fishing and not _using_tool:
+	if scripted:
+		direction = _scripted_direction()
+	elif not DialogueManager.is_active() and not _fishing and not _using_tool:
 		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed
 	move_and_slide()
@@ -51,7 +58,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if DialogueManager.is_active() or _fishing or _using_tool:
+	if scripted or DialogueManager.is_active() or _fishing or _using_tool:
 		return
 	if event.is_action_pressed("interact"):
 		# A ripe crop straight ahead comes first: the shipping bin stands next to the field.
@@ -63,6 +70,23 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("use_tool"):
 		_use_selected_item()
 		get_viewport().set_input_as_handled()
+
+
+## Cutscenes: walk to `point` (straight), then emit `arrived`. Set `scripted`
+## first so the keys don't interfere.
+func walk_to_point(point: Vector2) -> void:
+	_walk_target = point
+
+
+func _scripted_direction() -> Vector2:
+	if _walk_target == null:
+		return Vector2.ZERO
+	var to: Vector2 = _walk_target - global_position
+	if to.length() < 1.5:
+		_walk_target = null
+		arrived.emit()
+		return Vector2.ZERO
+	return to.normalized() * minf(1.0, to.length() / 4.0 + 0.3)
 
 
 ## Places the player without camera smoothing lag (used on level load).

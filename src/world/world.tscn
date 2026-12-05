@@ -98,6 +98,7 @@
 [ext_resource type="PackedScene" path="res://src/world/props/world/boulder_large.tscn" id="96_e4ly1"]
 [ext_resource type="PackedScene" path="res://src/world/props/world/boulder_medium.tscn" id="97_cueha"]
 [ext_resource type="PackedScene" path="res://src/world/props/world/log.tscn" id="98_jxlsa"]
+[ext_resource type="Script" path="res://src/world/cutscenes/saucer_arrival.gd" id="cut_saucer"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x4imo"]
 size = Vector2(24, 12)
@@ -2427,3 +2428,7 @@ shape = SubResource("WorldBoundaryShape2D_70ktv")
 
 [node name="4" type="CollisionShape2D" parent="Bounds" unique_id=188460892]
 shape = SubResource("WorldBoundaryShape2D_ouhmu")
+
+[node name="SaucerArrival" type="Node2D" parent="." node_paths=PackedStringArray("npc")]
+script = ExtResource("cut_saucer")
+npc = NodePath("../Entities/Alexander")
