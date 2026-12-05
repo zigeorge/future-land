@@ -1,8 +1,10 @@
 class_name ToolAction
 extends Node2D
-## One use of a tool, drawn around the player (the character sheets have no
-## tool frames): the tool's icon is swung, poured or run, and bits fly up
-## from the tile when it lands.
+## One use of a tool, played over the tile it works on (the character isn't
+## animated holding tools; only fishing is): the hoe and axe chop down onto
+## the tile, the sickle sweeps across it, the watering can tips and pours,
+## seeds are shaken from the packet, machines roll over it. Bits fly up from
+## the tile when the tool lands.
 ##
 ##   var action := ToolAction.new()
 ##   player.add_child(action)
@@ -16,49 +18,50 @@ extends Node2D
 signal hit
 signal finished
 
-enum Motion { SWING, POUR, RUN, TOSS }
+enum Motion { CHOP, SWEEP, POUR, RUN, TOSS }
 
-## Size of the tool in the world (the player is 16 x 32).
-const TOOL_SIZE := 14.0
-## Where the handle is on the hand-tool icons (fraction of the image); the
-## head is at the opposite corner, so the icon points up and right.
-const ICON_HANDLE := Vector2(0.15, 0.85)
-## Per facing: hand position, then the raised and the striking rotation (degrees).
-## Facing up, the tool is behind the player and shows above the head.
-const SWING := {
-	Vector2.RIGHT: [Vector2(3, -13), -35.0, 80.0],
-	Vector2.DOWN: [Vector2(4, -10), -30.0, 120.0],
-	Vector2.UP: [Vector2(2, -22), 30.0, -45.0],
-}
-## Machines are bigger than hand tools.
-const MACHINE_SIZE := 18.0
+## Size of the tool over the tile (a tile is 16; the player 16 x 32).
+const TOOL_SIZE := 17.0
+const MACHINE_SIZE := 20.0
+## Chop and sweep: where the handle end is held, from the tile centre
+## (facing right; mirrored facing left), and the raised and landing angles.
+const HANDLE := Vector2(-9, 1)
+const CHOP_ANGLES := [-30.0, 42.0]
+const SWEEP_ANGLES := [-70.0, 55.0]
 const BIT_SIZE := 1.6
-const WIND_SECONDS := 0.12
-const STRIKE_SECONDS := 0.1
+const WIND_SECONDS := 0.14
+const STRIKE_SECONDS := 0.09
 const HOLD_SECONDS := 0.14
 const POUR_SECONDS := 0.45
-const RUN_SECONDS := 0.4
+const RUN_SECONDS := 0.45
 const GRAVITY := 260.0
+
+## Handle end of each icon (fraction of the image), found from its pixels.
+static var _handles: Dictionary = {}
 
 var _facing := Vector2.DOWN
 var _target := Vector2.ZERO
 var _sprite: Sprite2D
-var _motion := Motion.SWING
+var _motion := Motion.CHOP
 ## Flying bits: [position, velocity, colour, life left].
 var _bits: Array = []
 var _drops := 0.0  # watering: seconds of drops still to spawn
 
 
 static func motion_for(item: ItemData) -> Motion:
+	# The chainsaw and the lawn mower are machines, though they clear like an axe and a sickle.
+	if item.id in [&"chainsaw", &"lawn_mower"]:
+		return Motion.RUN
 	match item.tool_type:
 		ItemData.ToolType.WATERING_CAN:
 			return Motion.POUR
 		ItemData.ToolType.CULTIVATOR:
 			return Motion.RUN
+		ItemData.ToolType.SCYTHE:
+			return Motion.SWEEP
 	if item.category == ItemData.Category.SEED:
 		return Motion.TOSS
-	# The chainsaw and the lawn mower are machines too, though they clear like an axe and a sickle.
-	return Motion.RUN if item.id in [&"chainsaw", &"lawn_mower"] else Motion.SWING
+	return Motion.CHOP
 
 
 ## What flies up from a tile: what was cleared, else soil or water.
@@ -79,20 +82,19 @@ func play(item: ItemData, facing: Vector2, target: Vector2) -> void:
 	_facing = facing
 	_target = target
 	_motion = motion_for(item)
-	if facing == Vector2.UP:
-		# Behind the player but above the ground: draw before the player's sprite.
-		get_parent().move_child(self, 0)
-	else:
-		z_index = 1
+	z_index = 1
 	_sprite = Sprite2D.new()
 	_sprite.texture = item.icon
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_sprite.flip_h = facing == Vector2.LEFT
 	var size := item.icon.get_size() if item.icon else Vector2(128, 128)
-	_sprite.scale = Vector2.ONE * TOOL_SIZE / maxf(size.x, size.y)
+	_sprite.scale = Vector2.ONE * (MACHINE_SIZE if _motion == Motion.RUN else TOOL_SIZE) / maxf(size.x, size.y)
 	add_child(_sprite)
 	match _motion:
-		Motion.SWING:
-			_swing(size)
+		Motion.CHOP:
+			_swing(item, CHOP_ANGLES)
+		Motion.SWEEP:
+			_swing(item, SWEEP_ANGLES)
 		Motion.POUR:
 			_pour()
 		Motion.RUN:
@@ -108,34 +110,38 @@ func burst(color: Color, count := 7) -> void:
 		_bits.append([_target + Vector2(randf_range(-4, 4), randf_range(-2, 3)), velocity, color, randf_range(0.3, 0.45)])
 
 
-func _swing(size: Vector2) -> void:
+## The tool turns about its handle end, held beside the tile, so its head
+## comes down on the tile.
+func _swing(item: ItemData, angles: Array) -> void:
 	var left := _facing == Vector2.LEFT
-	var pose: Array = SWING[Vector2.RIGHT if left else _facing]
-	_sprite.centered = false
-	_sprite.offset = -ICON_HANDLE * size
-	_sprite.position = Vector2(-pose[0].x, pose[0].y) if left else pose[0]
-	_sprite.flip_h = left
-	if left:
-		_sprite.offset.x = -(1.0 - ICON_HANDLE.x) * size.x
 	var side := -1.0 if left else 1.0
-	_sprite.rotation_degrees = side * pose[1] * 0.5
+	var size := item.icon.get_size()
+	var handle := _handle_of(item.icon)
+	_sprite.centered = false
+	_sprite.offset = -Vector2((1.0 - handle.x) if left else handle.x, handle.y) * size
+	_sprite.position = _target + Vector2(HANDLE.x * side, HANDLE.y)
+	_sprite.rotation_degrees = side * angles[0] * 0.4
+	_sprite.modulate.a = 0.0
 	var tween := create_tween()
-	tween.tween_property(_sprite, "rotation_degrees", side * pose[1], WIND_SECONDS).set_ease(Tween.EASE_OUT)
-	tween.tween_property(_sprite, "rotation_degrees", side * pose[2], STRIKE_SECONDS).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	tween.tween_callback(hit.emit)
-	tween.tween_interval(HOLD_SECONDS)
-	tween.tween_property(_sprite, "modulate:a", 0.0, 0.08)
+	tween.set_parallel()
+	tween.tween_property(_sprite, "modulate:a", 1.0, 0.06)
+	tween.tween_property(_sprite, "rotation_degrees", side * angles[0], WIND_SECONDS).set_ease(Tween.EASE_OUT)
+	tween.chain().tween_property(_sprite, "rotation_degrees", side * angles[1], STRIKE_SECONDS).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	tween.chain().tween_callback(hit.emit)
+	tween.chain().tween_interval(HOLD_SECONDS)
+	tween.chain().tween_property(_sprite, "modulate:a", 0.0, 0.1)
 	tween.finished.connect(_end)
 
 
+## The can hangs over the tile and tips its spout (on the right of the
+## picture) down; water falls on the tile.
 func _pour() -> void:
-	# The can's spout points left in the icon.
-	var right := _facing == Vector2.RIGHT or _facing == Vector2.DOWN
-	_sprite.flip_h = right
-	_sprite.position = Vector2(_facing.x * 8.0, -9.0 + maxf(_facing.y, 0.0) * 4.0)
-	var tilt := 35.0 if right else -35.0
+	var side := -1.0 if _facing == Vector2.LEFT else 1.0
+	_sprite.position = _target + Vector2(-5.0 * side, -11.0)
+	_sprite.modulate.a = 0.0
 	var tween := create_tween()
-	tween.tween_property(_sprite, "rotation_degrees", tilt, 0.12).set_ease(Tween.EASE_OUT)
+	tween.tween_property(_sprite, "modulate:a", 1.0, 0.06)
+	tween.tween_property(_sprite, "rotation_degrees", 32.0 * side, 0.14).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(func() -> void: _drops = POUR_SECONDS - 0.2)
 	tween.tween_interval(0.12)
 	tween.tween_callback(hit.emit)
@@ -145,37 +151,52 @@ func _pour() -> void:
 	tween.finished.connect(_end)
 
 
+## Machines roll across the tile, shaking while they work.
 func _run() -> void:
-	# Machines are held out in front and shake while they work.
-	_sprite.flip_h = _facing == Vector2.LEFT
-	_sprite.scale *= MACHINE_SIZE / TOOL_SIZE
-	var base := Vector2(_facing.x * 10.0, -6.0 + _facing.y * 10.0)
-	_sprite.position = base
+	var side := -1.0 if _facing == Vector2.LEFT else 1.0
+	var start := _target + Vector2(-9.0 * side, -4.0)
+	var stop := _target + Vector2(5.0 * side, -4.0)
+	_sprite.position = start
 	var tween := create_tween()
-	var steps := int(RUN_SECONDS / 0.04)
+	var steps := int(RUN_SECONDS / 0.045)
 	for i in steps:
-		tween.tween_property(_sprite, "position", base + Vector2(randf_range(-0.7, 0.7), randf_range(-0.7, 0.7)), 0.04)
-		if i == steps / 3:
+		var at := start.lerp(stop, float(i + 1) / steps)
+		tween.tween_property(_sprite, "position", at + Vector2(randf_range(-0.5, 0.5), randf_range(-0.6, 0.6)), 0.045)
+		if i == steps / 2:
 			tween.tween_callback(hit.emit)
-	tween.tween_property(_sprite, "modulate:a", 0.0, 0.08)
-	tween.finished.connect(_end)
-
-
-func _toss() -> void:
-	# The packet shows over the hand and a few seeds arc onto the tile.
-	_sprite.scale *= 0.8
-	_sprite.position = Vector2(_facing.x * 5.0, -16.0)
-	for i in 4:
-		var start := _sprite.position + Vector2(randf_range(-2, 2), 2)
-		var flight := 0.3
-		var velocity := (_target + Vector2(randf_range(-3, 3), randf_range(-2, 2)) - start) / flight - Vector2(0, GRAVITY * flight / 2.0)
-		_bits.append([start, velocity, Color(0.95, 0.85, 0.55), flight])
-	var tween := create_tween()
-	tween.tween_interval(0.15)
-	tween.tween_callback(hit.emit)
-	tween.tween_interval(0.15)
 	tween.tween_property(_sprite, "modulate:a", 0.0, 0.1)
 	tween.finished.connect(_end)
+
+
+## The packet shakes over the tile and seeds fall onto it.
+func _toss() -> void:
+	_sprite.scale *= 0.75
+	_sprite.position = _target + Vector2(0, -13.0)
+	for i in 5:
+		var start := _sprite.position + Vector2(randf_range(-2, 2), 4)
+		_bits.append([start, Vector2(randf_range(-10, 10), randf_range(-20, 0)), Color(0.95, 0.85, 0.55), 0.3])
+	var tween := create_tween()
+	for i in 3:
+		tween.tween_property(_sprite, "rotation_degrees", 14.0 if i % 2 == 0 else -14.0, 0.06)
+	tween.tween_property(_sprite, "rotation_degrees", 0.0, 0.05)
+	tween.tween_callback(hit.emit)
+	tween.tween_interval(0.1)
+	tween.tween_property(_sprite, "modulate:a", 0.0, 0.1)
+	tween.finished.connect(_end)
+
+
+## Where the handle end is in a tool picture (fraction): the lowest-left
+## corner of its drawn pixels, since the pictures lie diagonally with the
+## handle at the bottom left.
+static func _handle_of(texture: Texture2D) -> Vector2:
+	if texture == null:
+		return Vector2(0.15, 0.85)
+	if not _handles.has(texture.resource_path):
+		var image := texture.get_image()
+		var used := image.get_used_rect() if image else Rect2i()
+		var size := Vector2(texture.get_size())
+		_handles[texture.resource_path] = Vector2(used.position.x + used.size.x * 0.08, used.end.y - used.size.y * 0.08) / size if used.has_area() else Vector2(0.15, 0.85)
+	return _handles[texture.resource_path]
 
 
 func _end() -> void:
@@ -190,7 +211,7 @@ func _end() -> void:
 func _process(delta: float) -> void:
 	if _drops > 0.0:
 		_drops -= delta
-		var spout := _sprite.position + Vector2(5.0 if _sprite.flip_h else -5.0, -2.0)
+		var spout := _sprite.position + Vector2(-6.0 if _sprite.flip_h else 6.0, 2.0)
 		var velocity := (_target - spout) / 0.25 - Vector2(0, GRAVITY * 0.25 / 2.0)
 		_bits.append([spout, velocity + Vector2(randf_range(-6, 6), 0), Color(0.55, 0.8, 1.0, 0.9), 0.25])
 	for bit: Array in _bits:

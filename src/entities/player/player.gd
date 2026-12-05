@@ -143,6 +143,7 @@ func _use_selected_item() -> void:
 	# Tools: the swing plays even if nothing is there; the tile changes when it lands.
 	_using_tool = true
 	_update_animation(false)
+	_lean()
 	var debris_kind: String = GameState.farm.debris.get(cell, "")
 	var action := _show_tool_action(item, farm, cell)
 	await action.hit
@@ -153,6 +154,16 @@ func _use_selected_item() -> void:
 		AudioManager.play_ui(&"error")
 	await action.finished
 	_using_tool = false
+
+
+## A small lean towards the tile while a tool works (the character has no
+## tool frames).
+func _lean() -> void:
+	var base := sprite.position
+	var tween := create_tween()
+	tween.tween_property(sprite, "position", base + facing * 1.5, 0.1).set_ease(Tween.EASE_OUT)
+	tween.tween_interval(0.12)
+	tween.tween_property(sprite, "position", base, 0.15).set_ease(Tween.EASE_IN_OUT)
 
 
 func _show_tool_action(item: ItemData, farm: FarmGrid, cell: Vector2i) -> ToolAction:
