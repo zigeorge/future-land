@@ -19,6 +19,8 @@ const SUN_TIMES: Array[Vector2i] = [
 ]
 
 var _season := -1
+## The colour now, for things drawn on other layers (the weather).
+static var current := Color.WHITE
 
 
 ## The map's tint at `minutes` after midnight (may go past 24 * 60).
@@ -42,4 +44,5 @@ func _process(_delta: float) -> void:
 	if TimeManager.season != _season:
 		_season = TimeManager.season
 		SeasonLook.set_season(_season)
-	color = color_at(TimeManager.get_exact_minutes(), _season)
+	current = color_at(TimeManager.get_exact_minutes(), _season)
+	color = current * Weather.tint

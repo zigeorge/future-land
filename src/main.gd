@@ -32,6 +32,7 @@ func _ready() -> void:
 	EventBus.day_started.connect(func(_d: int, _s: int, _y: int) -> void: _check_deadline())
 	SaveManager.register("world", self)
 	add_child(Daylight.new())
+	add_child(Weather.new())
 	_load_level(start_level, &"")
 	_show_title()
 
