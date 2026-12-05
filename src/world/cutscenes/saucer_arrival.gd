@@ -14,6 +14,7 @@ const SAUCER_WIDTH := 104.0
 const FLY_IN := Vector2(260, -300)   # where the saucer comes from, from the landing spot
 const FLY_SECONDS := 2.4
 const BUILD := 1.15                  # Alexander is a bit bigger than other people
+const NEAR := 300.0                  # it starts when the player is this close to the landing spot
 
 ## Alexander.
 @export var npc: NPC
@@ -39,7 +40,11 @@ func _ready() -> void:
 
 
 func _due() -> bool:
-	return not _running and npc.is_present() and GameState.avatar_id != &"" \
+	return not _running and _due_ignoring_running()
+
+
+func _due_ignoring_running() -> bool:
+	return npc.is_present() and GameState.avatar_id != &"" \
 		and (npc.done_flag == &"" or not GameState.has_story_flag(npc.done_flag))
 
 
@@ -47,6 +52,13 @@ func _check() -> void:
 	if not _due():
 		return
 	_running = true
+	# Only near the farmhouse: if the player is elsewhere, it waits until they come back.
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	while player and player.global_position.distance_to(landing) > NEAR:
+		await get_tree().create_timer(1.0).timeout
+		if not _due_ignoring_running():
+			_running = false
+			return
 	npc.visible = false
 	# Wait for the morning fade and any other conversation to finish.
 	await get_tree().create_timer(1.2).timeout

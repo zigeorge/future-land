@@ -40,8 +40,9 @@ var _blocked := {}  # cells with something placed (no trees, no decor)
 
 func _ready() -> void:
 	rng.seed = 2070
-	for y in range(82, 89):
-		for x in range(77, 79):
+	# The walkway, from the shore (only where it's water) to the platform.
+	for y in range(78, 89):
+		for x in range(76, 80):
 			PIER_CELLS.append(Vector2i(x, y))
 	for y in range(89, 92):
 		for x in range(75, 81):
@@ -314,7 +315,7 @@ func _build() -> void:
 	_prop("cafe_set", PUB + Vector2(-150, 40), "CafeSet")
 	var pier := _flat("wooden_pier", Vector2(78 * T, PIER_TOP + 162), "Pier")
 	pier.scale = Vector2.ONE * 1.4
-	_npc(old_beach, "Entities/NPC", Vector2(75 * T + 12, 91 * T + 6), "Jack")
+	_npc(old_beach, "Entities/NPC", Vector2(77 * T + 8, 91 * T + 6), "Jack")
 	_beach_details()
 	var kid := _npc(old_beach, "Entities/VillagerBoyBackpack", Vector2(40 * T, 75 * T), "VillagerBoyBackpack")
 	kid.set("wander_area", Rect2(20 * T, 70 * T, 50 * T, 10 * T))
