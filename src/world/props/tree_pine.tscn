@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" path="res://assets/art/environment/hd/pine.png" id="tex_0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
-size = Vector2(8, 6)
+size = Vector2(10.4, 7.2)
 
 [node name="TreePine" type="StaticBody2D"]
 collision_mask = 0
 script = ExtResource("1_prop")
-world_size = Vector2(43, 72)
+world_size = Vector2(64.5, 108)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("tex_0")

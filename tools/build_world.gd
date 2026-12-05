@@ -52,6 +52,8 @@ func _ready() -> void:
 	var err := packed.pack(root)
 	if err == OK:
 		err = ResourceSaver.save(packed, OUT)
+	if err == OK:
+		_drop_copied_settings()
 	print("build_world: %s (%s)" % [OUT, error_string(err)])
 	get_tree().quit(0 if err == OK else 1)
 
@@ -642,4 +644,21 @@ func _field_fence(r: Rect2i, gap_from: int, gap_to: int) -> void:
 		y += 44
 	for corner in [Vector2(left, top + 2), Vector2(right, top + 2), Vector2(left, bottom + 2), Vector2(right, bottom + 2)]:
 		_prop("fence_post", corner)
+
+
+## Packing copies each placed object's script and size into the map, which
+## would override later changes to the object scenes; keep only what was
+## set here (position, scale, name...).
+func _drop_copied_settings() -> void:
+	var path := ProjectSettings.globalize_path(OUT)
+	var kept := PackedStringArray()
+	var in_instance := false
+	for line in FileAccess.get_file_as_string(path).split("\n"):
+		if line.begins_with("["):
+			in_instance = line.begins_with("[node") and line.contains("instance=")
+		elif in_instance and (line.begins_with("world_size = ") or line.begins_with("script = ExtResource") or line == "collision_mask = 0"):
+			continue
+		kept.append(line)
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_string("\n".join(kept))
 

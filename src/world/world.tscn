@@ -137,358 +137,181 @@ tile_set = ExtResource("4_ulih0")
 
 [node name="TavernDeck" type="StaticBody2D" parent="GroundDetails" unique_id=1010874693 instance=ExtResource("5_x4amt")]
 position = Vector2(1256, 1274)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(196, 63.5)
 
 [node name="Pier" type="StaticBody2D" parent="GroundDetails" unique_id=1563882438 instance=ExtResource("7_6vtsp")]
 position = Vector2(1248, 1474)
 scale = Vector2(1.4, 1.4)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 116)
 
 [node name="StarfishOrange" type="StaticBody2D" parent="GroundDetails" unique_id=527664630 instance=ExtResource("8_l06oo")]
 position = Vector2(1547.7347, 1211.4664)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.8)
 
 [node name="StarfishOrange2" type="StaticBody2D" parent="GroundDetails" unique_id=1167389210 instance=ExtResource("8_l06oo")]
 position = Vector2(2201.9243, 1245.7133)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.8)
 
 [node name="ShellSpiral" type="StaticBody2D" parent="GroundDetails" unique_id=719965792 instance=ExtResource("9_vtnm8")]
 position = Vector2(986.81494, 1224.0895)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.1)
 
 [node name="ShellSpiral2" type="StaticBody2D" parent="GroundDetails" unique_id=2090043372 instance=ExtResource("9_vtnm8")]
 position = Vector2(978.5762, 1256.07)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.1)
 
 [node name="StarfishPurple" type="StaticBody2D" parent="GroundDetails" unique_id=1231275356 instance=ExtResource("10_n2wqm")]
 position = Vector2(438.40244, 1307.0775)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.8)
 
 [node name="Seaweed" type="StaticBody2D" parent="GroundDetails" unique_id=774562443 instance=ExtResource("11_oq710")]
 position = Vector2(1356.1558, 1309.9017)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12, 11.3)
 
 [node name="StarfishOrange3" type="StaticBody2D" parent="GroundDetails" unique_id=1664481531 instance=ExtResource("8_l06oo")]
 position = Vector2(1333.896, 1275.7344)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.8)
 
 [node name="Seaweed2" type="StaticBody2D" parent="GroundDetails" unique_id=1608812046 instance=ExtResource("11_oq710")]
 position = Vector2(2195.634, 1309.9001)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12, 11.3)
 
 [node name="ShellSpiral3" type="StaticBody2D" parent="GroundDetails" unique_id=259346081 instance=ExtResource("9_vtnm8")]
 position = Vector2(1986.2211, 1222.8325)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.1)
 
 [node name="Seaweed3" type="StaticBody2D" parent="GroundDetails" unique_id=340851124 instance=ExtResource("11_oq710")]
 position = Vector2(342.98895, 1130.7534)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12, 11.3)
 
 [node name="StarfishOrange4" type="StaticBody2D" parent="GroundDetails" unique_id=213717505 instance=ExtResource("8_l06oo")]
 position = Vector2(901.9105, 1213.1492)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.8)
 
 [node name="ShellSpiral4" type="StaticBody2D" parent="GroundDetails" unique_id=1848323235 instance=ExtResource("9_vtnm8")]
 position = Vector2(744.92236, 1226.4724)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.1)
 
 [node name="ShellSpiral5" type="StaticBody2D" parent="GroundDetails" unique_id=1871836845 instance=ExtResource("9_vtnm8")]
 position = Vector2(162.25621, 1323.6016)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.1)
 
 [node name="ShellSpiral6" type="StaticBody2D" parent="GroundDetails" unique_id=1725298875 instance=ExtResource("9_vtnm8")]
 position = Vector2(2137.8926, 1241.8538)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.1)
 
 [node name="ShellSpiral7" type="StaticBody2D" parent="GroundDetails" unique_id=1015104937 instance=ExtResource("9_vtnm8")]
 position = Vector2(2122.0015, 1165.9327)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.1)
 
 [node name="ShellSpiral8" type="StaticBody2D" parent="GroundDetails" unique_id=313798851 instance=ExtResource("9_vtnm8")]
 position = Vector2(1608.7576, 1225.3226)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.1)
 
 [node name="StarfishOrange5" type="StaticBody2D" parent="GroundDetails" unique_id=1416999294 instance=ExtResource("8_l06oo")]
 position = Vector2(2146.3896, 1191.7341)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.8)
 
 [node name="Seaweed4" type="StaticBody2D" parent="GroundDetails" unique_id=107679752 instance=ExtResource("11_oq710")]
 position = Vector2(2187.668, 1271.5137)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12, 11.3)
 
 [node name="StarfishOrange6" type="StaticBody2D" parent="GroundDetails" unique_id=1197312479 instance=ExtResource("8_l06oo")]
 position = Vector2(1528.8226, 1245.3422)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.8)
 
 [node name="ShellSpiral9" type="StaticBody2D" parent="GroundDetails" unique_id=1645318016 instance=ExtResource("9_vtnm8")]
 position = Vector2(548.24554, 1132.6256)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(11, 9.1)
 
 [node name="Seaweed5" type="StaticBody2D" parent="GroundDetails" unique_id=680661075 instance=ExtResource("11_oq710")]
 position = Vector2(661.5194, 1160.2573)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12, 11.3)
 
 [node name="CliffWall" type="StaticBody2D" parent="GroundDetails" unique_id=1466087635 instance=ExtResource("12_m4hjh")]
 position = Vector2(42, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffEndRight" type="StaticBody2D" parent="GroundDetails" unique_id=1920535119 instance=ExtResource("13_2d6yx")]
 position = Vector2(104, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(50, 64)
 
 [node name="CliffEndLeft" type="StaticBody2D" parent="GroundDetails" unique_id=581747129 instance=ExtResource("14_vrlta")]
 position = Vector2(266, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(54.1, 64)
 
 [node name="CliffWall2" type="StaticBody2D" parent="GroundDetails" unique_id=124354154 instance=ExtResource("12_m4hjh")]
 position = Vector2(337.1111, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall3" type="StaticBody2D" parent="GroundDetails" unique_id=1207440225 instance=ExtResource("12_m4hjh")]
 position = Vector2(435.33334, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall4" type="StaticBody2D" parent="GroundDetails" unique_id=1396595156 instance=ExtResource("12_m4hjh")]
 position = Vector2(533.55554, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall5" type="StaticBody2D" parent="GroundDetails" unique_id=1808683604 instance=ExtResource("12_m4hjh")]
 position = Vector2(631.7778, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall6" type="StaticBody2D" parent="GroundDetails" unique_id=1787157273 instance=ExtResource("12_m4hjh")]
 position = Vector2(730, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall7" type="StaticBody2D" parent="GroundDetails" unique_id=437667482 instance=ExtResource("12_m4hjh")]
 position = Vector2(828.2222, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall8" type="StaticBody2D" parent="GroundDetails" unique_id=1793203157 instance=ExtResource("12_m4hjh")]
 position = Vector2(926.44446, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall9" type="StaticBody2D" parent="GroundDetails" unique_id=213508494 instance=ExtResource("12_m4hjh")]
 position = Vector2(1024.6666, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall10" type="StaticBody2D" parent="GroundDetails" unique_id=1146648293 instance=ExtResource("12_m4hjh")]
 position = Vector2(1122.8889, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffEndRight2" type="StaticBody2D" parent="GroundDetails" unique_id=1486327439 instance=ExtResource("13_2d6yx")]
 position = Vector2(1192, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(50, 64)
 
 [node name="CliffEndLeft2" type="StaticBody2D" parent="GroundDetails" unique_id=128314982 instance=ExtResource("14_vrlta")]
 position = Vector2(1322, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(54.1, 64)
 
 [node name="CliffWall11" type="StaticBody2D" parent="GroundDetails" unique_id=1972159662 instance=ExtResource("12_m4hjh")]
 position = Vector2(1388.5, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall12" type="StaticBody2D" parent="GroundDetails" unique_id=1733935429 instance=ExtResource("12_m4hjh")]
 position = Vector2(1477.5, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall13" type="StaticBody2D" parent="GroundDetails" unique_id=2135035792 instance=ExtResource("12_m4hjh")]
 position = Vector2(1566.5, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall14" type="StaticBody2D" parent="GroundDetails" unique_id=1956995142 instance=ExtResource("12_m4hjh")]
 position = Vector2(1655.5, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffEndRight3" type="StaticBody2D" parent="GroundDetails" unique_id=1930232886 instance=ExtResource("13_2d6yx")]
 position = Vector2(1720, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(50, 64)
 
 [node name="CliffEndLeft3" type="StaticBody2D" parent="GroundDetails" unique_id=1357587189 instance=ExtResource("14_vrlta")]
 position = Vector2(1882, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(54.1, 64)
 
 [node name="CliffWall15" type="StaticBody2D" parent="GroundDetails" unique_id=1633472106 instance=ExtResource("12_m4hjh")]
 position = Vector2(1946, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffEndRight4" type="StaticBody2D" parent="GroundDetails" unique_id=1280231988 instance=ExtResource("13_2d6yx")]
 position = Vector2(2008, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(50, 64)
 
 [node name="CliffEndLeft4" type="StaticBody2D" parent="GroundDetails" unique_id=87985565 instance=ExtResource("14_vrlta")]
 position = Vector2(2106, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(54.1, 64)
 
 [node name="CliffWall16" type="StaticBody2D" parent="GroundDetails" unique_id=1224097338 instance=ExtResource("12_m4hjh")]
 position = Vector2(2168, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffWall17" type="StaticBody2D" parent="GroundDetails" unique_id=1593616520 instance=ExtResource("12_m4hjh")]
 position = Vector2(2248, 1060)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(122.6, 64)
 
 [node name="CliffSideLeft" type="StaticBody2D" parent="GroundDetails" unique_id=355535626 instance=ExtResource("15_suvwr")]
 position = Vector2(78, 1188)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(41.5, 128)
 
 [node name="CliffSideRight" type="StaticBody2D" parent="GroundDetails" unique_id=1413713607 instance=ExtResource("16_ur0mk")]
 position = Vector2(2260, 1188)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(41.5, 128)
 
 [node name="CliffSideLeft2" type="StaticBody2D" parent="GroundDetails" unique_id=2014666200 instance=ExtResource("15_suvwr")]
 position = Vector2(78, 1312)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(41.5, 128)
 
 [node name="CliffSideRight2" type="StaticBody2D" parent="GroundDetails" unique_id=1647035604 instance=ExtResource("16_ur0mk")]
 position = Vector2(2260, 1312)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(41.5, 128)
 
 [node name="Bridge" type="StaticBody2D" parent="GroundDetails" unique_id=1867642787 instance=ExtResource("17_lypes")]
 position = Vector2(1672, 658)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(132.3, 72)
 
 [node name="LilyPadFlower" type="StaticBody2D" parent="GroundDetails" unique_id=521547679 instance=ExtResource("18_el6r6")]
 position = Vector2(761.31354, 710.6463)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(28, 17.9)
 
 [node name="LilyPad" type="StaticBody2D" parent="GroundDetails" unique_id=578234115 instance=ExtResource("19_nig2h")]
 position = Vector2(769.28906, 750.7679)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(18, 12.6)
 
 [node name="LilyPadFlower2" type="StaticBody2D" parent="GroundDetails" unique_id=475258039 instance=ExtResource("18_el6r6")]
 position = Vector2(767.8832, 742.18005)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(28, 17.9)
 
 [node name="LilyPad2" type="StaticBody2D" parent="GroundDetails" unique_id=1096220889 instance=ExtResource("19_nig2h")]
 position = Vector2(704.4786, 707.55316)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(18, 12.6)
 
 [node name="LilyPadFlower3" type="StaticBody2D" parent="GroundDetails" unique_id=2132603991 instance=ExtResource("18_el6r6")]
 position = Vector2(695.5732, 732.0962)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(28, 17.9)
 
 [node name="LilyPadFlower4" type="StaticBody2D" parent="GroundDetails" unique_id=1391391633 instance=ExtResource("18_el6r6")]
 position = Vector2(2188.7678, 811.3645)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(28, 17.9)
 
 [node name="FarmGrid" type="Node2D" parent="." unique_id=467268849]
 script = ExtResource("20_8lsjr")
@@ -503,14 +326,10 @@ y_sort_enabled = true
 collision_layer = 2
 collision_mask = 5
 motion_mode = 1
-script = ExtResource("24_sbu41")
 
 [node name="HouseFarm" type="StaticBody2D" parent="Entities" unique_id=1857145395 instance=ExtResource("25_1d07c")]
 position = Vector2(360, 448)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(94, 64)
 
 [node name="FarmhouseDoor" type="Area2D" parent="Entities" unique_id=577692514]
 position = Vector2(360, 444)
@@ -522,277 +341,143 @@ shape = SubResource("RectangleShape2D_x4imo")
 
 [node name="ShippingBin" type="StaticBody2D" parent="Entities" unique_id=288624616 instance=ExtResource("27_dd4v2")]
 position = Vector2(308, 478)
-collision_mask = 0
 
 [node name="SolarPanel" type="StaticBody2D" parent="Entities" unique_id=741449865 instance=ExtResource("28_nseg1")]
 position = Vector2(418, 446)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(27, 26)
 
 [node name="SolarPanel2" type="StaticBody2D" parent="Entities" unique_id=1427092679 instance=ExtResource("28_nseg1")]
 position = Vector2(446, 446)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(27, 26)
 
 [node name="Scarecrow" type="StaticBody2D" parent="Entities" unique_id=256833311 instance=ExtResource("29_45xvu")]
 position = Vector2(448, 704)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25, 28)
 
 [node name="SignToBeach" type="StaticBody2D" parent="Entities" unique_id=559992487 instance=ExtResource("30_q61ha")]
 position = Vector2(216, 912)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(17, 20)
 
 [node name="Barrel" type="StaticBody2D" parent="Entities" unique_id=1001722310 instance=ExtResource("31_35tvs")]
 position = Vector2(264, 462)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(16.9, 22)
 
 [node name="CrateStack" type="StaticBody2D" parent="Entities" unique_id=844713662 instance=ExtResource("32_qs35l")]
 position = Vector2(248, 466)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(19, 30)
 
 [node name="GrainSack" type="StaticBody2D" parent="Entities" unique_id=1547883717 instance=ExtResource("33_egxdu")]
 position = Vector2(280, 474)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(17.9, 20)
 
 [node name="Crate" type="StaticBody2D" parent="Entities" unique_id=1788661237 instance=ExtResource("34_opnps")]
 position = Vector2(480, 454)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(17.4, 20)
 
 [node name="FenceSection" type="StaticBody2D" parent="Entities" unique_id=664732228 instance=ExtResource("35_17ny7")]
 position = Vector2(270, 540)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection2" type="StaticBody2D" parent="Entities" unique_id=1503839014 instance=ExtResource("35_17ny7")]
 position = Vector2(270, 900)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection3" type="StaticBody2D" parent="Entities" unique_id=122102224 instance=ExtResource("35_17ny7")]
 position = Vector2(310, 540)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection4" type="StaticBody2D" parent="Entities" unique_id=578983746 instance=ExtResource("35_17ny7")]
 position = Vector2(310, 900)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection5" type="StaticBody2D" parent="Entities" unique_id=1478736499 instance=ExtResource("35_17ny7")]
 position = Vector2(350, 900)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection6" type="StaticBody2D" parent="Entities" unique_id=732579579 instance=ExtResource("35_17ny7")]
 position = Vector2(390, 900)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection7" type="StaticBody2D" parent="Entities" unique_id=2055300666 instance=ExtResource("35_17ny7")]
 position = Vector2(430, 540)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection8" type="StaticBody2D" parent="Entities" unique_id=1079121993 instance=ExtResource("35_17ny7")]
 position = Vector2(430, 900)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection9" type="StaticBody2D" parent="Entities" unique_id=701082735 instance=ExtResource("35_17ny7")]
 position = Vector2(470, 540)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection10" type="StaticBody2D" parent="Entities" unique_id=1790802281 instance=ExtResource("35_17ny7")]
 position = Vector2(470, 900)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection11" type="StaticBody2D" parent="Entities" unique_id=167950402 instance=ExtResource("35_17ny7")]
 position = Vector2(510, 540)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection12" type="StaticBody2D" parent="Entities" unique_id=343105024 instance=ExtResource("35_17ny7")]
 position = Vector2(510, 900)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection13" type="StaticBody2D" parent="Entities" unique_id=1629985534 instance=ExtResource("35_17ny7")]
 position = Vector2(550, 540)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection14" type="StaticBody2D" parent="Entities" unique_id=597696817 instance=ExtResource("35_17ny7")]
 position = Vector2(550, 900)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection15" type="StaticBody2D" parent="Entities" unique_id=1007499926 instance=ExtResource("35_17ny7")]
 position = Vector2(590, 540)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSection16" type="StaticBody2D" parent="Entities" unique_id=361895582 instance=ExtResource("35_17ny7")]
 position = Vector2(590, 900)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(40.4, 20)
 
 [node name="FenceSide" type="StaticBody2D" parent="Entities" unique_id=28496632 instance=ExtResource("36_eqqyr")]
 position = Vector2(248, 586)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide2" type="StaticBody2D" parent="Entities" unique_id=1342337180 instance=ExtResource("36_eqqyr")]
 position = Vector2(648, 586)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide3" type="StaticBody2D" parent="Entities" unique_id=1689516997 instance=ExtResource("36_eqqyr")]
 position = Vector2(248, 630)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide4" type="StaticBody2D" parent="Entities" unique_id=69950114 instance=ExtResource("36_eqqyr")]
 position = Vector2(648, 630)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide5" type="StaticBody2D" parent="Entities" unique_id=1042206 instance=ExtResource("36_eqqyr")]
 position = Vector2(248, 674)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide6" type="StaticBody2D" parent="Entities" unique_id=693704740 instance=ExtResource("36_eqqyr")]
 position = Vector2(648, 674)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide7" type="StaticBody2D" parent="Entities" unique_id=1174336541 instance=ExtResource("36_eqqyr")]
 position = Vector2(248, 718)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide8" type="StaticBody2D" parent="Entities" unique_id=479311801 instance=ExtResource("36_eqqyr")]
 position = Vector2(648, 718)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide9" type="StaticBody2D" parent="Entities" unique_id=642693031 instance=ExtResource("36_eqqyr")]
 position = Vector2(248, 762)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide10" type="StaticBody2D" parent="Entities" unique_id=106930802 instance=ExtResource("36_eqqyr")]
 position = Vector2(648, 762)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide11" type="StaticBody2D" parent="Entities" unique_id=2067880471 instance=ExtResource("36_eqqyr")]
 position = Vector2(248, 806)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide12" type="StaticBody2D" parent="Entities" unique_id=856564918 instance=ExtResource("36_eqqyr")]
 position = Vector2(648, 806)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide13" type="StaticBody2D" parent="Entities" unique_id=2015998773 instance=ExtResource("36_eqqyr")]
 position = Vector2(248, 850)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide14" type="StaticBody2D" parent="Entities" unique_id=1268369649 instance=ExtResource("36_eqqyr")]
 position = Vector2(648, 850)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide15" type="StaticBody2D" parent="Entities" unique_id=62881279 instance=ExtResource("36_eqqyr")]
 position = Vector2(248, 894)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FenceSide16" type="StaticBody2D" parent="Entities" unique_id=383145842 instance=ExtResource("36_eqqyr")]
 position = Vector2(648, 894)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(8.4, 44)
 
 [node name="FencePost" type="StaticBody2D" parent="Entities" unique_id=1101670975 instance=ExtResource("37_xbchs")]
 position = Vector2(248, 542)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(19, 22)
 
 [node name="FencePost2" type="StaticBody2D" parent="Entities" unique_id=940917870 instance=ExtResource("37_xbchs")]
 position = Vector2(648, 542)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(19, 22)
 
 [node name="FencePost3" type="StaticBody2D" parent="Entities" unique_id=449450567 instance=ExtResource("37_xbchs")]
 position = Vector2(248, 902)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(19, 22)
 
 [node name="FencePost4" type="StaticBody2D" parent="Entities" unique_id=1382371780 instance=ExtResource("37_xbchs")]
 position = Vector2(648, 902)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(19, 22)
 
 [node name="Alexander" type="CharacterBody2D" parent="Entities" unique_id=1033156000 instance=ExtResource("38_uru80")]
 position = Vector2(404, 482)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Government Official"
 dialogue_id = &"land_requisition_notice"
 done_flag = &"main_quest_started"
@@ -806,7 +491,6 @@ walk_sheet = ExtResource("40_8r4sl")
 position = Vector2(500, 508)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Technological Inventor"
 dialogue_id = &"inventor_visit"
 done_flag = &"inventor_deal_accepted"
@@ -819,294 +503,155 @@ walk_sheet = ExtResource("41_15k70")
 [node name="HouseChief" type="StaticBody2D" parent="Entities" unique_id=1409141533 instance=ExtResource("42_sf6k5")]
 position = Vector2(1256, 448)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(97, 66)
 
 [node name="Workshop" type="StaticBody2D" parent="Entities" unique_id=1143822899 instance=ExtResource("43_4wh41")]
 position = Vector2(1080, 496)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(88, 64)
 
 [node name="HouseShop" type="StaticBody2D" parent="Entities" unique_id=124671970 instance=ExtResource("44_sghp3")]
 position = Vector2(1424, 496)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(94, 64)
 
 [node name="HouseBank" type="StaticBody2D" parent="Entities" unique_id=2129684391 instance=ExtResource("45_53500")]
 position = Vector2(1496, 736)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(90, 64)
 
 [node name="HouseTeal" type="StaticBody2D" parent="Entities" unique_id=1507673990 instance=ExtResource("46_cdjh1")]
 position = Vector2(1040, 656)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(68, 52)
 
 [node name="HouseTall" type="StaticBody2D" parent="Entities" unique_id=381036476 instance=ExtResource("47_bh2j2")]
 position = Vector2(952, 656)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(44, 60)
 
 [node name="HousePorch" type="StaticBody2D" parent="Entities" unique_id=1214721279 instance=ExtResource("48_hmygv")]
 position = Vector2(1016, 864)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76, 52)
 
 [node name="HouseGreen" type="StaticBody2D" parent="Entities" unique_id=1370531092 instance=ExtResource("49_xsjag")]
 position = Vector2(1128, 864)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(68, 52)
 
 [node name="HouseRustic" type="StaticBody2D" parent="Entities" unique_id=888130516 instance=ExtResource("50_a4m46")]
 position = Vector2(1384, 864)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(66, 52)
 
 [node name="HouseOrange" type="StaticBody2D" parent="Entities" unique_id=59978958 instance=ExtResource("51_b5amv")]
 position = Vector2(1488, 864)
 scale = Vector2(1.5, 1.5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(69, 52)
 
 [node name="Scarecrow2" type="StaticBody2D" parent="Entities" unique_id=37672411 instance=ExtResource("29_45xvu")]
 position = Vector2(1152, 504)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25, 28)
 
 [node name="Fountain" type="StaticBody2D" parent="Entities" unique_id=932092274 instance=ExtResource("52_37t8x")]
 position = Vector2(1256, 656)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(96.1, 96)
 
 [node name="StreetLamp" type="StaticBody2D" parent="Entities" unique_id=1706716101 instance=ExtResource("53_w2bal")]
 position = Vector2(1354.995, 714.99493)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12.8, 50)
 
 [node name="FlowerBedRound" type="StaticBody2D" parent="Entities" unique_id=593800726 instance=ExtResource("54_ivoyg")]
 position = Vector2(1323.8822, 703.88226)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(63.9, 54)
 
 [node name="StreetLamp2" type="StaticBody2D" parent="Entities" unique_id=1743354949 instance=ExtResource("53_w2bal")]
 position = Vector2(1157.005, 714.99493)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12.8, 50)
 
 [node name="FlowerBedRound2" type="StaticBody2D" parent="Entities" unique_id=787659134 instance=ExtResource("54_ivoyg")]
 position = Vector2(1188.1178, 703.88226)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(63.9, 54)
 
 [node name="StreetLamp3" type="StaticBody2D" parent="Entities" unique_id=820458736 instance=ExtResource("53_w2bal")]
 position = Vector2(1157.005, 517.00507)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12.8, 50)
 
 [node name="FlowerBedRound3" type="StaticBody2D" parent="Entities" unique_id=564355493 instance=ExtResource("54_ivoyg")]
 position = Vector2(1188.1178, 568.11774)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(63.9, 54)
 
 [node name="StreetLamp4" type="StaticBody2D" parent="Entities" unique_id=210165420 instance=ExtResource("53_w2bal")]
 position = Vector2(1354.9949, 517.005)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12.8, 50)
 
 [node name="FlowerBedRound4" type="StaticBody2D" parent="Entities" unique_id=2063056699 instance=ExtResource("54_ivoyg")]
 position = Vector2(1323.8822, 568.11774)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(63.9, 54)
 
 [node name="Bench" type="StaticBody2D" parent="Entities" unique_id=1089868901 instance=ExtResource("55_p75uw")]
 position = Vector2(1200, 708)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(48, 28.7)
 
 [node name="Bench2" type="StaticBody2D" parent="Entities" unique_id=607447409 instance=ExtResource("55_p75uw")]
 position = Vector2(1312, 708)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(48, 28.7)
 
 [node name="Bench3" type="StaticBody2D" parent="Entities" unique_id=463224418 instance=ExtResource("55_p75uw")]
 position = Vector2(1200, 554)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(48, 28.7)
 
 [node name="Bench4" type="StaticBody2D" parent="Entities" unique_id=1853865015 instance=ExtResource("55_p75uw")]
 position = Vector2(1312, 554)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(48, 28.7)
 
 [node name="TreeCherry" type="StaticBody2D" parent="Entities" unique_id=665071094 instance=ExtResource("56_8r4le")]
 position = Vector2(960, 544)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreeCherry2" type="StaticBody2D" parent="Entities" unique_id=1850478230 instance=ExtResource("56_8r4le")]
 position = Vector2(1568, 544)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreeCherry3" type="StaticBody2D" parent="Entities" unique_id=1113810163 instance=ExtResource("56_8r4le")]
 position = Vector2(1584, 800)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreeCherry4" type="StaticBody2D" parent="Entities" unique_id=654371588 instance=ExtResource("56_8r4le")]
 position = Vector2(1168, 768)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreeCherry5" type="StaticBody2D" parent="Entities" unique_id=509814782 instance=ExtResource("56_8r4le")]
 position = Vector2(896, 800)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreeCherry6" type="StaticBody2D" parent="Entities" unique_id=1232361642 instance=ExtResource("56_8r4le")]
 position = Vector2(1600, 896)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="FlowerPot" type="StaticBody2D" parent="Entities" unique_id=1857632471 instance=ExtResource("57_5ruc5")]
 position = Vector2(1006, 662)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot2" type="StaticBody2D" parent="Entities" unique_id=1483278250 instance=ExtResource("57_5ruc5")]
 position = Vector2(1074, 662)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot3" type="StaticBody2D" parent="Entities" unique_id=1797538535 instance=ExtResource("57_5ruc5")]
 position = Vector2(918, 662)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot4" type="StaticBody2D" parent="Entities" unique_id=1350491914 instance=ExtResource("57_5ruc5")]
 position = Vector2(986, 662)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot5" type="StaticBody2D" parent="Entities" unique_id=633001761 instance=ExtResource("57_5ruc5")]
 position = Vector2(982, 870)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot6" type="StaticBody2D" parent="Entities" unique_id=359349189 instance=ExtResource("57_5ruc5")]
 position = Vector2(1050, 870)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot7" type="StaticBody2D" parent="Entities" unique_id=1696624519 instance=ExtResource("57_5ruc5")]
 position = Vector2(1094, 870)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot8" type="StaticBody2D" parent="Entities" unique_id=343494802 instance=ExtResource("57_5ruc5")]
 position = Vector2(1162, 870)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot9" type="StaticBody2D" parent="Entities" unique_id=1454896546 instance=ExtResource("57_5ruc5")]
 position = Vector2(1350, 870)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot10" type="StaticBody2D" parent="Entities" unique_id=1448083076 instance=ExtResource("57_5ruc5")]
 position = Vector2(1418, 870)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot11" type="StaticBody2D" parent="Entities" unique_id=1493116519 instance=ExtResource("57_5ruc5")]
 position = Vector2(1454, 870)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerPot12" type="StaticBody2D" parent="Entities" unique_id=164643867 instance=ExtResource("57_5ruc5")]
 position = Vector2(1522, 870)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.3, 26)
 
 [node name="FlowerBedLong" type="StaticBody2D" parent="Entities" unique_id=1625402404 instance=ExtResource("58_2ui80")]
 position = Vector2(1256, 474)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(80, 30.2)
 
 [node name="Barrel2" type="StaticBody2D" parent="Entities" unique_id=538324316 instance=ExtResource("31_35tvs")]
 position = Vector2(1496, 500)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(16.9, 22)
 
 [node name="Crate2" type="StaticBody2D" parent="Entities" unique_id=675535167 instance=ExtResource("34_opnps")]
 position = Vector2(1520, 502)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(17.4, 20)
 
 [node name="CrateStack2" type="StaticBody2D" parent="Entities" unique_id=1575459114 instance=ExtResource("32_qs35l")]
 position = Vector2(1008, 500)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(19, 30)
 
 [node name="Arthur" type="CharacterBody2D" parent="Entities" unique_id=1730989018 instance=ExtResource("38_uru80")]
 position = Vector2(1256, 488)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Village Chief"
 dialogue_id = &"village_introduction"
 done_flag = &"village_introduction_complete"
@@ -1118,7 +663,6 @@ walk_sheet = ExtResource("59_kwrcx")
 position = Vector2(1392, 528)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Merchant"
 dialogue_id = &"merchant_introduction"
 done_flag = &"merchant_introduction_complete"
@@ -1130,7 +674,6 @@ walk_sheet = ExtResource("60_ul2ex")
 position = Vector2(1112, 528)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Technological Inventor"
 dialogue_id = &"repeatable_shop_greeting_technological_inventor"
 greetings = PackedStringArray()
@@ -1141,7 +684,6 @@ walk_sheet = ExtResource("41_15k70")
 position = Vector2(1440, 664)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Banker"
 greetings = PackedStringArray("Welcome to the bank.", "Your savings are safe with us.", "Good day to you.")
 walk_sheet = ExtResource("61_y6wsk")
@@ -1150,7 +692,6 @@ walk_sheet = ExtResource("61_y6wsk")
 position = Vector2(1248, 536)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Granny"
 greetings = PackedStringArray("Good morning, dear!", "Mind you eat your vegetables.", "Lovely weather for a stroll.")
 walk_sheet = ExtResource("62_rt57y")
@@ -1161,7 +702,6 @@ wander_area = Rect2(1136, 512, 224, 48)
 position = Vector2(1248, 704)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Baker"
 greetings = PackedStringArray("Fresh bread tomorrow!", "Got any wheat for me?", "Morning, neighbour!")
 walk_sheet = ExtResource("63_b8ih5")
@@ -1172,7 +712,6 @@ wander_area = Rect2(1136, 672, 224, 64)
 position = Vector2(1248, 896)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Kid"
 greetings = PackedStringArray("Hello!", "Do you have a chicken?", "I like your hat!")
 walk_sheet = ExtResource("64_3odtr")
@@ -1183,7 +722,6 @@ wander_area = Rect2(960, 880, 576, 32)
 position = Vector2(1008, 688)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Teacher"
 greetings = PackedStringArray("Good day!", "The children love visiting farms.", "Learning never stops.")
 walk_sheet = ExtResource("65_l561t")
@@ -1194,7 +732,6 @@ wander_area = Rect2(928, 672, 160, 32)
 position = Vector2(1872, 800)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Gardener"
 greetings = PackedStringArray("Healthy soil, healthy crops.", "Water them every day!", "Morning!")
 walk_sheet = ExtResource("66_kiald")
@@ -1205,7 +742,6 @@ wander_area = Rect2(1792, 704, 160, 192)
 position = Vector2(960, 192)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Botanist"
 greetings = PackedStringArray("These plants are fascinating.", "Seen any rare flowers?", "Hi there!")
 walk_sheet = ExtResource("67_kstpb")
@@ -1216,7 +752,6 @@ wander_area = Rect2(640, 144, 640, 96)
 position = Vector2(1408, 672)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Kid"
 greetings = PackedStringArray("Beep boop!", "Hi!", "Wanna play?")
 walk_sheet = ExtResource("68_86bl1")
@@ -1227,7 +762,6 @@ wander_area = Rect2(1344, 592, 128, 160)
 position = Vector2(1984, 656)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Mechanic"
 greetings = PackedStringArray("Need anything fixed?", "Those solar panels look good.", "Morning, farmer!")
 walk_sheet = ExtResource("69_6q0un")
@@ -1237,100 +771,54 @@ wander_area = Rect2(1840, 576, 288, 160)
 [node name="HouseGovernment" type="StaticBody2D" parent="Entities" unique_id=518252172 instance=ExtResource("70_a2hje")]
 position = Vector2(2040, 480)
 scale = Vector2(1.8, 1.8)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(100, 72)
 
 [node name="Monument" type="StaticBody2D" parent="Entities" unique_id=2003468972 instance=ExtResource("71_outbo")]
 position = Vector2(2040, 678)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(68.1, 80)
 
 [node name="BannerPole" type="StaticBody2D" parent="Entities" unique_id=1488435656 instance=ExtResource("72_3n7im")]
 position = Vector2(1920, 512)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(24.2, 64)
 
 [node name="BannerPole2" type="StaticBody2D" parent="Entities" unique_id=228787167 instance=ExtResource("72_3n7im")]
 position = Vector2(2160, 512)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(24.2, 64)
 
 [node name="HoverPad" type="StaticBody2D" parent="Entities" unique_id=839814291 instance=ExtResource("73_g7gm4")]
 position = Vector2(2208, 688)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(96, 68.1)
 
 [node name="StreetLamp5" type="StaticBody2D" parent="Entities" unique_id=584685409 instance=ExtResource("53_w2bal")]
 position = Vector2(2109.2964, 717.29645)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12.8, 50)
 
 [node name="StreetLamp6" type="StaticBody2D" parent="Entities" unique_id=2079801572 instance=ExtResource("53_w2bal")]
 position = Vector2(1970.7035, 717.29645)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12.8, 50)
 
 [node name="StreetLamp7" type="StaticBody2D" parent="Entities" unique_id=875505684 instance=ExtResource("53_w2bal")]
 position = Vector2(1970.7035, 578.70355)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12.8, 50)
 
 [node name="StreetLamp8" type="StaticBody2D" parent="Entities" unique_id=1822154272 instance=ExtResource("53_w2bal")]
 position = Vector2(2109.2964, 578.7035)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(12.8, 50)
 
 [node name="FlowerBedRound5" type="StaticBody2D" parent="Entities" unique_id=1060507890 instance=ExtResource("54_ivoyg")]
 position = Vector2(2000, 584)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(63.9, 54)
 
 [node name="FlowerBedRound6" type="StaticBody2D" parent="Entities" unique_id=40277156 instance=ExtResource("54_ivoyg")]
 position = Vector2(2080, 584)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(63.9, 54)
 
 [node name="HousePub" type="StaticBody2D" parent="Entities" unique_id=434294769 instance=ExtResource("74_4nf0p")]
 position = Vector2(1256, 1216)
 scale = Vector2(1.6, 1.6)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(94, 64)
 
 [node name="SignBeach" type="StaticBody2D" parent="Entities" unique_id=1949922422 instance=ExtResource("30_q61ha")]
 position = Vector2(1312, 1104)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(17, 20)
 
 [node name="CafeSet" type="StaticBody2D" parent="Entities" unique_id=94863184 instance=ExtResource("75_t1gv7")]
 position = Vector2(1406, 1256)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(47, 42)
 
 [node name="CafeSet2" type="StaticBody2D" parent="Entities" unique_id=1731772780 instance=ExtResource("75_t1gv7")]
 position = Vector2(1106, 1256)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(47, 42)
 
 [node name="Jack" type="CharacterBody2D" parent="Entities" unique_id=1741172462 instance=ExtResource("38_uru80")]
 position = Vector2(1212, 1462)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Fisherman"
 dialogue_id = &"beach_encounter"
 done_flag = &"fisherman_introduction_complete"
@@ -1341,177 +829,92 @@ walk_sheet = ExtResource("76_qrqqq")
 
 [node name="TreePalm" type="StaticBody2D" parent="Entities" unique_id=571210429 instance=ExtResource("77_vjtf6")]
 position = Vector2(2024, 1164)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm2" type="StaticBody2D" parent="Entities" unique_id=1975758351 instance=ExtResource("77_vjtf6")]
 position = Vector2(1592, 1148)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm3" type="StaticBody2D" parent="Entities" unique_id=953995914 instance=ExtResource("77_vjtf6")]
 position = Vector2(1976, 1164)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm4" type="StaticBody2D" parent="Entities" unique_id=390122536 instance=ExtResource("77_vjtf6")]
 position = Vector2(1672, 1100)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm5" type="StaticBody2D" parent="Entities" unique_id=144270877 instance=ExtResource("77_vjtf6")]
 position = Vector2(1688, 1132)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm6" type="StaticBody2D" parent="Entities" unique_id=520792789 instance=ExtResource("77_vjtf6")]
 position = Vector2(216, 1180)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm7" type="StaticBody2D" parent="Entities" unique_id=1183501359 instance=ExtResource("77_vjtf6")]
 position = Vector2(1544, 1164)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm8" type="StaticBody2D" parent="Entities" unique_id=1620617264 instance=ExtResource("77_vjtf6")]
 position = Vector2(504, 1132)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm9" type="StaticBody2D" parent="Entities" unique_id=99464853 instance=ExtResource("77_vjtf6")]
 position = Vector2(1064, 1148)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm10" type="StaticBody2D" parent="Entities" unique_id=123612747 instance=ExtResource("77_vjtf6")]
 position = Vector2(456, 1148)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm11" type="StaticBody2D" parent="Entities" unique_id=841338316 instance=ExtResource("77_vjtf6")]
 position = Vector2(2152, 1148)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm12" type="StaticBody2D" parent="Entities" unique_id=1557081031 instance=ExtResource("77_vjtf6")]
 position = Vector2(2200, 1148)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm13" type="StaticBody2D" parent="Entities" unique_id=1214229535 instance=ExtResource("77_vjtf6")]
 position = Vector2(1032, 1164)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm14" type="StaticBody2D" parent="Entities" unique_id=2094538927 instance=ExtResource("77_vjtf6")]
 position = Vector2(1784, 1180)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm15" type="StaticBody2D" parent="Entities" unique_id=1001681007 instance=ExtResource("77_vjtf6")]
 position = Vector2(616, 1132)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="TreePalm16" type="StaticBody2D" parent="Entities" unique_id=1972554856 instance=ExtResource("77_vjtf6")]
 position = Vector2(760, 1148)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(76.6, 96)
 
 [node name="SeaRockFlat" type="StaticBody2D" parent="Entities" unique_id=1263525220 instance=ExtResource("78_72t3a")]
 position = Vector2(1448, 1372)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(52, 28.2)
 
 [node name="SeaRockFlat2" type="StaticBody2D" parent="Entities" unique_id=229588370 instance=ExtResource("78_72t3a")]
 position = Vector2(1032, 1372)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(52, 28.2)
 
 [node name="SeaRocks" type="StaticBody2D" parent="Entities" unique_id=2066547359 instance=ExtResource("79_dsija")]
 position = Vector2(1720, 1356)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(46, 28.1)
 
 [node name="SeaRocks2" type="StaticBody2D" parent="Entities" unique_id=665402319 instance=ExtResource("79_dsija")]
 position = Vector2(1384, 1372)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(46, 28.1)
 
 [node name="SeaRockTall" type="StaticBody2D" parent="Entities" unique_id=212171390 instance=ExtResource("80_6kdfi")]
 position = Vector2(1608, 1372)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(35.4, 34)
 
 [node name="SeaRockFlat3" type="StaticBody2D" parent="Entities" unique_id=739116887 instance=ExtResource("78_72t3a")]
 position = Vector2(2072, 1356)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(52, 28.2)
 
 [node name="SeaRocks3" type="StaticBody2D" parent="Entities" unique_id=1756934414 instance=ExtResource("79_dsija")]
 position = Vector2(520, 1340)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(46, 28.1)
 
 [node name="SeaRockTall2" type="StaticBody2D" parent="Entities" unique_id=101962130 instance=ExtResource("80_6kdfi")]
 position = Vector2(552, 1340)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(35.4, 34)
 
 [node name="SeaRocks4" type="StaticBody2D" parent="Entities" unique_id=1248949878 instance=ExtResource("79_dsija")]
 position = Vector2(296, 1324)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(46, 28.1)
 
 [node name="SeaRockFlat4" type="StaticBody2D" parent="Entities" unique_id=1770750488 instance=ExtResource("78_72t3a")]
 position = Vector2(216, 1340)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(52, 28.2)
 
 [node name="SeaRocks5" type="StaticBody2D" parent="Entities" unique_id=953028867 instance=ExtResource("79_dsija")]
 position = Vector2(424, 1372)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(46, 28.1)
 
 [node name="SeaRocks6" type="StaticBody2D" parent="Entities" unique_id=2121472736 instance=ExtResource("79_dsija")]
 position = Vector2(344, 1356)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(46, 28.1)
 
 [node name="VillagerBoyBackpack" type="CharacterBody2D" parent="Entities" unique_id=1946207087 instance=ExtResource("38_uru80")]
 position = Vector2(640, 1200)
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("39_gfrci")
 npc_name = "Kid"
 greetings = PackedStringArray("Race you to the water!", "I found a shell!", "Hi, farmer!")
 walk_sheet = ExtResource("81_xjpyv")
@@ -1529,2961 +932,1482 @@ position = Vector2(1808, 222)
 
 [node name="ReedsTall" type="StaticBody2D" parent="Entities" unique_id=423546914 instance=ExtResource("84_h0ktl")]
 position = Vector2(808, 782)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(29.6, 32)
 
 [node name="ReedsShort" type="StaticBody2D" parent="Entities" unique_id=1529765370 instance=ExtResource("85_72oqb")]
 position = Vector2(744, 654)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25.3, 22)
 
 [node name="ReedsTall2" type="StaticBody2D" parent="Entities" unique_id=1350216758 instance=ExtResource("84_h0ktl")]
 position = Vector2(840, 718)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(29.6, 32)
 
 [node name="ReedsShort2" type="StaticBody2D" parent="Entities" unique_id=974235951 instance=ExtResource("85_72oqb")]
 position = Vector2(712, 798)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25.3, 22)
 
 [node name="ReedsTall3" type="StaticBody2D" parent="Entities" unique_id=2114900097 instance=ExtResource("84_h0ktl")]
 position = Vector2(2248, 766)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(29.6, 32)
 
 [node name="ReedsShort3" type="StaticBody2D" parent="Entities" unique_id=1766113240 instance=ExtResource("85_72oqb")]
 position = Vector2(2264, 798)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25.3, 22)
 
 [node name="ReedsTall4" type="StaticBody2D" parent="Entities" unique_id=632798528 instance=ExtResource("84_h0ktl")]
 position = Vector2(2168, 830)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(29.6, 32)
 
 [node name="ReedsShort4" type="StaticBody2D" parent="Entities" unique_id=1948789420 instance=ExtResource("85_72oqb")]
 position = Vector2(2216, 750)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25.3, 22)
 
 [node name="MountainPile" type="StaticBody2D" parent="Entities" unique_id=335921411 instance=ExtResource("86_8ogw8")]
 position = Vector2(1539, 40)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak" type="StaticBody2D" parent="Entities" unique_id=1583926780 instance=ExtResource("87_vr8x1")]
 position = Vector2(1595, 47)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak2" type="StaticBody2D" parent="Entities" unique_id=231088243 instance=ExtResource("87_vr8x1")]
 position = Vector2(1645, 44)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge" type="StaticBody2D" parent="Entities" unique_id=1712602747 instance=ExtResource("88_pyit2")]
 position = Vector2(1701, 43)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge2" type="StaticBody2D" parent="Entities" unique_id=246679866 instance=ExtResource("88_pyit2")]
 position = Vector2(1770, 41)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak3" type="StaticBody2D" parent="Entities" unique_id=686971869 instance=ExtResource("87_vr8x1")]
 position = Vector2(1826, 43)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge3" type="StaticBody2D" parent="Entities" unique_id=1050281241 instance=ExtResource("88_pyit2")]
 position = Vector2(1890, 47)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge4" type="StaticBody2D" parent="Entities" unique_id=1920449124 instance=ExtResource("88_pyit2")]
 position = Vector2(1943, 47)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile2" type="StaticBody2D" parent="Entities" unique_id=248470227 instance=ExtResource("86_8ogw8")]
 position = Vector2(2006, 45)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak4" type="StaticBody2D" parent="Entities" unique_id=23997923 instance=ExtResource("87_vr8x1")]
 position = Vector2(2064, 52)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak5" type="StaticBody2D" parent="Entities" unique_id=1757650984 instance=ExtResource("87_vr8x1")]
 position = Vector2(2134, 51)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak6" type="StaticBody2D" parent="Entities" unique_id=1252733122 instance=ExtResource("87_vr8x1")]
 position = Vector2(2190, 50)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge5" type="StaticBody2D" parent="Entities" unique_id=1193087876 instance=ExtResource("88_pyit2")]
 position = Vector2(2248, 47)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile3" type="StaticBody2D" parent="Entities" unique_id=936826992 instance=ExtResource("86_8ogw8")]
 position = Vector2(2311, 46)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge6" type="StaticBody2D" parent="Entities" unique_id=1023241297 instance=ExtResource("88_pyit2")]
 position = Vector2(2369, 45)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile4" type="StaticBody2D" parent="Entities" unique_id=2129335217 instance=ExtResource("86_8ogw8")]
 position = Vector2(1570, 80)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak7" type="StaticBody2D" parent="Entities" unique_id=908190275 instance=ExtResource("87_vr8x1")]
 position = Vector2(1626, 82)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile5" type="StaticBody2D" parent="Entities" unique_id=2125857988 instance=ExtResource("86_8ogw8")]
 position = Vector2(1689, 82)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak8" type="StaticBody2D" parent="Entities" unique_id=115395012 instance=ExtResource("87_vr8x1")]
 position = Vector2(1732, 79)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge7" type="StaticBody2D" parent="Entities" unique_id=1291175605 instance=ExtResource("88_pyit2")]
 position = Vector2(1804, 87)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak9" type="StaticBody2D" parent="Entities" unique_id=1376587991 instance=ExtResource("87_vr8x1")]
 position = Vector2(1859, 80)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak10" type="StaticBody2D" parent="Entities" unique_id=1481785702 instance=ExtResource("87_vr8x1")]
 position = Vector2(1913, 82)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak11" type="StaticBody2D" parent="Entities" unique_id=309647534 instance=ExtResource("87_vr8x1")]
 position = Vector2(1980, 85)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile6" type="StaticBody2D" parent="Entities" unique_id=839237939 instance=ExtResource("86_8ogw8")]
 position = Vector2(2048, 87)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile7" type="StaticBody2D" parent="Entities" unique_id=1187024624 instance=ExtResource("86_8ogw8")]
 position = Vector2(2104, 80)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile8" type="StaticBody2D" parent="Entities" unique_id=2134420430 instance=ExtResource("86_8ogw8")]
 position = Vector2(2157, 87)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile9" type="StaticBody2D" parent="Entities" unique_id=2010025218 instance=ExtResource("86_8ogw8")]
 position = Vector2(2219, 90)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge8" type="StaticBody2D" parent="Entities" unique_id=1138499311 instance=ExtResource("88_pyit2")]
 position = Vector2(2278, 84)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge9" type="StaticBody2D" parent="Entities" unique_id=814261378 instance=ExtResource("88_pyit2")]
 position = Vector2(2339, 81)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge10" type="StaticBody2D" parent="Entities" unique_id=1188168967 instance=ExtResource("88_pyit2")]
 position = Vector2(1600, 124)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak12" type="StaticBody2D" parent="Entities" unique_id=1187685421 instance=ExtResource("87_vr8x1")]
 position = Vector2(1653, 127)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge11" type="StaticBody2D" parent="Entities" unique_id=198721901 instance=ExtResource("88_pyit2")]
 position = Vector2(1707, 125)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile10" type="StaticBody2D" parent="Entities" unique_id=1414160117 instance=ExtResource("86_8ogw8")]
 position = Vector2(1838, 118)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak13" type="StaticBody2D" parent="Entities" unique_id=289426238 instance=ExtResource("87_vr8x1")]
 position = Vector2(1889, 120)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge12" type="StaticBody2D" parent="Entities" unique_id=1219750195 instance=ExtResource("88_pyit2")]
 position = Vector2(1956, 118)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge13" type="StaticBody2D" parent="Entities" unique_id=1755502965 instance=ExtResource("88_pyit2")]
 position = Vector2(2014, 124)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge14" type="StaticBody2D" parent="Entities" unique_id=1290456579 instance=ExtResource("88_pyit2")]
 position = Vector2(2068, 126)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak14" type="StaticBody2D" parent="Entities" unique_id=2095229360 instance=ExtResource("87_vr8x1")]
 position = Vector2(2121, 123)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak15" type="StaticBody2D" parent="Entities" unique_id=327203349 instance=ExtResource("87_vr8x1")]
 position = Vector2(2198, 126)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge15" type="StaticBody2D" parent="Entities" unique_id=1935590965 instance=ExtResource("88_pyit2")]
 position = Vector2(2253, 117)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge16" type="StaticBody2D" parent="Entities" unique_id=1695952807 instance=ExtResource("88_pyit2")]
 position = Vector2(2303, 127)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak16" type="StaticBody2D" parent="Entities" unique_id=609714045 instance=ExtResource("87_vr8x1")]
 position = Vector2(2380, 121)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge17" type="StaticBody2D" parent="Entities" unique_id=1005913729 instance=ExtResource("88_pyit2")]
 position = Vector2(1559, 165)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile11" type="StaticBody2D" parent="Entities" unique_id=136426183 instance=ExtResource("86_8ogw8")]
 position = Vector2(1613, 159)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak17" type="StaticBody2D" parent="Entities" unique_id=1973840093 instance=ExtResource("87_vr8x1")]
 position = Vector2(1920, 166)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile12" type="StaticBody2D" parent="Entities" unique_id=95180962 instance=ExtResource("86_8ogw8")]
 position = Vector2(1976, 162)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile13" type="StaticBody2D" parent="Entities" unique_id=1026490844 instance=ExtResource("86_8ogw8")]
 position = Vector2(2034, 161)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile14" type="StaticBody2D" parent="Entities" unique_id=1297403211 instance=ExtResource("86_8ogw8")]
 position = Vector2(2094, 160)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge18" type="StaticBody2D" parent="Entities" unique_id=186397453 instance=ExtResource("88_pyit2")]
 position = Vector2(2163, 158)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge19" type="StaticBody2D" parent="Entities" unique_id=148817909 instance=ExtResource("88_pyit2")]
 position = Vector2(2223, 157)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile15" type="StaticBody2D" parent="Entities" unique_id=1844660322 instance=ExtResource("86_8ogw8")]
 position = Vector2(2288, 160)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge20" type="StaticBody2D" parent="Entities" unique_id=1991067223 instance=ExtResource("88_pyit2")]
 position = Vector2(2007, 199)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak18" type="StaticBody2D" parent="Entities" unique_id=823532223 instance=ExtResource("87_vr8x1")]
 position = Vector2(2063, 200)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge21" type="StaticBody2D" parent="Entities" unique_id=761280937 instance=ExtResource("88_pyit2")]
 position = Vector2(2138, 204)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak19" type="StaticBody2D" parent="Entities" unique_id=1965430288 instance=ExtResource("87_vr8x1")]
 position = Vector2(2318, 202)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge22" type="StaticBody2D" parent="Entities" unique_id=1619855651 instance=ExtResource("88_pyit2")]
 position = Vector2(2373, 196)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile16" type="StaticBody2D" parent="Entities" unique_id=1229138237 instance=ExtResource("86_8ogw8")]
 position = Vector2(2340, 232)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile17" type="StaticBody2D" parent="Entities" unique_id=1086099326 instance=ExtResource("86_8ogw8")]
 position = Vector2(2315, 270)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge23" type="StaticBody2D" parent="Entities" unique_id=1988099414 instance=ExtResource("88_pyit2")]
 position = Vector2(2365, 272)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile18" type="StaticBody2D" parent="Entities" unique_id=359054595 instance=ExtResource("86_8ogw8")]
 position = Vector2(2272, 316)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile19" type="StaticBody2D" parent="Entities" unique_id=614509066 instance=ExtResource("86_8ogw8")]
 position = Vector2(2339, 313)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge24" type="StaticBody2D" parent="Entities" unique_id=474333345 instance=ExtResource("88_pyit2")]
 position = Vector2(2314, 346)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile20" type="StaticBody2D" parent="Entities" unique_id=621904446 instance=ExtResource("86_8ogw8")]
 position = Vector2(2375, 351)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge25" type="StaticBody2D" parent="Entities" unique_id=1969547382 instance=ExtResource("88_pyit2")]
 position = Vector2(2224, 387)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge26" type="StaticBody2D" parent="Entities" unique_id=1072414387 instance=ExtResource("88_pyit2")]
 position = Vector2(2290, 384)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile21" type="StaticBody2D" parent="Entities" unique_id=1381788051 instance=ExtResource("86_8ogw8")]
 position = Vector2(2339, 392)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge27" type="StaticBody2D" parent="Entities" unique_id=1150445299 instance=ExtResource("88_pyit2")]
 position = Vector2(2241, 423)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak20" type="StaticBody2D" parent="Entities" unique_id=212719031 instance=ExtResource("87_vr8x1")]
 position = Vector2(2308, 421)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile22" type="StaticBody2D" parent="Entities" unique_id=1664567780 instance=ExtResource("86_8ogw8")]
 position = Vector2(2363, 421)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge28" type="StaticBody2D" parent="Entities" unique_id=711042393 instance=ExtResource("88_pyit2")]
 position = Vector2(2288, 467)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge29" type="StaticBody2D" parent="Entities" unique_id=1432683463 instance=ExtResource("88_pyit2")]
 position = Vector2(2344, 467)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile23" type="StaticBody2D" parent="Entities" unique_id=1873939521 instance=ExtResource("86_8ogw8")]
 position = Vector2(2304, 499)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile24" type="StaticBody2D" parent="Entities" unique_id=881039066 instance=ExtResource("86_8ogw8")]
 position = Vector2(2376, 506)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak21" type="StaticBody2D" parent="Entities" unique_id=1705446200 instance=ExtResource("87_vr8x1")]
 position = Vector2(2289, 536)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak22" type="StaticBody2D" parent="Entities" unique_id=1396782975 instance=ExtResource("87_vr8x1")]
 position = Vector2(2343, 538)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile25" type="StaticBody2D" parent="Entities" unique_id=1407988474 instance=ExtResource("86_8ogw8")]
 position = Vector2(2318, 575)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak23" type="StaticBody2D" parent="Entities" unique_id=1102802405 instance=ExtResource("87_vr8x1")]
 position = Vector2(2374, 576)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge30" type="StaticBody2D" parent="Entities" unique_id=68781526 instance=ExtResource("88_pyit2")]
 position = Vector2(2287, 615)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak24" type="StaticBody2D" parent="Entities" unique_id=494748306 instance=ExtResource("87_vr8x1")]
 position = Vector2(2347, 615)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak25" type="StaticBody2D" parent="Entities" unique_id=1704701440 instance=ExtResource("87_vr8x1")]
 position = Vector2(2313, 649)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak26" type="StaticBody2D" parent="Entities" unique_id=1727876360 instance=ExtResource("87_vr8x1")]
 position = Vector2(2376, 658)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile26" type="StaticBody2D" parent="Entities" unique_id=1153269826 instance=ExtResource("86_8ogw8")]
 position = Vector2(2343, 695)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile27" type="StaticBody2D" parent="Entities" unique_id=1304598455 instance=ExtResource("86_8ogw8")]
 position = Vector2(2304, 729)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile28" type="StaticBody2D" parent="Entities" unique_id=1023438455 instance=ExtResource("86_8ogw8")]
 position = Vector2(2361, 726)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile29" type="StaticBody2D" parent="Entities" unique_id=2016196510 instance=ExtResource("86_8ogw8")]
 position = Vector2(2342, 766)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak27" type="StaticBody2D" parent="Entities" unique_id=1173348408 instance=ExtResource("87_vr8x1")]
 position = Vector2(2314, 810)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile30" type="StaticBody2D" parent="Entities" unique_id=851485991 instance=ExtResource("86_8ogw8")]
 position = Vector2(2366, 805)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile31" type="StaticBody2D" parent="Entities" unique_id=1043737303 instance=ExtResource("86_8ogw8")]
 position = Vector2(2290, 847)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge31" type="StaticBody2D" parent="Entities" unique_id=2081368248 instance=ExtResource("88_pyit2")]
 position = Vector2(2349, 843)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile32" type="StaticBody2D" parent="Entities" unique_id=1849565456 instance=ExtResource("86_8ogw8")]
 position = Vector2(2314, 879)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge32" type="StaticBody2D" parent="Entities" unique_id=244122209 instance=ExtResource("88_pyit2")]
 position = Vector2(2368, 881)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak28" type="StaticBody2D" parent="Entities" unique_id=1211649948 instance=ExtResource("87_vr8x1")]
 position = Vector2(2290, 916)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge33" type="StaticBody2D" parent="Entities" unique_id=979705188 instance=ExtResource("88_pyit2")]
 position = Vector2(2347, 926)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile33" type="StaticBody2D" parent="Entities" unique_id=807861969 instance=ExtResource("86_8ogw8")]
 position = Vector2(2246, 963)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak29" type="StaticBody2D" parent="Entities" unique_id=582930223 instance=ExtResource("87_vr8x1")]
 position = Vector2(2310, 962)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak30" type="StaticBody2D" parent="Entities" unique_id=2002177480 instance=ExtResource("87_vr8x1")]
 position = Vector2(2371, 958)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile34" type="StaticBody2D" parent="Entities" unique_id=545311983 instance=ExtResource("86_8ogw8")]
 position = Vector2(2342, 998)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak31" type="StaticBody2D" parent="Entities" unique_id=1701912064 instance=ExtResource("87_vr8x1")]
 position = Vector2(21, 1033)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak32" type="StaticBody2D" parent="Entities" unique_id=2010273181 instance=ExtResource("87_vr8x1")]
 position = Vector2(83, 1028)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak33" type="StaticBody2D" parent="Entities" unique_id=27546847 instance=ExtResource("87_vr8x1")]
 position = Vector2(2259, 1035)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile35" type="StaticBody2D" parent="Entities" unique_id=1772672330 instance=ExtResource("86_8ogw8")]
 position = Vector2(2317, 1033)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge34" type="StaticBody2D" parent="Entities" unique_id=1333048224 instance=ExtResource("88_pyit2")]
 position = Vector2(2362, 1036)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak34" type="StaticBody2D" parent="Entities" unique_id=204861837 instance=ExtResource("87_vr8x1")]
 position = Vector2(-9, 1072)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak35" type="StaticBody2D" parent="Entities" unique_id=1168670517 instance=ExtResource("87_vr8x1")]
 position = Vector2(60, 1074)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge35" type="StaticBody2D" parent="Entities" unique_id=178550921 instance=ExtResource("88_pyit2")]
 position = Vector2(2284, 1075)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge36" type="StaticBody2D" parent="Entities" unique_id=189008034 instance=ExtResource("88_pyit2")]
 position = Vector2(2347, 1071)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile36" type="StaticBody2D" parent="Entities" unique_id=579158649 instance=ExtResource("86_8ogw8")]
 position = Vector2(32, 1111)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile37" type="StaticBody2D" parent="Entities" unique_id=618601970 instance=ExtResource("86_8ogw8")]
 position = Vector2(92, 1112)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge37" type="StaticBody2D" parent="Entities" unique_id=1000537748 instance=ExtResource("88_pyit2")]
 position = Vector2(2249, 1115)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge38" type="StaticBody2D" parent="Entities" unique_id=1235176815 instance=ExtResource("88_pyit2")]
 position = Vector2(2319, 1110)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak36" type="StaticBody2D" parent="Entities" unique_id=2049132818 instance=ExtResource("87_vr8x1")]
 position = Vector2(2367, 1109)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge39" type="StaticBody2D" parent="Entities" unique_id=949069340 instance=ExtResource("88_pyit2")]
 position = Vector2(-5, 1146)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainRidge40" type="StaticBody2D" parent="Entities" unique_id=1663804396 instance=ExtResource("88_pyit2")]
 position = Vector2(70, 1148)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile38" type="StaticBody2D" parent="Entities" unique_id=2110372565 instance=ExtResource("86_8ogw8")]
 position = Vector2(2277, 1152)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak37" type="StaticBody2D" parent="Entities" unique_id=187312235 instance=ExtResource("87_vr8x1")]
 position = Vector2(2340, 1145)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge41" type="StaticBody2D" parent="Entities" unique_id=20543561 instance=ExtResource("88_pyit2")]
 position = Vector2(20, 1189)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPile39" type="StaticBody2D" parent="Entities" unique_id=1972957750 instance=ExtResource("86_8ogw8")]
 position = Vector2(83, 1188)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak38" type="StaticBody2D" parent="Entities" unique_id=576226015 instance=ExtResource("87_vr8x1")]
 position = Vector2(2258, 1181)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak39" type="StaticBody2D" parent="Entities" unique_id=659708978 instance=ExtResource("87_vr8x1")]
 position = Vector2(2305, 1184)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge42" type="StaticBody2D" parent="Entities" unique_id=509997933 instance=ExtResource("88_pyit2")]
 position = Vector2(2378, 1186)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak40" type="StaticBody2D" parent="Entities" unique_id=1649286073 instance=ExtResource("87_vr8x1")]
 position = Vector2(4, 1229)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile40" type="StaticBody2D" parent="Entities" unique_id=2023068523 instance=ExtResource("86_8ogw8")]
 position = Vector2(56, 1226)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak41" type="StaticBody2D" parent="Entities" unique_id=334451724 instance=ExtResource("87_vr8x1")]
 position = Vector2(2288, 1223)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainRidge43" type="StaticBody2D" parent="Entities" unique_id=796251410 instance=ExtResource("88_pyit2")]
 position = Vector2(2337, 1221)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="MountainPeak42" type="StaticBody2D" parent="Entities" unique_id=972075833 instance=ExtResource("87_vr8x1")]
 position = Vector2(25, 1260)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile41" type="StaticBody2D" parent="Entities" unique_id=1404743226 instance=ExtResource("86_8ogw8")]
 position = Vector2(2260, 1267)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile42" type="StaticBody2D" parent="Entities" unique_id=1897530669 instance=ExtResource("86_8ogw8")]
 position = Vector2(2318, 1260)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPile43" type="StaticBody2D" parent="Entities" unique_id=1579072037 instance=ExtResource("86_8ogw8")]
 position = Vector2(2374, 1258)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak43" type="StaticBody2D" parent="Entities" unique_id=788687597 instance=ExtResource("87_vr8x1")]
 position = Vector2(4, 1303)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPeak44" type="StaticBody2D" parent="Entities" unique_id=1662347634 instance=ExtResource("87_vr8x1")]
 position = Vector2(61, 1304)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile44" type="StaticBody2D" parent="Entities" unique_id=684748322 instance=ExtResource("86_8ogw8")]
 position = Vector2(2282, 1300)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainPeak45" type="StaticBody2D" parent="Entities" unique_id=1456267417 instance=ExtResource("87_vr8x1")]
 position = Vector2(2332, 1304)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(113.2, 128)
 
 [node name="MountainPile45" type="StaticBody2D" parent="Entities" unique_id=763663942 instance=ExtResource("86_8ogw8")]
 position = Vector2(86, 1335)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(78.3, 54)
 
 [node name="MountainRidge44" type="StaticBody2D" parent="Entities" unique_id=1874108596 instance=ExtResource("88_pyit2")]
 position = Vector2(2305, 1335)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(150.2, 90)
 
 [node name="TreeOak2" type="StaticBody2D" parent="Entities" unique_id=2061719934 instance=ExtResource("89_pgw3p")]
 position = Vector2(2, 7)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine" type="StaticBody2D" parent="Entities" unique_id=1402141669 instance=ExtResource("90_5x016")]
 position = Vector2(50, 3)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak" type="StaticBody2D" parent="Entities" unique_id=1432853408 instance=ExtResource("91_f2vqh")]
 position = Vector2(102, 3)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine2" type="StaticBody2D" parent="Entities" unique_id=1026439644 instance=ExtResource("90_5x016")]
 position = Vector2(161, 4)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple" type="StaticBody2D" parent="Entities" unique_id=196803008 instance=ExtResource("92_mbr8n")]
 position = Vector2(229, 4)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="@StaticBody2D@11" type="StaticBody2D" parent="Entities" unique_id=2015047375 instance=ExtResource("91_f2vqh")]
 position = Vector2(281, 6)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine3" type="StaticBody2D" parent="Entities" unique_id=1903022245 instance=ExtResource("90_5x016")]
 position = Vector2(338, 6)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine4" type="StaticBody2D" parent="Entities" unique_id=163018578 instance=ExtResource("90_5x016")]
 position = Vector2(387, 6)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine5" type="StaticBody2D" parent="Entities" unique_id=509068350 instance=ExtResource("90_5x016")]
 position = Vector2(441, 5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine6" type="StaticBody2D" parent="Entities" unique_id=1982639097 instance=ExtResource("90_5x016")]
 position = Vector2(494, 3)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak3" type="StaticBody2D" parent="Entities" unique_id=1584948467 instance=ExtResource("91_f2vqh")]
 position = Vector2(543, 3)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak4" type="StaticBody2D" parent="Entities" unique_id=1662779528 instance=ExtResource("91_f2vqh")]
 position = Vector2(577, 5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak22" type="StaticBody2D" parent="Entities" unique_id=1609043893 instance=ExtResource("89_pgw3p")]
 position = Vector2(646, 5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine7" type="StaticBody2D" parent="Entities" unique_id=1068302253 instance=ExtResource("90_5x016")]
 position = Vector2(706, 1)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak23" type="StaticBody2D" parent="Entities" unique_id=2020567560 instance=ExtResource("89_pgw3p")]
 position = Vector2(755, 4)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine8" type="StaticBody2D" parent="Entities" unique_id=1148570698 instance=ExtResource("90_5x016")]
 position = Vector2(809, 1)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple2" type="StaticBody2D" parent="Entities" unique_id=1246561919 instance=ExtResource("92_mbr8n")]
 position = Vector2(861, 4)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak5" type="StaticBody2D" parent="Entities" unique_id=1578007429 instance=ExtResource("91_f2vqh")]
 position = Vector2(914, 1)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak6" type="StaticBody2D" parent="Entities" unique_id=1402117564 instance=ExtResource("91_f2vqh")]
 position = Vector2(964, 4)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak24" type="StaticBody2D" parent="Entities" unique_id=1591739516 instance=ExtResource("89_pgw3p")]
 position = Vector2(1011, 5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak7" type="StaticBody2D" parent="Entities" unique_id=1209076932 instance=ExtResource("91_f2vqh")]
 position = Vector2(1070, 3)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak8" type="StaticBody2D" parent="Entities" unique_id=1310951260 instance=ExtResource("91_f2vqh")]
 position = Vector2(1121, 7)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak25" type="StaticBody2D" parent="Entities" unique_id=1557303983 instance=ExtResource("89_pgw3p")]
 position = Vector2(1168, 6)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine9" type="StaticBody2D" parent="Entities" unique_id=1234562320 instance=ExtResource("90_5x016")]
 position = Vector2(1218, 3)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine10" type="StaticBody2D" parent="Entities" unique_id=2140405215 instance=ExtResource("90_5x016")]
 position = Vector2(1278, 4)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak26" type="StaticBody2D" parent="Entities" unique_id=1265907830 instance=ExtResource("89_pgw3p")]
 position = Vector2(1322, 4)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine11" type="StaticBody2D" parent="Entities" unique_id=2028288704 instance=ExtResource("90_5x016")]
 position = Vector2(1375, 6)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine12" type="StaticBody2D" parent="Entities" unique_id=2134325291 instance=ExtResource("90_5x016")]
 position = Vector2(1408, 1)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine13" type="StaticBody2D" parent="Entities" unique_id=1333431417 instance=ExtResource("90_5x016")]
 position = Vector2(1478, 5)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak27" type="StaticBody2D" parent="Entities" unique_id=1061919263 instance=ExtResource("89_pgw3p")]
 position = Vector2(12, 26)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak28" type="StaticBody2D" parent="Entities" unique_id=966389697 instance=ExtResource("89_pgw3p")]
 position = Vector2(62, 24)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine14" type="StaticBody2D" parent="Entities" unique_id=2124325252 instance=ExtResource("90_5x016")]
 position = Vector2(120, 23)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak9" type="StaticBody2D" parent="Entities" unique_id=43628023 instance=ExtResource("91_f2vqh")]
 position = Vector2(173, 21)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak10" type="StaticBody2D" parent="Entities" unique_id=2041624811 instance=ExtResource("91_f2vqh")]
 position = Vector2(223, 23)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak29" type="StaticBody2D" parent="Entities" unique_id=1468449026 instance=ExtResource("89_pgw3p")]
 position = Vector2(273, 27)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak210" type="StaticBody2D" parent="Entities" unique_id=664893178 instance=ExtResource("89_pgw3p")]
 position = Vector2(322, 26)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine15" type="StaticBody2D" parent="Entities" unique_id=561562251 instance=ExtResource("90_5x016")]
 position = Vector2(381, 21)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine16" type="StaticBody2D" parent="Entities" unique_id=520249406 instance=ExtResource("90_5x016")]
 position = Vector2(427, 24)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine17" type="StaticBody2D" parent="Entities" unique_id=175719532 instance=ExtResource("90_5x016")]
 position = Vector2(484, 27)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak211" type="StaticBody2D" parent="Entities" unique_id=2060566131 instance=ExtResource("89_pgw3p")]
 position = Vector2(534, 24)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak11" type="StaticBody2D" parent="Entities" unique_id=1135368888 instance=ExtResource("91_f2vqh")]
 position = Vector2(587, 24)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak212" type="StaticBody2D" parent="Entities" unique_id=455999243 instance=ExtResource("89_pgw3p")]
 position = Vector2(638, 25)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine18" type="StaticBody2D" parent="Entities" unique_id=1980662913 instance=ExtResource("90_5x016")]
 position = Vector2(693, 22)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine19" type="StaticBody2D" parent="Entities" unique_id=1042898324 instance=ExtResource("90_5x016")]
 position = Vector2(739, 27)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine20" type="StaticBody2D" parent="Entities" unique_id=1002869548 instance=ExtResource("90_5x016")]
 position = Vector2(798, 25)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak12" type="StaticBody2D" parent="Entities" unique_id=935751235 instance=ExtResource("91_f2vqh")]
 position = Vector2(847, 25)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine21" type="StaticBody2D" parent="Entities" unique_id=1613712065 instance=ExtResource("90_5x016")]
 position = Vector2(893, 26)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple3" type="StaticBody2D" parent="Entities" unique_id=719857013 instance=ExtResource("92_mbr8n")]
 position = Vector2(952, 23)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine22" type="StaticBody2D" parent="Entities" unique_id=1990084631 instance=ExtResource("90_5x016")]
 position = Vector2(1004, 25)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak13" type="StaticBody2D" parent="Entities" unique_id=1402174055 instance=ExtResource("91_f2vqh")]
 position = Vector2(1050, 23)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine23" type="StaticBody2D" parent="Entities" unique_id=1889729559 instance=ExtResource("90_5x016")]
 position = Vector2(1109, 27)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak14" type="StaticBody2D" parent="Entities" unique_id=837570970 instance=ExtResource("91_f2vqh")]
 position = Vector2(1158, 24)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak213" type="StaticBody2D" parent="Entities" unique_id=437855888 instance=ExtResource("89_pgw3p")]
 position = Vector2(1214, 23)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeMaple4" type="StaticBody2D" parent="Entities" unique_id=1398551504 instance=ExtResource("92_mbr8n")]
 position = Vector2(1264, 24)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple5" type="StaticBody2D" parent="Entities" unique_id=1158180806 instance=ExtResource("92_mbr8n")]
 position = Vector2(1317, 25)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak214" type="StaticBody2D" parent="Entities" unique_id=102692879 instance=ExtResource("89_pgw3p")]
 position = Vector2(1368, 22)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak15" type="StaticBody2D" parent="Entities" unique_id=484376627 instance=ExtResource("91_f2vqh")]
 position = Vector2(1413, 22)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak16" type="StaticBody2D" parent="Entities" unique_id=1899638324 instance=ExtResource("91_f2vqh")]
 position = Vector2(1474, 24)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine24" type="StaticBody2D" parent="Entities" unique_id=41722587 instance=ExtResource("90_5x016")]
 position = Vector2(5, 45)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine25" type="StaticBody2D" parent="Entities" unique_id=1065447942 instance=ExtResource("90_5x016")]
 position = Vector2(53, 46)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine26" type="StaticBody2D" parent="Entities" unique_id=887938090 instance=ExtResource("90_5x016")]
 position = Vector2(101, 44)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine27" type="StaticBody2D" parent="Entities" unique_id=1308509703 instance=ExtResource("90_5x016")]
 position = Vector2(155, 44)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine28" type="StaticBody2D" parent="Entities" unique_id=767375175 instance=ExtResource("90_5x016")]
 position = Vector2(203, 46)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple6" type="StaticBody2D" parent="Entities" unique_id=220236183 instance=ExtResource("92_mbr8n")]
 position = Vector2(262, 42)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak215" type="StaticBody2D" parent="Entities" unique_id=1942302473 instance=ExtResource("89_pgw3p")]
 position = Vector2(316, 45)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak17" type="StaticBody2D" parent="Entities" unique_id=848695577 instance=ExtResource("91_f2vqh")]
 position = Vector2(369, 46)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine29" type="StaticBody2D" parent="Entities" unique_id=81158157 instance=ExtResource("90_5x016")]
 position = Vector2(418, 41)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine30" type="StaticBody2D" parent="Entities" unique_id=1061292802 instance=ExtResource("90_5x016")]
 position = Vector2(471, 45)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak216" type="StaticBody2D" parent="Entities" unique_id=953984953 instance=ExtResource("89_pgw3p")]
 position = Vector2(523, 47)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine31" type="StaticBody2D" parent="Entities" unique_id=1771043279 instance=ExtResource("90_5x016")]
 position = Vector2(570, 43)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple7" type="StaticBody2D" parent="Entities" unique_id=141700681 instance=ExtResource("92_mbr8n")]
 position = Vector2(624, 47)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak18" type="StaticBody2D" parent="Entities" unique_id=1676219841 instance=ExtResource("91_f2vqh")]
 position = Vector2(674, 47)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine32" type="StaticBody2D" parent="Entities" unique_id=569804077 instance=ExtResource("90_5x016")]
 position = Vector2(723, 45)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak19" type="StaticBody2D" parent="Entities" unique_id=1316862716 instance=ExtResource("91_f2vqh")]
 position = Vector2(778, 42)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple8" type="StaticBody2D" parent="Entities" unique_id=1583749801 instance=ExtResource("92_mbr8n")]
 position = Vector2(831, 45)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine33" type="StaticBody2D" parent="Entities" unique_id=31087366 instance=ExtResource("90_5x016")]
 position = Vector2(880, 44)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine34" type="StaticBody2D" parent="Entities" unique_id=1908115642 instance=ExtResource("90_5x016")]
 position = Vector2(935, 47)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak217" type="StaticBody2D" parent="Entities" unique_id=1831416301 instance=ExtResource("89_pgw3p")]
 position = Vector2(987, 43)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeMaple9" type="StaticBody2D" parent="Entities" unique_id=1201996739 instance=ExtResource("92_mbr8n")]
 position = Vector2(1039, 45)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak20" type="StaticBody2D" parent="Entities" unique_id=940665993 instance=ExtResource("91_f2vqh")]
 position = Vector2(1088, 41)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine35" type="StaticBody2D" parent="Entities" unique_id=245184082 instance=ExtResource("90_5x016")]
 position = Vector2(1143, 46)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak218" type="StaticBody2D" parent="Entities" unique_id=887944169 instance=ExtResource("89_pgw3p")]
 position = Vector2(1201, 47)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine36" type="StaticBody2D" parent="Entities" unique_id=389607004 instance=ExtResource("90_5x016")]
 position = Vector2(1269, 45)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak219" type="StaticBody2D" parent="Entities" unique_id=1837262505 instance=ExtResource("89_pgw3p")]
 position = Vector2(1331, 43)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak220" type="StaticBody2D" parent="Entities" unique_id=1605390592 instance=ExtResource("89_pgw3p")]
 position = Vector2(1379, 41)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeMaple10" type="StaticBody2D" parent="Entities" unique_id=563797290 instance=ExtResource("92_mbr8n")]
 position = Vector2(1434, 45)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine37" type="StaticBody2D" parent="Entities" unique_id=1274335793 instance=ExtResource("90_5x016")]
 position = Vector2(1480, 44)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine38" type="StaticBody2D" parent="Entities" unique_id=1183481995 instance=ExtResource("90_5x016")]
 position = Vector2(16, 63)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple11" type="StaticBody2D" parent="Entities" unique_id=1425449400 instance=ExtResource("92_mbr8n")]
 position = Vector2(68, 66)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine39" type="StaticBody2D" parent="Entities" unique_id=293231 instance=ExtResource("90_5x016")]
 position = Vector2(117, 66)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak221" type="StaticBody2D" parent="Entities" unique_id=1241125700 instance=ExtResource("89_pgw3p")]
 position = Vector2(173, 63)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine40" type="StaticBody2D" parent="Entities" unique_id=1115568791 instance=ExtResource("90_5x016")]
 position = Vector2(249, 64)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple12" type="StaticBody2D" parent="Entities" unique_id=693112780 instance=ExtResource("92_mbr8n")]
 position = Vector2(302, 61)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak222" type="StaticBody2D" parent="Entities" unique_id=1552052114 instance=ExtResource("89_pgw3p")]
 position = Vector2(322, 66)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak21" type="StaticBody2D" parent="Entities" unique_id=1198219375 instance=ExtResource("91_f2vqh")]
 position = Vector2(381, 63)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="@StaticBody2D@12" type="StaticBody2D" parent="Entities" unique_id=1491420172 instance=ExtResource("91_f2vqh")]
 position = Vector2(428, 62)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine41" type="StaticBody2D" parent="Entities" unique_id=2007271264 instance=ExtResource("90_5x016")]
 position = Vector2(454, 65)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak223" type="StaticBody2D" parent="Entities" unique_id=1890375253 instance=ExtResource("89_pgw3p")]
 position = Vector2(507, 63)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine42" type="StaticBody2D" parent="Entities" unique_id=107883465 instance=ExtResource("90_5x016")]
 position = Vector2(583, 64)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="@StaticBody2D@13" type="StaticBody2D" parent="Entities" unique_id=1351304298 instance=ExtResource("91_f2vqh")]
 position = Vector2(638, 63)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak224" type="StaticBody2D" parent="Entities" unique_id=101523857 instance=ExtResource("89_pgw3p")]
 position = Vector2(693, 65)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="@StaticBody2D@14" type="StaticBody2D" parent="Entities" unique_id=462233512 instance=ExtResource("91_f2vqh")]
 position = Vector2(738, 65)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine43" type="StaticBody2D" parent="Entities" unique_id=872180750 instance=ExtResource("90_5x016")]
 position = Vector2(790, 63)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="@StaticBody2D@15" type="StaticBody2D" parent="Entities" unique_id=161000155 instance=ExtResource("91_f2vqh")]
 position = Vector2(818, 66)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="@StaticBody2D@16" type="StaticBody2D" parent="Entities" unique_id=229965993 instance=ExtResource("91_f2vqh")]
 position = Vector2(926, 65)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine44" type="StaticBody2D" parent="Entities" unique_id=490887663 instance=ExtResource("90_5x016")]
 position = Vector2(972, 67)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple13" type="StaticBody2D" parent="Entities" unique_id=1200433243 instance=ExtResource("92_mbr8n")]
 position = Vector2(1024, 63)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple14" type="StaticBody2D" parent="Entities" unique_id=935414416 instance=ExtResource("92_mbr8n")]
 position = Vector2(1081, 62)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak225" type="StaticBody2D" parent="Entities" unique_id=2001379568 instance=ExtResource("89_pgw3p")]
 position = Vector2(1104, 66)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeMaple15" type="StaticBody2D" parent="Entities" unique_id=540543448 instance=ExtResource("92_mbr8n")]
 position = Vector2(1154, 61)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine45" type="StaticBody2D" parent="Entities" unique_id=1481668626 instance=ExtResource("90_5x016")]
 position = Vector2(1236, 63)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="@StaticBody2D@17" type="StaticBody2D" parent="Entities" unique_id=820637813 instance=ExtResource("91_f2vqh")]
 position = Vector2(1289, 62)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak226" type="StaticBody2D" parent="Entities" unique_id=549643044 instance=ExtResource("89_pgw3p")]
 position = Vector2(1342, 61)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeMaple16" type="StaticBody2D" parent="Entities" unique_id=2077010515 instance=ExtResource("92_mbr8n")]
 position = Vector2(1391, 65)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple17" type="StaticBody2D" parent="Entities" unique_id=1662493434 instance=ExtResource("92_mbr8n")]
 position = Vector2(1443, 63)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak227" type="StaticBody2D" parent="Entities" unique_id=1453183345 instance=ExtResource("89_pgw3p")]
 position = Vector2(1469, 65)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeMaple18" type="StaticBody2D" parent="Entities" unique_id=2115887926 instance=ExtResource("92_mbr8n")]
 position = Vector2(-4, 84)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="@StaticBody2D@18" type="StaticBody2D" parent="Entities" unique_id=1284196904 instance=ExtResource("91_f2vqh")]
 position = Vector2(51, 84)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="@StaticBody2D@19" type="StaticBody2D" parent="Entities" unique_id=1009899780 instance=ExtResource("91_f2vqh")]
 position = Vector2(108, 86)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine46" type="StaticBody2D" parent="Entities" unique_id=20842212 instance=ExtResource("90_5x016")]
 position = Vector2(151, 86)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine47" type="StaticBody2D" parent="Entities" unique_id=566307934 instance=ExtResource("90_5x016")]
 position = Vector2(205, 86)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak30" type="StaticBody2D" parent="Entities" unique_id=1032391078 instance=ExtResource("91_f2vqh")]
 position = Vector2(261, 83)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine48" type="StaticBody2D" parent="Entities" unique_id=1496538669 instance=ExtResource("90_5x016")]
 position = Vector2(362, 85)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak31" type="StaticBody2D" parent="Entities" unique_id=1174807966 instance=ExtResource("91_f2vqh")]
 position = Vector2(442, 87)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine49" type="StaticBody2D" parent="Entities" unique_id=1629723456 instance=ExtResource("90_5x016")]
 position = Vector2(494, 87)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="BoulderSmall" type="StaticBody2D" parent="Entities" unique_id=2076174030 instance=ExtResource("93_c6067")]
 position = Vector2(543, 81)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.9, 16)
 
 [node name="Stump" type="StaticBody2D" parent="Entities" unique_id=847017564 instance=ExtResource("94_ftrfh")]
 position = Vector2(601, 84)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(31.1, 22)
 
 [node name="TreeOak228" type="StaticBody2D" parent="Entities" unique_id=1212310447 instance=ExtResource("89_pgw3p")]
 position = Vector2(699, 84)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine50" type="StaticBody2D" parent="Entities" unique_id=1309438674 instance=ExtResource("90_5x016")]
 position = Vector2(801, 86)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple19" type="StaticBody2D" parent="Entities" unique_id=1972935270 instance=ExtResource("92_mbr8n")]
 position = Vector2(1010, 82)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine51" type="StaticBody2D" parent="Entities" unique_id=1745148417 instance=ExtResource("90_5x016")]
 position = Vector2(1066, 83)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeCherry7" type="StaticBody2D" parent="Entities" unique_id=1346516368 instance=ExtResource("56_8r4le")]
 position = Vector2(1246, 81)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreeOak32" type="StaticBody2D" parent="Entities" unique_id=840796180 instance=ExtResource("91_f2vqh")]
 position = Vector2(1356, 82)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple20" type="StaticBody2D" parent="Entities" unique_id=53923985 instance=ExtResource("92_mbr8n")]
 position = Vector2(1402, 86)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple21" type="StaticBody2D" parent="Entities" unique_id=301492025 instance=ExtResource("92_mbr8n")]
 position = Vector2(18, 105)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak33" type="StaticBody2D" parent="Entities" unique_id=1218196735 instance=ExtResource("91_f2vqh")]
 position = Vector2(67, 103)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple22" type="StaticBody2D" parent="Entities" unique_id=1048630276 instance=ExtResource("92_mbr8n")]
 position = Vector2(327, 106)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple23" type="StaticBody2D" parent="Entities" unique_id=1455273336 instance=ExtResource("92_mbr8n")]
 position = Vector2(379, 104)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="BoulderSmall2" type="StaticBody2D" parent="Entities" unique_id=688703791 instance=ExtResource("93_c6067")]
 position = Vector2(530, 107)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.9, 16)
 
 [node name="BoulderSmall3" type="StaticBody2D" parent="Entities" unique_id=267798088 instance=ExtResource("93_c6067")]
 position = Vector2(689, 104)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.9, 16)
 
 [node name="TreePine52" type="StaticBody2D" parent="Entities" unique_id=875131759 instance=ExtResource("90_5x016")]
 position = Vector2(970, 105)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak229" type="StaticBody2D" parent="Entities" unique_id=560900516 instance=ExtResource("89_pgw3p")]
 position = Vector2(1029, 106)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="StumpSprout" type="StaticBody2D" parent="Entities" unique_id=1958509598 instance=ExtResource("95_x1lsm")]
 position = Vector2(1316, 101)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25.6, 24)
 
 [node name="TreeMaple24" type="StaticBody2D" parent="Entities" unique_id=95577952 instance=ExtResource("92_mbr8n")]
 position = Vector2(1361, 104)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine53" type="StaticBody2D" parent="Entities" unique_id=1953059211 instance=ExtResource("90_5x016")]
 position = Vector2(1470, 104)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine54" type="StaticBody2D" parent="Entities" unique_id=578126398 instance=ExtResource("90_5x016")]
 position = Vector2(0, 125)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine55" type="StaticBody2D" parent="Entities" unique_id=1323771498 instance=ExtResource("90_5x016")]
 position = Vector2(51, 125)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="BoulderLarge" type="StaticBody2D" parent="Entities" unique_id=216779281 instance=ExtResource("96_e4ly1")]
 position = Vector2(263, 125)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="TreeOak34" type="StaticBody2D" parent="Entities" unique_id=427937778 instance=ExtResource("91_f2vqh")]
 position = Vector2(467, 125)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="BoulderLarge2" type="StaticBody2D" parent="Entities" unique_id=738383442 instance=ExtResource("96_e4ly1")]
 position = Vector2(758, 125)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="BoulderMedium" type="StaticBody2D" parent="Entities" unique_id=220492837 instance=ExtResource("97_cueha")]
 position = Vector2(1327, 124)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(33.4, 30)
 
 [node name="TreeOak35" type="StaticBody2D" parent="Entities" unique_id=667250920 instance=ExtResource("91_f2vqh")]
 position = Vector2(1512, 124)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak36" type="StaticBody2D" parent="Entities" unique_id=647900371 instance=ExtResource("91_f2vqh")]
 position = Vector2(16, 146)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple25" type="StaticBody2D" parent="Entities" unique_id=789240654 instance=ExtResource("92_mbr8n")]
 position = Vector2(87, 146)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak37" type="StaticBody2D" parent="Entities" unique_id=288674048 instance=ExtResource("91_f2vqh")]
 position = Vector2(380, 141)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple26" type="StaticBody2D" parent="Entities" unique_id=160594004 instance=ExtResource("92_mbr8n")]
 position = Vector2(485, 146)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak230" type="StaticBody2D" parent="Entities" unique_id=1758623192 instance=ExtResource("89_pgw3p")]
 position = Vector2(583, 146)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine56" type="StaticBody2D" parent="Entities" unique_id=1856976279 instance=ExtResource("90_5x016")]
 position = Vector2(-2, 164)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak38" type="StaticBody2D" parent="Entities" unique_id=226042517 instance=ExtResource("91_f2vqh")]
 position = Vector2(52, 164)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak39" type="StaticBody2D" parent="Entities" unique_id=1420669467 instance=ExtResource("91_f2vqh")]
 position = Vector2(283, 162)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak231" type="StaticBody2D" parent="Entities" unique_id=729939823 instance=ExtResource("89_pgw3p")]
 position = Vector2(341, 164)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine57" type="StaticBody2D" parent="Entities" unique_id=228490273 instance=ExtResource("90_5x016")]
 position = Vector2(465, 167)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine58" type="StaticBody2D" parent="Entities" unique_id=2003758343 instance=ExtResource("90_5x016")]
 position = Vector2(2188, 167)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine59" type="StaticBody2D" parent="Entities" unique_id=1016324017 instance=ExtResource("90_5x016")]
 position = Vector2(15, 186)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak40" type="StaticBody2D" parent="Entities" unique_id=841841636 instance=ExtResource("91_f2vqh")]
 position = Vector2(69, 185)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple27" type="StaticBody2D" parent="Entities" unique_id=82273109 instance=ExtResource("92_mbr8n")]
 position = Vector2(329, 183)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="Stump2" type="StaticBody2D" parent="Entities" unique_id=1717085684 instance=ExtResource("94_ftrfh")]
 position = Vector2(375, 185)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(31.1, 22)
 
 [node name="BoulderMedium2" type="StaticBody2D" parent="Entities" unique_id=149880808 instance=ExtResource("97_cueha")]
 position = Vector2(537, 182)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(33.4, 30)
 
 [node name="TreeOak41" type="StaticBody2D" parent="Entities" unique_id=1962022506 instance=ExtResource("91_f2vqh")]
 position = Vector2(999, 181)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple28" type="StaticBody2D" parent="Entities" unique_id=816438223 instance=ExtResource("92_mbr8n")]
 position = Vector2(1054, 185)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak232" type="StaticBody2D" parent="Entities" unique_id=672612853 instance=ExtResource("89_pgw3p")]
 position = Vector2(0, 206)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak42" type="StaticBody2D" parent="Entities" unique_id=268630239 instance=ExtResource("91_f2vqh")]
 position = Vector2(54, 206)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="BoulderLarge3" type="StaticBody2D" parent="Entities" unique_id=1387568537 instance=ExtResource("96_e4ly1")]
 position = Vector2(211, 206)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="BoulderLarge4" type="StaticBody2D" parent="Entities" unique_id=1660411358 instance=ExtResource("96_e4ly1")]
 position = Vector2(438, 204)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="TreeMaple29" type="StaticBody2D" parent="Entities" unique_id=2112738805 instance=ExtResource("92_mbr8n")]
 position = Vector2(519, 204)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine60" type="StaticBody2D" parent="Entities" unique_id=2066850188 instance=ExtResource("90_5x016")]
 position = Vector2(856, 203)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak43" type="StaticBody2D" parent="Entities" unique_id=1326207859 instance=ExtResource("91_f2vqh")]
 position = Vector2(906, 203)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeCherry8" type="StaticBody2D" parent="Entities" unique_id=584688758 instance=ExtResource("56_8r4le")]
 position = Vector2(1010, 204)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreeCherry9" type="StaticBody2D" parent="Entities" unique_id=1967347785 instance=ExtResource("56_8r4le")]
 position = Vector2(1227, 201)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="BoulderLarge5" type="StaticBody2D" parent="Entities" unique_id=359346939 instance=ExtResource("96_e4ly1")]
 position = Vector2(1589, 204)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="TreePine61" type="StaticBody2D" parent="Entities" unique_id=1505744984 instance=ExtResource("90_5x016")]
 position = Vector2(12, 223)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="StumpSprout2" type="StaticBody2D" parent="Entities" unique_id=970122714 instance=ExtResource("95_x1lsm")]
 position = Vector2(145, 225)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25.6, 24)
 
 [node name="TreeCherry10" type="StaticBody2D" parent="Entities" unique_id=52997412 instance=ExtResource("56_8r4le")]
 position = Vector2(216, 227)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="Log" type="StaticBody2D" parent="Entities" unique_id=1490896952 instance=ExtResource("98_jxlsa")]
 position = Vector2(298, 224)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(64, 29.5)
 
 [node name="BoulderMedium3" type="StaticBody2D" parent="Entities" unique_id=1020848000 instance=ExtResource("97_cueha")]
 position = Vector2(376, 222)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(33.4, 30)
 
 [node name="TreeOak233" type="StaticBody2D" parent="Entities" unique_id=445815716 instance=ExtResource("89_pgw3p")]
 position = Vector2(661, 222)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak44" type="StaticBody2D" parent="Entities" unique_id=782737630 instance=ExtResource("91_f2vqh")]
 position = Vector2(715, 225)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeCherry11" type="StaticBody2D" parent="Entities" unique_id=621009681 instance=ExtResource("56_8r4le")]
 position = Vector2(790, 225)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreePine62" type="StaticBody2D" parent="Entities" unique_id=1175184049 instance=ExtResource("90_5x016")]
 position = Vector2(872, 224)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple30" type="StaticBody2D" parent="Entities" unique_id=1867985626 instance=ExtResource("92_mbr8n")]
 position = Vector2(973, 223)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="StumpSprout3" type="StaticBody2D" parent="Entities" unique_id=58216630 instance=ExtResource("95_x1lsm")]
 position = Vector2(1024, 222)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25.6, 24)
 
 [node name="Log2" type="StaticBody2D" parent="Entities" unique_id=1896070708 instance=ExtResource("98_jxlsa")]
 position = Vector2(1101, 222)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(64, 29.5)
 
 [node name="TreeMaple31" type="StaticBody2D" parent="Entities" unique_id=2142976579 instance=ExtResource("92_mbr8n")]
 position = Vector2(1181, 227)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="BoulderLarge6" type="StaticBody2D" parent="Entities" unique_id=1550072311 instance=ExtResource("96_e4ly1")]
 position = Vector2(1546, 225)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="TreePine63" type="StaticBody2D" parent="Entities" unique_id=34198354 instance=ExtResource("90_5x016")]
 position = Vector2(2063, 224)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine64" type="StaticBody2D" parent="Entities" unique_id=373810049 instance=ExtResource("90_5x016")]
 position = Vector2(-2, 247)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine65" type="StaticBody2D" parent="Entities" unique_id=670933462 instance=ExtResource("90_5x016")]
 position = Vector2(50, 244)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="BoulderLarge7" type="StaticBody2D" parent="Entities" unique_id=1482597444 instance=ExtResource("96_e4ly1")]
 position = Vector2(179, 243)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="BoulderMedium4" type="StaticBody2D" parent="Entities" unique_id=1370592712 instance=ExtResource("97_cueha")]
 position = Vector2(836, 246)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(33.4, 30)
 
 [node name="StumpSprout4" type="StaticBody2D" parent="Entities" unique_id=276185300 instance=ExtResource("95_x1lsm")]
 position = Vector2(882, 241)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25.6, 24)
 
 [node name="BoulderMedium5" type="StaticBody2D" parent="Entities" unique_id=82184528 instance=ExtResource("97_cueha")]
 position = Vector2(1219, 247)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(33.4, 30)
 
 [node name="TreeMaple32" type="StaticBody2D" parent="Entities" unique_id=606845557 instance=ExtResource("92_mbr8n")]
 position = Vector2(1299, 244)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple33" type="StaticBody2D" parent="Entities" unique_id=378571504 instance=ExtResource("92_mbr8n")]
 position = Vector2(1977, 244)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine66" type="StaticBody2D" parent="Entities" unique_id=503024812 instance=ExtResource("90_5x016")]
 position = Vector2(2157, 242)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine67" type="StaticBody2D" parent="Entities" unique_id=1760973988 instance=ExtResource("90_5x016")]
 position = Vector2(11, 266)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak234" type="StaticBody2D" parent="Entities" unique_id=1873204751 instance=ExtResource("89_pgw3p")]
 position = Vector2(63, 261)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="Stump3" type="StaticBody2D" parent="Entities" unique_id=538122667 instance=ExtResource("94_ftrfh")]
 position = Vector2(272, 263)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(31.1, 22)
 
 [node name="BoulderSmall4" type="StaticBody2D" parent="Entities" unique_id=1876841196 instance=ExtResource("93_c6067")]
 position = Vector2(665, 266)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.9, 16)
 
 [node name="TreeOak235" type="StaticBody2D" parent="Entities" unique_id=2066790153 instance=ExtResource("89_pgw3p")]
 position = Vector2(741, 261)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="StumpSprout5" type="StaticBody2D" parent="Entities" unique_id=1009049714 instance=ExtResource("95_x1lsm")]
 position = Vector2(996, 263)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(25.6, 24)
 
 [node name="TreeOak236" type="StaticBody2D" parent="Entities" unique_id=1713478216 instance=ExtResource("89_pgw3p")]
 position = Vector2(1076, 263)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeCherry12" type="StaticBody2D" parent="Entities" unique_id=1252567060 instance=ExtResource("56_8r4le")]
 position = Vector2(1187, 262)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="Stump4" type="StaticBody2D" parent="Entities" unique_id=1078399999 instance=ExtResource("94_ftrfh")]
 position = Vector2(1314, 264)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(31.1, 22)
 
 [node name="TreeMaple34" type="StaticBody2D" parent="Entities" unique_id=879881569 instance=ExtResource("92_mbr8n")]
 position = Vector2(1367, 267)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple35" type="StaticBody2D" parent="Entities" unique_id=1186287683 instance=ExtResource("92_mbr8n")]
 position = Vector2(1577, 267)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak45" type="StaticBody2D" parent="Entities" unique_id=197066080 instance=ExtResource("91_f2vqh")]
 position = Vector2(1992, 265)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak237" type="StaticBody2D" parent="Entities" unique_id=655802437 instance=ExtResource("89_pgw3p")]
 position = Vector2(-3, 286)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak46" type="StaticBody2D" parent="Entities" unique_id=1069793212 instance=ExtResource("91_f2vqh")]
 position = Vector2(56, 285)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak238" type="StaticBody2D" parent="Entities" unique_id=59247779 instance=ExtResource("89_pgw3p")]
 position = Vector2(256, 282)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeCherry13" type="StaticBody2D" parent="Entities" unique_id=2103865383 instance=ExtResource("56_8r4le")]
 position = Vector2(595, 285)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreeOak239" type="StaticBody2D" parent="Entities" unique_id=1017910458 instance=ExtResource("89_pgw3p")]
 position = Vector2(1298, 285)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak47" type="StaticBody2D" parent="Entities" unique_id=742885209 instance=ExtResource("91_f2vqh")]
 position = Vector2(1556, 282)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak48" type="StaticBody2D" parent="Entities" unique_id=376166093 instance=ExtResource("91_f2vqh")]
 position = Vector2(1979, 283)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak240" type="StaticBody2D" parent="Entities" unique_id=531777886 instance=ExtResource("89_pgw3p")]
 position = Vector2(14, 302)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine68" type="StaticBody2D" parent="Entities" unique_id=1526851940 instance=ExtResource("90_5x016")]
 position = Vector2(35, 305)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak241" type="StaticBody2D" parent="Entities" unique_id=961757172 instance=ExtResource("89_pgw3p")]
 position = Vector2(92, 306)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="BoulderSmall5" type="StaticBody2D" parent="Entities" unique_id=1082466518 instance=ExtResource("93_c6067")]
 position = Vector2(797, 303)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.9, 16)
 
 [node name="TreeCherry14" type="StaticBody2D" parent="Entities" unique_id=1860412071 instance=ExtResource("56_8r4le")]
 position = Vector2(1653, 307)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreePine69" type="StaticBody2D" parent="Entities" unique_id=1791583352 instance=ExtResource("90_5x016")]
 position = Vector2(-4, 325)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak49" type="StaticBody2D" parent="Entities" unique_id=331730191 instance=ExtResource("91_f2vqh")]
 position = Vector2(49, 322)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple36" type="StaticBody2D" parent="Entities" unique_id=1808065101 instance=ExtResource("92_mbr8n")]
 position = Vector2(105, 327)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak242" type="StaticBody2D" parent="Entities" unique_id=186255045 instance=ExtResource("89_pgw3p")]
 position = Vector2(755, 327)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine70" type="StaticBody2D" parent="Entities" unique_id=211227836 instance=ExtResource("90_5x016")]
 position = Vector2(805, 324)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeCherry15" type="StaticBody2D" parent="Entities" unique_id=1326887018 instance=ExtResource("56_8r4le")]
 position = Vector2(1304, 323)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreePine71" type="StaticBody2D" parent="Entities" unique_id=14391350 instance=ExtResource("90_5x016")]
 position = Vector2(2240, 324)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple37" type="StaticBody2D" parent="Entities" unique_id=152935901 instance=ExtResource("92_mbr8n")]
 position = Vector2(9, 342)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak243" type="StaticBody2D" parent="Entities" unique_id=737807741 instance=ExtResource("89_pgw3p")]
 position = Vector2(66, 342)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak244" type="StaticBody2D" parent="Entities" unique_id=2001563770 instance=ExtResource("89_pgw3p")]
 position = Vector2(795, 344)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine72" type="StaticBody2D" parent="Entities" unique_id=1966969321 instance=ExtResource("90_5x016")]
 position = Vector2(1029, 341)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine73" type="StaticBody2D" parent="Entities" unique_id=342658782 instance=ExtResource("90_5x016")]
 position = Vector2(1836, 345)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak245" type="StaticBody2D" parent="Entities" unique_id=1500710877 instance=ExtResource("89_pgw3p")]
 position = Vector2(1914, 347)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine74" type="StaticBody2D" parent="Entities" unique_id=965455494 instance=ExtResource("90_5x016")]
 position = Vector2(5, 366)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine75" type="StaticBody2D" parent="Entities" unique_id=549676497 instance=ExtResource("90_5x016")]
 position = Vector2(53, 366)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak246" type="StaticBody2D" parent="Entities" unique_id=593624426 instance=ExtResource("89_pgw3p")]
 position = Vector2(758, 361)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak50" type="StaticBody2D" parent="Entities" unique_id=1387302131 instance=ExtResource("91_f2vqh")]
 position = Vector2(837, 364)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple38" type="StaticBody2D" parent="Entities" unique_id=1105002897 instance=ExtResource("92_mbr8n")]
 position = Vector2(889, 366)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine76" type="StaticBody2D" parent="Entities" unique_id=1315241435 instance=ExtResource("90_5x016")]
 position = Vector2(12, 381)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak247" type="StaticBody2D" parent="Entities" unique_id=802332861 instance=ExtResource("89_pgw3p")]
 position = Vector2(70, 386)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine77" type="StaticBody2D" parent="Entities" unique_id=436418003 instance=ExtResource("90_5x016")]
 position = Vector2(141, 386)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine78" type="StaticBody2D" parent="Entities" unique_id=192036652 instance=ExtResource("90_5x016")]
 position = Vector2(764, 386)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeCherry16" type="StaticBody2D" parent="Entities" unique_id=667233985 instance=ExtResource("56_8r4le")]
 position = Vector2(849, 384)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreeOak51" type="StaticBody2D" parent="Entities" unique_id=176045973 instance=ExtResource("91_f2vqh")]
 position = Vector2(1835, 382)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak248" type="StaticBody2D" parent="Entities" unique_id=474453666 instance=ExtResource("89_pgw3p")]
 position = Vector2(-4, 403)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak52" type="StaticBody2D" parent="Entities" unique_id=1781018539 instance=ExtResource("91_f2vqh")]
 position = Vector2(73, 401)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine79" type="StaticBody2D" parent="Entities" unique_id=143385262 instance=ExtResource("90_5x016")]
 position = Vector2(752, 403)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine80" type="StaticBody2D" parent="Entities" unique_id=338764795 instance=ExtResource("90_5x016")]
 position = Vector2(10, 427)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine81" type="StaticBody2D" parent="Entities" unique_id=1987847685 instance=ExtResource("90_5x016")]
 position = Vector2(65, 422)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak53" type="StaticBody2D" parent="Entities" unique_id=915746018 instance=ExtResource("91_f2vqh")]
 position = Vector2(1811, 425)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak54" type="StaticBody2D" parent="Entities" unique_id=2112079688 instance=ExtResource("91_f2vqh")]
 position = Vector2(4, 446)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple39" type="StaticBody2D" parent="Entities" unique_id=331283906 instance=ExtResource("92_mbr8n")]
 position = Vector2(52, 447)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine82" type="StaticBody2D" parent="Entities" unique_id=99099708 instance=ExtResource("90_5x016")]
 position = Vector2(2387, 445)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine83" type="StaticBody2D" parent="Entities" unique_id=943842986 instance=ExtResource("90_5x016")]
 position = Vector2(12, 464)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine84" type="StaticBody2D" parent="Entities" unique_id=1400923615 instance=ExtResource("90_5x016")]
 position = Vector2(116, 466)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak249" type="StaticBody2D" parent="Entities" unique_id=2103705502 instance=ExtResource("89_pgw3p")]
 position = Vector2(612, 461)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak250" type="StaticBody2D" parent="Entities" unique_id=1785772521 instance=ExtResource("89_pgw3p")]
 position = Vector2(-3, 486)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeMaple40" type="StaticBody2D" parent="Entities" unique_id=1644131236 instance=ExtResource("92_mbr8n")]
 position = Vector2(52, 483)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine85" type="StaticBody2D" parent="Entities" unique_id=1727613530 instance=ExtResource("90_5x016")]
 position = Vector2(17, 506)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine86" type="StaticBody2D" parent="Entities" unique_id=480262617 instance=ExtResource("90_5x016")]
 position = Vector2(92, 504)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak251" type="StaticBody2D" parent="Entities" unique_id=1834799121 instance=ExtResource("89_pgw3p")]
 position = Vector2(-3, 523)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak252" type="StaticBody2D" parent="Entities" unique_id=1322385664 instance=ExtResource("89_pgw3p")]
 position = Vector2(52, 526)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak253" type="StaticBody2D" parent="Entities" unique_id=1877852422 instance=ExtResource("89_pgw3p")]
 position = Vector2(10, 546)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeMaple41" type="StaticBody2D" parent="Entities" unique_id=1371025611 instance=ExtResource("92_mbr8n")]
 position = Vector2(67, 546)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak55" type="StaticBody2D" parent="Entities" unique_id=10086695 instance=ExtResource("91_f2vqh")]
 position = Vector2(0, 566)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine87" type="StaticBody2D" parent="Entities" unique_id=2029501605 instance=ExtResource("90_5x016")]
 position = Vector2(49, 565)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple42" type="StaticBody2D" parent="Entities" unique_id=748768453 instance=ExtResource("92_mbr8n")]
 position = Vector2(1581, 566)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine88" type="StaticBody2D" parent="Entities" unique_id=170017200 instance=ExtResource("90_5x016")]
 position = Vector2(15, 583)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak254" type="StaticBody2D" parent="Entities" unique_id=1222740734 instance=ExtResource("89_pgw3p")]
 position = Vector2(61, 587)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeMaple43" type="StaticBody2D" parent="Entities" unique_id=1287609709 instance=ExtResource("92_mbr8n")]
 position = Vector2(2, 606)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak56" type="StaticBody2D" parent="Entities" unique_id=422542148 instance=ExtResource("91_f2vqh")]
 position = Vector2(57, 605)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple44" type="StaticBody2D" parent="Entities" unique_id=814821398 instance=ExtResource("92_mbr8n")]
 position = Vector2(16, 622)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak57" type="StaticBody2D" parent="Entities" unique_id=2034197381 instance=ExtResource("91_f2vqh")]
 position = Vector2(40, 627)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine89" type="StaticBody2D" parent="Entities" unique_id=1070828609 instance=ExtResource("90_5x016")]
 position = Vector2(93, 624)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple45" type="StaticBody2D" parent="Entities" unique_id=2076827297 instance=ExtResource("92_mbr8n")]
 position = Vector2(-2, 641)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak58" type="StaticBody2D" parent="Entities" unique_id=1748948669 instance=ExtResource("91_f2vqh")]
 position = Vector2(48, 645)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple46" type="StaticBody2D" parent="Entities" unique_id=1870666708 instance=ExtResource("92_mbr8n")]
 position = Vector2(100, 646)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple47" type="StaticBody2D" parent="Entities" unique_id=915709709 instance=ExtResource("92_mbr8n")]
 position = Vector2(14, 664)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine90" type="StaticBody2D" parent="Entities" unique_id=461567902 instance=ExtResource("90_5x016")]
 position = Vector2(61, 666)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak59" type="StaticBody2D" parent="Entities" unique_id=946816570 instance=ExtResource("91_f2vqh")]
 position = Vector2(-1, 687)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple48" type="StaticBody2D" parent="Entities" unique_id=569596437 instance=ExtResource("92_mbr8n")]
 position = Vector2(53, 681)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine91" type="StaticBody2D" parent="Entities" unique_id=1170325497 instance=ExtResource("90_5x016")]
 position = Vector2(100, 686)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple49" type="StaticBody2D" parent="Entities" unique_id=1483709278 instance=ExtResource("92_mbr8n")]
 position = Vector2(13, 702)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine92" type="StaticBody2D" parent="Entities" unique_id=697697089 instance=ExtResource("90_5x016")]
 position = Vector2(42, 706)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine93" type="StaticBody2D" parent="Entities" unique_id=954519946 instance=ExtResource("90_5x016")]
 position = Vector2(4, 721)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak255" type="StaticBody2D" parent="Entities" unique_id=1108068309 instance=ExtResource("89_pgw3p")]
 position = Vector2(51, 722)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak60" type="StaticBody2D" parent="Entities" unique_id=722400360 instance=ExtResource("91_f2vqh")]
 position = Vector2(17, 745)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine94" type="StaticBody2D" parent="Entities" unique_id=540430710 instance=ExtResource("90_5x016")]
 position = Vector2(4, 764)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine95" type="StaticBody2D" parent="Entities" unique_id=1126633527 instance=ExtResource("90_5x016")]
 position = Vector2(54, 764)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak256" type="StaticBody2D" parent="Entities" unique_id=1594816089 instance=ExtResource("89_pgw3p")]
 position = Vector2(12, 782)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeMaple50" type="StaticBody2D" parent="Entities" unique_id=1569930635 instance=ExtResource("92_mbr8n")]
 position = Vector2(61, 785)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak61" type="StaticBody2D" parent="Entities" unique_id=1660272602 instance=ExtResource("91_f2vqh")]
 position = Vector2(2091, 781)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak62" type="StaticBody2D" parent="Entities" unique_id=359977281 instance=ExtResource("91_f2vqh")]
 position = Vector2(0, 801)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple51" type="StaticBody2D" parent="Entities" unique_id=219096585 instance=ExtResource("92_mbr8n")]
 position = Vector2(48, 802)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine96" type="StaticBody2D" parent="Entities" unique_id=2116513752 instance=ExtResource("90_5x016")]
 position = Vector2(16, 823)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak257" type="StaticBody2D" parent="Entities" unique_id=1756311883 instance=ExtResource("89_pgw3p")]
 position = Vector2(64, 825)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak63" type="StaticBody2D" parent="Entities" unique_id=2121662319 instance=ExtResource("91_f2vqh")]
 position = Vector2(1832, 826)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak64" type="StaticBody2D" parent="Entities" unique_id=1456990619 instance=ExtResource("91_f2vqh")]
 position = Vector2(2093, 824)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak258" type="StaticBody2D" parent="Entities" unique_id=2081856709 instance=ExtResource("89_pgw3p")]
 position = Vector2(2, 841)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine97" type="StaticBody2D" parent="Entities" unique_id=1544437880 instance=ExtResource("90_5x016")]
 position = Vector2(51, 844)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple52" type="StaticBody2D" parent="Entities" unique_id=818180489 instance=ExtResource("92_mbr8n")]
 position = Vector2(1844, 844)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple53" type="StaticBody2D" parent="Entities" unique_id=1452826203 instance=ExtResource("92_mbr8n")]
 position = Vector2(1902, 844)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak65" type="StaticBody2D" parent="Entities" unique_id=1886565669 instance=ExtResource("91_f2vqh")]
 position = Vector2(14, 866)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine98" type="StaticBody2D" parent="Entities" unique_id=1930005248 instance=ExtResource("90_5x016")]
 position = Vector2(68, 862)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple54" type="StaticBody2D" parent="Entities" unique_id=1976891663 instance=ExtResource("92_mbr8n")]
 position = Vector2(4, 883)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak66" type="StaticBody2D" parent="Entities" unique_id=1083516968 instance=ExtResource("91_f2vqh")]
 position = Vector2(55, 883)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak67" type="StaticBody2D" parent="Entities" unique_id=916700884 instance=ExtResource("91_f2vqh")]
 position = Vector2(104, 886)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine99" type="StaticBody2D" parent="Entities" unique_id=1864629447 instance=ExtResource("90_5x016")]
 position = Vector2(1846, 886)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple55" type="StaticBody2D" parent="Entities" unique_id=899740700 instance=ExtResource("92_mbr8n")]
 position = Vector2(2107, 883)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple56" type="StaticBody2D" parent="Entities" unique_id=1503441114 instance=ExtResource("92_mbr8n")]
 position = Vector2(13, 903)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine100" type="StaticBody2D" parent="Entities" unique_id=649371642 instance=ExtResource("90_5x016")]
 position = Vector2(67, 905)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine101" type="StaticBody2D" parent="Entities" unique_id=1026156724 instance=ExtResource("90_5x016")]
 position = Vector2(113, 901)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine102" type="StaticBody2D" parent="Entities" unique_id=1657278645 instance=ExtResource("90_5x016")]
 position = Vector2(3, 924)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak259" type="StaticBody2D" parent="Entities" unique_id=975145074 instance=ExtResource("89_pgw3p")]
 position = Vector2(51, 921)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreePine103" type="StaticBody2D" parent="Entities" unique_id=1530934978 instance=ExtResource("90_5x016")]
 position = Vector2(104, 921)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine104" type="StaticBody2D" parent="Entities" unique_id=517296448 instance=ExtResource("90_5x016")]
 position = Vector2(570, 926)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak260" type="StaticBody2D" parent="Entities" unique_id=2048381106 instance=ExtResource("89_pgw3p")]
 position = Vector2(17, 946)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak68" type="StaticBody2D" parent="Entities" unique_id=196797764 instance=ExtResource("91_f2vqh")]
 position = Vector2(67, 945)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeMaple57" type="StaticBody2D" parent="Entities" unique_id=1798232961 instance=ExtResource("92_mbr8n")]
 position = Vector2(607, 947)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak261" type="StaticBody2D" parent="Entities" unique_id=1672637993 instance=ExtResource("89_pgw3p")]
 position = Vector2(1394, 942)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeOak262" type="StaticBody2D" parent="Entities" unique_id=1659573387 instance=ExtResource("89_pgw3p")]
 position = Vector2(1420, 945)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="TreeCherry17" type="StaticBody2D" parent="Entities" unique_id=1848283623 instance=ExtResource("56_8r4le")]
 position = Vector2(2119, 944)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(79.2, 80)
 
 [node name="TreePine105" type="StaticBody2D" parent="Entities" unique_id=623696288 instance=ExtResource("90_5x016")]
 position = Vector2(4, 965)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine106" type="StaticBody2D" parent="Entities" unique_id=1931186245 instance=ExtResource("90_5x016")]
 position = Vector2(57, 962)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine107" type="StaticBody2D" parent="Entities" unique_id=1328451060 instance=ExtResource("90_5x016")]
 position = Vector2(598, 963)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeMaple58" type="StaticBody2D" parent="Entities" unique_id=159433194 instance=ExtResource("92_mbr8n")]
 position = Vector2(2106, 965)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreeOak69" type="StaticBody2D" parent="Entities" unique_id=668410684 instance=ExtResource("91_f2vqh")]
 position = Vector2(225, 986)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="TreePine108" type="StaticBody2D" parent="Entities" unique_id=1669876655 instance=ExtResource("90_5x016")]
 position = Vector2(946, 984)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine109" type="StaticBody2D" parent="Entities" unique_id=1027732262 instance=ExtResource("90_5x016")]
 position = Vector2(1054, 981)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak263" type="StaticBody2D" parent="Entities" unique_id=1236398521 instance=ExtResource("89_pgw3p")]
 position = Vector2(1103, 984)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(57, 58)
 
 [node name="BoulderLarge8" type="StaticBody2D" parent="Entities" unique_id=1402043727 instance=ExtResource("96_e4ly1")]
 position = Vector2(1337, 984)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="BoulderSmall6" type="StaticBody2D" parent="Entities" unique_id=11139474 instance=ExtResource("93_c6067")]
 position = Vector2(650, 1006)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.9, 16)
 
 [node name="TreePine110" type="StaticBody2D" parent="Entities" unique_id=101087998 instance=ExtResource("90_5x016")]
 position = Vector2(828, 1006)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreePine111" type="StaticBody2D" parent="Entities" unique_id=953756274 instance=ExtResource("90_5x016")]
 position = Vector2(1012, 1004)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(43, 72)
 
 [node name="TreeOak70" type="StaticBody2D" parent="Entities" unique_id=1234348023 instance=ExtResource("91_f2vqh")]
 position = Vector2(1142, 1004)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(62, 64)
 
 [node name="BoulderSmall7" type="StaticBody2D" parent="Entities" unique_id=38757842 instance=ExtResource("93_c6067")]
 position = Vector2(380, 1067)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(20.9, 16)
 
 [node name="BoulderMedium6" type="StaticBody2D" parent="Entities" unique_id=79641812 instance=ExtResource("97_cueha")]
 position = Vector2(485, 1067)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(33.4, 30)
 
 [node name="BoulderLarge9" type="StaticBody2D" parent="Entities" unique_id=533124671 instance=ExtResource("96_e4ly1")]
 position = Vector2(2148, 1062)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="BoulderLarge10" type="StaticBody2D" parent="Entities" unique_id=1790764572 instance=ExtResource("96_e4ly1")]
 position = Vector2(257, 1083)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="BoulderMedium7" type="StaticBody2D" parent="Entities" unique_id=1579759064 instance=ExtResource("97_cueha")]
 position = Vector2(833, 1081)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(33.4, 30)
 
 [node name="BoulderMedium8" type="StaticBody2D" parent="Entities" unique_id=1610156742 instance=ExtResource("97_cueha")]
 position = Vector2(1090, 1082)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(33.4, 30)
 
 [node name="BoulderMedium9" type="StaticBody2D" parent="Entities" unique_id=1324510696 instance=ExtResource("97_cueha")]
 position = Vector2(870, 1102)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(33.4, 30)
 
 [node name="BoulderLarge11" type="StaticBody2D" parent="Entities" unique_id=829985434 instance=ExtResource("96_e4ly1")]
 position = Vector2(134, 1323)
-collision_mask = 0
-script = ExtResource("6_4x8oy")
-world_size = Vector2(70.4, 42)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1339336485]
 
