@@ -77,7 +77,11 @@ func _show_title() -> void:
 	_menu.add_option(&"continue", "Continue", SaveManager.has_save())
 	_menu.add_option(&"new", "New Game")
 	_menu.add_option(&"settings", "Settings")
+	if can_exit():
+		_menu.add_option(&"exit", "Exit Game")
 	match await _choose():
+		&"exit":
+			get_tree().quit()
 		&"continue":
 			_close_menu()
 			_load()
@@ -93,6 +97,8 @@ func _show_pause_menu() -> void:
 	_menu.add_option(&"load", "Load Game", SaveManager.has_save())
 	_menu.add_option(&"settings", "Settings")
 	_menu.add_option(&"title", "Quit to Title")
+	if can_exit():
+		_menu.add_option(&"exit", "Exit Game")
 	match await _choose():
 		&"resume":
 			_close_menu()
@@ -104,6 +110,31 @@ func _show_pause_menu() -> void:
 			_load()
 		&"title":
 			_show_title()
+		&"exit":
+			_confirm_exit()
+
+
+## Exit from a game in progress: offer to save first.
+func _confirm_exit() -> void:
+	_close_menu()
+	_menu = _open_menu("Exit the game?", false, "Anything since your last save will be lost unless you save now.")
+	_menu.add_option(&"save_exit", "Save and Exit")
+	_menu.add_option(&"exit", "Exit without saving")
+	_menu.add_option(&"cancel", "Cancel")
+	match await _choose():
+		&"save_exit":
+			SaveManager.save_game()
+			get_tree().quit()
+		&"exit":
+			get_tree().quit()
+		_:
+			_close_menu()
+			_show_pause_menu()
+
+
+## A browser tab can't be closed by the game, so the web version has no Exit.
+static func can_exit() -> bool:
+	return not OS.has_feature("web")
 
 
 ## Waits for a choice in the open menu; Settings opens over it and returns to it.
