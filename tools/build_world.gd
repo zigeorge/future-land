@@ -19,11 +19,19 @@ const T := 16  # world units per cell
 enum G { GRASS, FOREST, DIRT, PAVING, SAND, WATER, DEEP, ROCK, THICKET, BRIDGE, PIER }
 
 const PROPS := "res://src/world/props/"
-const TREES := ["tree_pine", "tree_oak", "tree_maple", "tree_oak_2"]
+const WORLD_PROPS := "res://src/world/props/world/"
+const CLIFF_TOP := 63      # first row of the cliff band above the beach
+const RIVER_TOP := 12      # the river starts at the waterfall here
+const PUB := Vector2(78 * T + 8, 76 * T)
+const PIER_TOP := 82 * T   # top of the pier picture
+## Where the pier picture's walkway and end platform are.
+var PIER_CELLS: Array[Vector2i] = []
+const TREES := ["tree_pine", "tree_oak", "tree_maple", "tree_oak_2", "tree_pine", "tree_cherry"]
 
 var ground := {}  # Vector2i -> G
 var root: Level
 var entities: Node2D
+var flat: Node2D  # pictures you walk over: cliff faces, bridge, pier, deck...
 var rng := RandomNumberGenerator.new()
 var _scenes := {}
 var _names := {}
@@ -32,6 +40,12 @@ var _blocked := {}  # cells with something placed (no trees, no decor)
 
 func _ready() -> void:
 	rng.seed = 2070
+	for y in range(82, 89):
+		for x in range(77, 79):
+			PIER_CELLS.append(Vector2i(x, y))
+	for y in range(89, 92):
+		for x in range(75, 81):
+			PIER_CELLS.append(Vector2i(x, y))
 	_paint()
 	_build()
 	var packed := PackedScene.new()
@@ -61,13 +75,12 @@ func _paint() -> void:
 	_rect(143, 0, 7, 66, G.ROCK)
 	for y in range(10, 66):
 		_rect(143 - int(2.5 + 2.0 * sin(y * 0.33)), y, 3, 1, G.ROCK)
-	# Cliffs between the land and the beach, with gaps for three paths.
-	for x in range(0, 143):
-		var top := 60 + int(1.5 * sin(x * 0.4))
-		_rect(x, top, 1, 66 - top, G.ROCK)
-	_rect(8, 57, 7, 10, G.GRASS)    # farm -> beach
-	_rect(76, 58, 5, 9, G.PAVING)   # village -> tavern
-	_rect(127, 58, 3, 9, G.PAVING)  # campus -> beach
+	# Cliffs between the land and the beach (a straight band for the cliff
+	# wall pictures), with gaps for three paths.
+	_rect(0, CLIFF_TOP, 143, 66 - CLIFF_TOP, G.ROCK)
+	_rect(8, CLIFF_TOP - 1, 7, 8, G.GRASS)    # farm -> beach
+	_rect(76, CLIFF_TOP - 1, 5, 8, G.PAVING)  # village -> tavern
+	_rect(127, CLIFF_TOP - 1, 3, 8, G.PAVING) # campus -> beach
 	_rect(0, 62, 6, 26, G.ROCK)
 	_rect(140, 62, 10, 26, G.ROCK)
 	# Beach and sea.
@@ -82,6 +95,9 @@ func _paint() -> void:
 	var river := [Vector2(116, 0), Vector2(115, 8), Vector2(111, 16), Vector2(106, 26), Vector2(104, 36),
 		Vector2(105, 46), Vector2(108, 56), Vector2(113, 66), Vector2(119, 76), Vector2(124, 84), Vector2(126, 92)]
 	_line(river, 5.0, G.WATER, 8.0)
+	for cell: Vector2i in ground.keys():  # it starts at the waterfall
+		if cell.y < RIVER_TOP and ground[cell] == G.WATER:
+			ground[cell] = G.ROCK
 	for y in range(36, 39):
 		for x in range(96, 116):
 			if ground.get(Vector2i(x, y)) == G.WATER:
@@ -96,7 +112,6 @@ func _paint() -> void:
 	# Village: a big round square with a fountain pool, buildings round it.
 	_rect(56, 30, 14, 3, G.PAVING)       # west street (from the farm)
 	_ellipse(Vector2i(78, 38), Vector2(9.5, 9.5), G.PAVING)
-	_ellipse(Vector2i(78, 38), Vector2(2.4, 2.4), G.WATER)  # fountain basin (until there's fountain art)
 	_rect(63, 30, 9, 4, G.PAVING)        # in front of the workshop
 	_rect(84, 30, 10, 4, G.PAVING)       # in front of the shop
 	_rect(86, 37, 20, 3, G.PAVING, true)  # east street to the bridge
@@ -112,7 +127,9 @@ func _paint() -> void:
 	_ellipse(Vector2i(137, 49), Vector2(3.4, 2.4), G.WATER)
 	# Beach: path down to the tavern and its pier.
 	_rect(76, 66, 5, 3, G.PAVING)
-	_rect(77, 80, 3, 15, G.PIER)
+	for cell in PIER_CELLS:
+		if ground.get(cell) in [G.WATER, G.DEEP]:
+			ground[cell] = G.PIER
 
 
 ## `on_land`: leave water and bridges as they are.
@@ -189,6 +206,10 @@ func _build() -> void:
 	decor.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_add(root, decor)
 
+	flat = Node2D.new()
+	flat.name = "GroundDetails"
+	_add(root, flat)
+
 	var old_farm := (load("res://tools/old_maps/farm.tscn") as PackedScene).instantiate()
 	var old_village := (load("res://tools/old_maps/village.tscn") as PackedScene).instantiate()
 	var old_beach := (load("res://tools/old_maps/beach.tscn") as PackedScene).instantiate()
@@ -217,9 +238,9 @@ func _build() -> void:
 	_prop("solar_panel", house.position + Vector2(86, -2))
 	_prop("scarecrow", Vector2(28 * T, 44 * T))
 	_prop("sign", Vector2(13 * T + 8, 57 * T), "SignToBeach")
-	for x in range(16, 40):
-		if x < 21 or x > 23:
-			_prop("fence", Vector2(x * T + 8, 33 * T + 10))
+	for item in [["barrel", -96, 14], ["crate_stack", -112, 18], ["grain_sack", -80, 26], ["crate", 120, 6]]:
+		_prop(item[0], house.position + Vector2(item[1], item[2]))
+	_field_fence(Rect2i(15, 33, 26, 23), 21, 24)
 	_npc(old_farm, "Entities/NPC", house.position + Vector2(44, 34), "Alexander")
 	_npc(old_farm, "Entities/NPC2", house.position + Vector2(140, 60), "EthanVisiting")
 
@@ -235,6 +256,23 @@ func _build() -> void:
 	_prop("house_villager_rustic", Vector2(86 * T + 8, 54 * T), "HouseRustic", 1.5)
 	_prop("house_villager_orange", Vector2(93 * T, 54 * T), "HouseOrange", 1.5)
 	_prop("scarecrow", Vector2(72 * T, 31 * T + 8))
+	var square := Vector2(78 * T + 8, 38 * T + 8)
+	_prop("fountain", square + Vector2(0, 40), "Fountain")
+	for angle in [45, 135, 225, 315]:
+		var dir := Vector2.from_angle(deg_to_rad(angle))
+		_prop("street_lamp", square + dir * 140)
+		_prop("flower_bed_round", square + dir * 96 + Vector2(0, 20))
+	for spot in [Vector2(-56, 92), Vector2(56, 92), Vector2(-56, -62), Vector2(56, -62)]:
+		_prop("bench", square + spot)
+	for spot in [Vector2(60, 34), Vector2(98, 34), Vector2(99, 50), Vector2(73, 48), Vector2(56, 50), Vector2(100, 56)]:
+		_prop("tree_cherry", spot * T)
+	for house_name in ["HouseTeal", "HouseTall", "HousePorch", "HouseGreen", "HouseRustic", "HouseOrange"]:
+		var home := entities.get_node(house_name) as Node2D
+		_prop("flower_pot", home.position + Vector2(-34, 6))
+		_prop("flower_pot", home.position + Vector2(34, 6))
+	_prop("flower_bed_long", Vector2(78 * T + 8, 28 * T + 26))
+	for item in [["barrel", Vector2(93 * T + 8, 31 * T + 4)], ["crate", Vector2(95 * T, 31 * T + 6)], ["crate_stack", Vector2(63 * T, 31 * T + 4)]]:
+		_prop(item[0], item[1])
 	_npc(old_village, "Entities/NPC", Vector2(78 * T + 8, 30 * T + 8), "Arthur")
 	_npc(old_village, "Entities/NPC2", Vector2(87 * T, 33 * T), "Marcus")
 	_npc(old_village, "Entities/NPC3", Vector2(69 * T + 8, 33 * T), "Ethan")
@@ -256,17 +294,37 @@ func _build() -> void:
 
 	# Government campus.
 	_prop("house_government", Vector2(127 * T + 8, 30 * T), "HouseGovernment", 1.8)
+	var plaza := Vector2(127 * T + 8, 40 * T + 8)
+	_prop("monument", plaza + Vector2(0, 30), "Monument")
+	_prop("banner_pole", Vector2(120 * T, 32 * T))
+	_prop("banner_pole", Vector2(135 * T, 32 * T))
+	_prop("hover_pad", Vector2(138 * T, 43 * T), "HoverPad")
+	for angle in [45, 135, 225, 315]:
+		_prop("street_lamp", plaza + Vector2.from_angle(deg_to_rad(angle)) * 98)
+	for spot in [Vector2(-40, 14), Vector2(40, 14)]:
+		_prop("flower_bed_round", plaza + spot + Vector2(0, -78))
 
 	# Beach.
-	_prop("house_pub", Vector2(78 * T + 8, 76 * T), "HousePub", 1.6)
+	_flat("tavern_deck", PUB + Vector2(0, 58))
+	_prop("house_pub", PUB, "HousePub", 1.6)
 	_prop("sign", Vector2(82 * T, 69 * T), "SignBeach")
-	_npc(old_beach, "Entities/NPC", Vector2(77 * T + 2, 93 * T), "Jack")
+	_prop("cafe_set", PUB + Vector2(150, 40), "CafeSet")
+	_prop("cafe_set", PUB + Vector2(-150, 40), "CafeSet")
+	var pier := _flat("wooden_pier", Vector2(78 * T, PIER_TOP + 162), "Pier")
+	pier.scale = Vector2.ONE * 1.4
+	_npc(old_beach, "Entities/NPC", Vector2(75 * T + 12, 91 * T + 6), "Jack")
+	_beach_details()
 	var kid := _npc(old_beach, "Entities/VillagerBoyBackpack", Vector2(40 * T, 75 * T), "VillagerBoyBackpack")
 	kid.set("wander_area", Rect2(20 * T, 70 * T, 50 * T, 10 * T))
 	var finds := old_beach.get_node("Entities/Finds").duplicate() as Node2D
 	finds.set("area", Rect2i(10, 70, 62, 11))
 	_add(entities, finds)
 
+	_cliffs()
+	_bridge()
+	_waterfall()
+	_ponds()
+	_mountains()
 	_trees()
 	_decorate(decor)
 
@@ -304,15 +362,27 @@ func _add(parent: Node, node: Node) -> void:
 
 
 func _prop(scene: String, at: Vector2, node_name := "", size := 1.0) -> Node2D:
+	var node := _make(scene, at, node_name, size)
+	_add(entities, node)
+	_block(at, 2 if not scene.begins_with("house") else int(4 * size))
+	return node
+
+
+## A picture on the ground layer, under everything that stands (no blocking).
+func _flat(scene: String, at: Vector2, node_name := "") -> Node2D:
+	var node := _make(scene, at, node_name, 1.0)
+	_add(flat, node)
+	return node
+
+
+func _make(scene: String, at: Vector2, node_name: String, size: float) -> Node2D:
 	if not _scenes.has(scene):
-		_scenes[scene] = load(PROPS + scene + ".tscn")
+		var path := WORLD_PROPS + scene + ".tscn"
+		_scenes[scene] = load(path if ResourceLoader.exists(path) else PROPS + scene + ".tscn")
 	var node := (_scenes[scene] as PackedScene).instantiate() as Node2D
 	node.position = at
 	node.scale = Vector2.ONE * size
-	var base := node_name if node_name != "" else scene.to_pascal_case()
-	node.name = base
-	_add(entities, node)
-	_block(at, 2 if not scene.begins_with("house") else int(4 * size))
+	node.name = node_name if node_name != "" else scene.to_pascal_case()
 	return node
 
 
@@ -360,12 +430,14 @@ func _trees() -> void:
 					if _open_ground(cell):
 						chance = 0.35 if clump else 0.01
 			if chance > 0.0 and rng.randf() < chance and not _blocked.has(cell) and _clear_around(cell):
-				var kind: String = "tree_pine" if g == G.ROCK else TREES[rng.randi() % TREES.size()]
+				var kinds: Array = TREES if g != G.THICKET else TREES.slice(0, 5)  # no cherries in the thick forest
+				var kind: String = "tree_pine" if g == G.ROCK else kinds[rng.randi() % kinds.size()]
 				_prop(kind, at.round())
 			elif not _blocked.has(cell) and _boulder_spot(cell, g) and rng.randf() < 0.05:
-				var rock := _prop("boulder", at.round())
-				rock.scale = Vector2.ONE * rng.randf_range(0.8, 1.6)
+				var rock := _prop(["boulder_small", "boulder_medium", "boulder_large"][rng.randi() % 3], at.round())
 				rock.get_node("Sprite2D").flip_h = rng.randf() < 0.5
+			elif g == G.FOREST and not _blocked.has(cell) and _clear_around(cell) and rng.randf() < 0.03:
+				_prop(["stump", "log", "stump_sprout"][rng.randi() % 3], at.round())
 			x += 26
 		y += 20
 		row += 1
@@ -416,3 +488,158 @@ func _next_to(cell: Vector2i, g: int) -> bool:
 		if _g(cell + d) == g:
 			return true
 	return false
+
+
+# --- Pictures for cliffs, water and the beach ----------------------------------
+
+## Cliff wall pictures along the band above the beach: an end piece where a
+## wall stops at a path or the river, straight sections between.
+func _cliffs() -> void:
+	var row := CLIFF_TOP + 1
+	var base := 66 * T + 4
+	var x := 0
+	while x < 143:
+		if _g(Vector2i(x, row)) != G.ROCK:
+			x += 1
+			continue
+		var x0 := x
+		while x < 143 and _g(Vector2i(x, row)) == G.ROCK:
+			x += 1
+		var left := float(x0 * T)
+		var right := float(x * T)
+		if x0 > 0:
+			_flat("cliff_end_left", Vector2(left + 26, base))
+			left += 48
+		var stop := right - (44.0 if x < 143 else 0.0)
+		var count := int(ceil((stop - left) / 110.0))
+		for i in count:
+			var piece := _flat("cliff_wall", Vector2(left + (stop - left) * (i + 0.5) / count, base))
+			piece.get_node("Sprite2D").flip_h = i % 2 == 1
+		if x < 143:
+			_flat("cliff_end_right", Vector2(right - 24, base))
+	# The rocky ends of the bay, beside the beach.
+	for bottom in [66 * T + 132, 66 * T + 256]:
+		_flat("cliff_side_left", Vector2(6 * T - 18, bottom))
+		_flat("cliff_side_right", Vector2(140 * T + 20, bottom))
+
+
+## The stone bridge over the river on the village road.
+func _bridge() -> void:
+	var xs: Array[int] = []
+	for cell: Vector2i in ground:
+		if ground[cell] == G.BRIDGE:
+			xs.append(cell.x)
+	if xs.is_empty():
+		return
+	var middle: float = (xs.min() + xs.max() + 1) * T / 2.0
+	_flat("stone_bridge", Vector2(middle, 40 * T + 18), "Bridge")
+
+
+## The waterfall where the river leaves the mountains.
+func _waterfall() -> void:
+	var xs: Array[int] = []
+	for cell: Vector2i in ground:
+		if cell.y == RIVER_TOP and ground[cell] == G.WATER:
+			xs.append(cell.x)
+	var middle: float = (xs.min() + xs.max() + 1) * T / 2.0
+	var fall := (load(WORLD_PROPS + "waterfall.tscn") as PackedScene).instantiate() as Node2D
+	fall.position = Vector2(middle, RIVER_TOP * T + 30)
+	fall.name = "Waterfall"
+	_add(entities, fall)
+	_block(fall.position, 4)
+
+
+## Lily pads on the ponds, reeds round their edges.
+func _ponds() -> void:
+	for pond in [[Vector2i(46, 45), 5], [Vector2i(137, 49), 2]]:
+		var center: Vector2i = pond[0]
+		for i in pond[1]:
+			var spot := Vector2(center) * T + Vector2(rng.randf_range(-48, 48), rng.randf_range(-28, 34))
+			if _g(Vector2i(spot / T)) == G.WATER:
+				_flat("lily_pad_flower" if i % 2 == 0 else "lily_pad", spot)
+		var edge: Array[Vector2i] = []
+		for cell: Vector2i in ground:
+			if ground[cell] == G.GRASS and (cell - center).length() < 8 and _next_to(cell, G.WATER):
+				edge.append(cell)
+		for i in mini(4, edge.size()):
+			var cell: Vector2i = edge.pop_at(rng.randi() % edge.size())
+			_prop("reeds_tall" if i % 2 == 0 else "reeds_short", Vector2(cell) * T + Vector2(8, 14))
+
+
+## Mountain rocks fill the mountains and the rocky ends of the bay.
+func _mountains() -> void:
+	var y := 8
+	var row := 0
+	while y < H * T:
+		var x := (row % 2) * 30
+		while x < W * T:
+			var at := Vector2(x + rng.randf_range(-10, 10), y + rng.randf_range(-6, 6)).round()
+			var cell := Vector2i(at / T)
+			var in_band := cell.y >= CLIFF_TOP - 2 and cell.x >= 6 and cell.x < 140
+			if not in_band and not _blocked.has(cell) and _g(cell) == G.ROCK and _g(cell + Vector2i(0, -2)) == G.ROCK:
+				var roll := rng.randf()
+				var kind := "mountain_peak" if roll < 0.35 else ("mountain_ridge" if roll < 0.7 else "mountain_pile")
+				var rock := _prop(kind, at)
+				rock.get_node("Sprite2D").flip_h = rng.randf() < 0.5
+			x += 60
+		y += 38
+		row += 1
+
+
+## Palms, a few rocks in the shallows and shells on the sand.
+func _beach_details() -> void:
+	var palms := 0
+	var tries := 0
+	while palms < 16 and tries < 400:
+		tries += 1
+		var cell := Vector2i(rng.randi_range(8, 138), rng.randi_range(67, 74))
+		if _g(cell) != G.SAND or _blocked.has(cell) or absi(cell.x - 78) < 9 or not _clear_around_sand(cell):
+			continue
+		_prop("tree_palm", Vector2(cell) * T + Vector2(8, 12))
+		palms += 1
+	var rocks := 0
+	tries = 0
+	while rocks < 12 and tries < 400:
+		tries += 1
+		var cell := Vector2i(rng.randi_range(8, 138), rng.randi_range(82, 90))
+		if _g(cell) != G.WATER or _g(cell + Vector2i(0, -3)) != G.SAND and _g(cell + Vector2i(0, -2)) != G.SAND or absi(cell.x - 78) < 5:
+			continue
+		_prop(["sea_rock_tall", "sea_rock_flat", "sea_rocks"][rng.randi() % 3], Vector2(cell) * T + Vector2(8, 12))
+		rocks += 1
+	for i in 30:
+		var cell := Vector2i(rng.randi_range(8, 138), rng.randi_range(70, 84))
+		if _g(cell) == G.SAND and not _blocked.has(cell):
+			_flat(["starfish_orange", "starfish_purple", "shell_spiral", "seaweed"][rng.randi() % 4], Vector2(cell) * T + Vector2(rng.randf_range(2, 14), rng.randf_range(6, 14)))
+
+
+func _clear_around_sand(cell: Vector2i) -> bool:
+	for dx in range(-1, 2):
+		for dy in range(-1, 2):
+			if _g(cell + Vector2i(dx, dy)) != G.SAND:
+				return false
+	return true
+
+
+## The new fence round the field: sections along the top and bottom, side
+## pieces down the sides, posts at the corners and a gap in the top for the
+## path from the house (cells gap_from..gap_to).
+func _field_fence(r: Rect2i, gap_from: int, gap_to: int) -> void:
+	var top := r.position.y * T + 12
+	var bottom := r.end.y * T + 4
+	var left := r.position.x * T + 8
+	var right := r.end.x * T - 8
+	var x := left + 22.0
+	while x < right - 18:
+		var cell_x := int(x / T)
+		if cell_x < gap_from or cell_x > gap_to:
+			_prop("fence_section", Vector2(x, top))
+		_prop("fence_section", Vector2(x, bottom))
+		x += 40
+	var y := top + 46.0
+	while y <= bottom:
+		_prop("fence_side", Vector2(left, y))
+		_prop("fence_side", Vector2(right, y))
+		y += 44
+	for corner in [Vector2(left, top + 2), Vector2(right, top + 2), Vector2(left, bottom + 2), Vector2(right, bottom + 2)]:
+		_prop("fence_post", corner)
+

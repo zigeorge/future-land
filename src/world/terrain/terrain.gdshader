@@ -154,16 +154,7 @@ void fragment() {
 	}
 	col = mix(col, ground, on_land);
 
-	// Bridge: stone deck with dark rails; pier: wooden planks.
-	float on_bridge = smoothstep(0.48, 0.52, bridge);
-	vec3 deck = tex(paving_tex, p, PAVING_SPAN * 0.7) * 0.92;
-	deck = mix(deck, vec3(0.32, 0.3, 0.3), 1.0 - smoothstep(0.52, 0.64, bridge));
-	col = mix(col, deck, on_bridge);
-	float on_pier = smoothstep(0.48, 0.52, pier);
-	vec3 plank = vec3(0.6, 0.41, 0.24) * (0.88 + 0.2 * noise(vec2(p.x * 0.15, floor(p.y / 5.0) * 7.0)));
-	plank *= 1.0 - 0.4 * step(fract(p.y / 5.0), 0.16);
-	plank *= 1.0 - 0.45 * (1.0 - smoothstep(0.52, 0.62, pier));
-	col = mix(col, plank, on_pier);
+	// Bridges and piers are drawn by their own pictures; under them is water.
 
 	// Season look on green pixels.
 	float g = smoothstep(0.02, 0.12, col.g - max(col.r, col.b));
