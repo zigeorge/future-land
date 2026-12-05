@@ -41,6 +41,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause") and _can_pause():
 		_show_pause_menu()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("toggle_map") and _can_pause():
+		open_map()
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("toggle_inventory") and _can_pause():
 		open_backpack()
 		get_viewport().set_input_as_handled()
@@ -162,6 +165,18 @@ func open_shop(shop_id: StringName) -> void:
 
 
 ## Opens the backpack and pauses the game until it is closed.
+## The whole world with the player's position (M); the game waits underneath.
+func open_map() -> MapScreen:
+	var map := MapScreen.new()
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player and _level:
+		map.player_at = player.global_position / Vector2(_level.bounds.size)
+	$UI.add_child(map)
+	get_tree().paused = true
+	map.closed.connect(func() -> void: get_tree().paused = false)
+	return map
+
+
 func open_backpack(shop_open := false, bin_open := false) -> Backpack:
 	var backpack: Backpack = BACKPACK_SCENE.instantiate()
 	backpack.shop_open = shop_open
