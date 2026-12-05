@@ -70,6 +70,17 @@ Mix sample_at(vec2 p) {
 	return m;
 }
 
+// Deep water, blurred much more widely, so the deep sea fades in gradually.
+float deep_wide(vec2 p) {
+	float total = 0.0;
+	for (int i = -2; i <= 2; i++) {
+		for (int j = -2; j <= 2; j++) {
+			total += texture(mask_0, (p + vec2(float(i), float(j)) * 14.0) / map_size).g;
+		}
+	}
+	return total / 25.0;
+}
+
 float rock_at(vec2 p) {
 	return texture(mask_1, p / map_size).a;
 }
@@ -101,7 +112,7 @@ void fragment() {
 	// Water: two drifting copies of the texture; lighter in the shallows.
 	vec2 drift = vec2(TIME * 3.0, TIME * 1.7);
 	vec3 col = mix(tex(water_tex, p + drift, WATER_SPAN), tex(water_tex, p * 0.83 - drift * 0.7, WATER_SPAN), 0.5);
-	float deepness = smoothstep(0.2, 0.9, deep);
+	float deepness = smoothstep(0.05, 0.95, deep_wide(p + (vec2(noise(p * 0.03), noise(p * 0.03 + 7.0)) - 0.5) * 40.0));
 	col = mix(col * vec3(1.05, 1.18, 1.12) + vec3(0.02, 0.07, 0.06), col * 0.72, deepness);
 	// Foam along the shore.
 	float shore = smoothstep(0.22, 0.42, land) * (1.0 - smoothstep(0.42, 0.5, land));
