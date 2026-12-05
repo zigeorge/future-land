@@ -3,10 +3,16 @@
 [ext_resource type="Script" path="res://src/world/props/prop.gd" id="1_prop"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/world/sea_rocks_2.png" id="tex_0"]
 
+[ext_resource type="Shader" path="res://src/world/props/water_flow.gdshader" id="water_flow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("water_flow")
+
 [node name="SeaRockFlat" type="StaticBody2D"]
 collision_mask = 0
 script = ExtResource("1_prop")
 world_size = Vector2(52, 28.2)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_water")
 texture = ExtResource("tex_0")

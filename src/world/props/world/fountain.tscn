@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://src/world/props/prop.gd" id="1_prop"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/world/fountain.png" id="tex_0"]
 
+[ext_resource type="Shader" path="res://src/world/props/water_flow.gdshader" id="water_flow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("water_flow")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(72.1, 26)
 
@@ -12,6 +17,7 @@ script = ExtResource("1_prop")
 world_size = Vector2(96.1, 96)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_water")
 texture = ExtResource("tex_0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

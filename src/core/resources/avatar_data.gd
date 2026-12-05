@@ -12,7 +12,7 @@ extends Resource
 const COLUMNS := 5
 const ROWS := 4
 ## Size of a character in the world, whatever the sheet's resolution.
-const WORLD_FRAME_SIZE := Vector2(16, 32)
+const WORLD_FRAME_SIZE := Vector2(24, 48)
 const DIRECTIONS: Array[String] = ["down", "up", "left", "right"]
 
 ## Must match the file name (data/avatars/<id>.tres).

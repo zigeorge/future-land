@@ -5,6 +5,13 @@
 [ext_resource type="Texture2D" path="res://assets/art/environment/world/waterfall_3.png" id="f3"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/world/waterfall_4.png" id="f4"]
 
+[ext_resource type="Shader" path="res://src/world/props/water_flow.gdshader" id="water_flow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("water_flow")
+shader_parameter/speed = 1.6
+shader_parameter/shine = 0.12
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_fall"]
 animations = [{
 "frames": [{"duration": 1.0, "texture": ExtResource("f1")}, {"duration": 1.0, "texture": ExtResource("f2")}, {"duration": 1.0, "texture": ExtResource("f3")}, {"duration": 1.0, "texture": ExtResource("f4")}],
@@ -16,6 +23,7 @@ animations = [{
 [node name="Waterfall" type="Node2D"]
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_water")
 texture_filter = 4
 scale = Vector2(0.186, 0.186)
 sprite_frames = SubResource("SpriteFrames_fall")

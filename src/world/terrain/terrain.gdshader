@@ -110,10 +110,13 @@ void fragment() {
 	float land = 1.0 - water;
 
 	// Water: two drifting copies of the texture; lighter in the shallows.
-	vec2 drift = vec2(TIME * 3.0, TIME * 1.7);
+	vec2 drift = vec2(TIME * 7.0, TIME * 4.0);
 	vec3 col = mix(tex(water_tex, p + drift, WATER_SPAN), tex(water_tex, p * 0.83 - drift * 0.7, WATER_SPAN), 0.5);
 	float deepness = smoothstep(0.05, 0.95, deep_wide(p + (vec2(noise(p * 0.03), noise(p * 0.03 + 7.0)) - 0.5) * 40.0));
 	col = mix(col * vec3(1.05, 1.18, 1.12) + vec3(0.02, 0.07, 0.06), col * 0.72, deepness);
+	// Glints that come and go on the surface.
+	float glint = step(0.993, hash(floor(p / 3.0) + floor(TIME * 2.0 + hash(floor(p / 3.0)) * 4.0)));
+	col += vec3(0.5, 0.6, 0.65) * glint * (1.0 - deepness * 0.6);
 	// Foam along the shore.
 	float shore = smoothstep(0.22, 0.42, land) * (1.0 - smoothstep(0.42, 0.5, land));
 	float wave = 0.65 + 0.35 * sin(TIME * 2.0 + noise(p * 0.15) * 6.0);

@@ -10,7 +10,7 @@ extends Node2D
 ## auto_talk is switched off (this scene starts the conversation instead).
 
 const SAUCER := preload("res://assets/art/environment/world/saucer.png")
-const SAUCER_WIDTH := 72.0
+const SAUCER_WIDTH := 104.0
 const FLY_IN := Vector2(260, -300)   # where the saucer comes from, from the landing spot
 const FLY_SECONDS := 2.4
 const BUILD := 1.15                  # Alexander is a bit bigger than other people
@@ -20,7 +20,7 @@ const BUILD := 1.15                  # Alexander is a bit bigger than other peop
 ## Where the saucer lands (world units): on the road beside the house.
 @export var landing := Vector2(498, 508)
 ## Where the player stops to meet him; he stops just to the right of it.
-@export var meeting := Vector2(438, 522)
+@export var meeting := Vector2(426, 530)
 
 var _saucer: Sprite2D
 var _shadow: Node2D
@@ -72,13 +72,14 @@ func _arrive() -> void:
 	tween.tween_property(_shadow, "scale", Vector2.ONE, FLY_SECONDS)
 	tween.chain().tween_property(_saucer, "global_position", landing, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	await tween.finished
+	_saucer.z_index = 0  # landed: people in front of it are drawn over it
 	# Alexander steps out, and both walk to the meeting spot.
 	npc.global_position = landing + Vector2(0, 6)
 	npc.visible = true
 	npc.modulate.a = 0.0
 	create_tween().tween_property(npc, "modulate:a", 1.0, 0.3)
 	await get_tree().create_timer(0.3).timeout
-	npc.walk_to_point(meeting + Vector2(26, 0))
+	npc.walk_to_point(meeting + Vector2(32, 0))
 	player.walk_to_point(Vector2(player.global_position.x, meeting.y))
 	await player.arrived
 	player.walk_to_point(meeting)
@@ -107,6 +108,7 @@ func _leave() -> void:
 	await fade.finished
 	npc.visible = false
 	npc.modulate.a = 1.0
+	_saucer.z_index = 5
 	var tween := create_tween().set_parallel()
 	tween.tween_property(_saucer, "global_position", landing + Vector2(-FLY_IN.x, FLY_IN.y), FLY_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tween.tween_property(_shadow, "scale", Vector2.ONE * 0.2, FLY_SECONDS * 0.6)
@@ -120,11 +122,15 @@ func _make_saucer() -> void:
 	_shadow.draw.connect(func() -> void:
 		_shadow.draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.32))
 		_shadow.draw_circle(Vector2.ZERO, SAUCER_WIDTH * 0.42, Color(0, 0, 0, 0.3)))
-	add_child(_shadow)
+	# The shadow lies on the ground; the saucer stands among the people and
+	# trees (sorted by height on screen), on top of them only while it flies.
+	var ground := get_node_or_null("../GroundDetails")
+	(ground if ground else self).add_child(_shadow)
 	_saucer = Sprite2D.new()
 	_saucer.texture = SAUCER
 	_saucer.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_saucer.scale = Vector2.ONE * SAUCER_WIDTH / SAUCER.get_width()
 	_saucer.offset = Vector2(0, -SAUCER.get_height() / 2.0)
 	_saucer.z_index = 5  # over trees and roofs while it flies
-	add_child(_saucer)
+	var entities := get_node_or_null("../Entities")
+	(entities if entities else self).add_child(_saucer)

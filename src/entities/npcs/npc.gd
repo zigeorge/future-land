@@ -13,7 +13,7 @@ extends CharacterBody2D
 ## to greet the player.
 
 ## Size of an NPC in the world; the art may be any multiple of it (see Art).
-const WORLD_FRAME_SIZE := Vector2(16, 32)
+const WORLD_FRAME_SIZE := Vector2(24, 48)
 const AUTO_TALK_DELAY := 0.6
 const WALK_SPEED := 35.0
 const BUBBLE_SECONDS := 3.0
@@ -195,7 +195,7 @@ func _greet(player: Node2D) -> void:
 	_bubble.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	_bubble.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_bubble.size = Vector2(160, 11)
-	_bubble.position = Vector2(-80, -46)
+	_bubble.position = Vector2(-80, -62)
 	_bubble.z_index = 10
 	add_child(_bubble)
 	name_label.visible = false

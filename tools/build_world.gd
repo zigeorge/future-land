@@ -275,7 +275,7 @@ func _build() -> void:
 	_prop("flower_bed_long", Vector2(78 * T + 8, 28 * T + 26))
 	for item in [["barrel", Vector2(93 * T + 8, 31 * T + 4)], ["crate", Vector2(95 * T, 31 * T + 6)], ["crate_stack", Vector2(63 * T, 31 * T + 4)]]:
 		_prop(item[0], item[1])
-	_npc(old_village, "Entities/NPC", Vector2(78 * T + 8, 30 * T + 8), "Arthur")
+	_npc(old_village, "Entities/NPC", Vector2(78 * T + 8, 31 * T + 14), "Arthur")
 	_npc(old_village, "Entities/NPC2", Vector2(87 * T, 33 * T), "Marcus")
 	_npc(old_village, "Entities/NPC3", Vector2(69 * T + 8, 33 * T), "Ethan")
 	_npc(old_village, "Entities/Banker", Vector2(90 * T, 41 * T + 8), "Banker")

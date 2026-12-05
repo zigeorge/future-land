@@ -8,11 +8,11 @@ extends Node2D
 
 signal finished(fish: ItemData)
 
-const ROD_LENGTH := 15.0
+const ROD_LENGTH := 22.0
 ## Where the handle and the tip are on the tool icons (fractions of the image).
-const ICON_HANDLE := Vector2(0.1, 0.9)
-const ICON_TIP := Vector2(0.92, 0.08)
-const HAND := Vector2(4, -13)
+const ICON_HANDLE := Vector2(0.04, 0.8)
+const ICON_TIP := Vector2(0.97, 0.18)
+const HAND := Vector2(6, -20)
 const CAST_SECONDS := 0.45
 const WAIT_RANGE := Vector2(1.5, 4.0)
 const REACT_SECONDS := 0.9

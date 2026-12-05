@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://src/components/interactable.gd" id="2_interactable"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(10, 6)
+size = Vector2(13, 7)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_talk"]
 radius = 12.0
@@ -30,9 +30,9 @@ shape = SubResource("RectangleShape2D_body")
 
 [node name="NameLabel" type="Label" parent="."]
 offset_left = -60.0
-offset_top = -44.0
+offset_top = -60.0
 offset_right = 60.0
-offset_bottom = -33.0
+offset_bottom = -49.0
 theme_override_font_sizes/font_size = 8
 text = "Villager"
 horizontal_alignment = 1
