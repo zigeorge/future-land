@@ -49,3 +49,9 @@ func test_delete_save_removes_the_save() -> void:
 	assert_false(SaveManager.has_save(), "a game over leaves nothing to continue")
 	if not before.is_empty():
 		FileAccess.open(path, FileAccess.WRITE).store_buffer(before)
+
+
+func test_feedback_needs_text_and_a_board() -> void:
+	assert_eq(await Leaderboard.send_feedback("   "), "Write something first.")
+	if not Leaderboard.is_set_up():
+		assert_eq(await Leaderboard.send_feedback("The fence is lovely"), "Feedback isn't set up yet.")

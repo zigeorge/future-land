@@ -16,6 +16,7 @@ const CONFIG_PATH := "res://data/leaderboard.json"
 const STATE_PATH := "user://leaderboard.cfg"
 const REQUEST_TIMEOUT := 20.0  # a Google script can take several seconds to wake up
 const NAME_LIMIT := 16
+const FEEDBACK_LIMIT := 500
 const FALLBACK_NAME := "Farmer"
 
 var player_id := ""
@@ -107,6 +108,25 @@ static func parse_board(reply: Dictionary, status: BoardStatus) -> Dictionary:
 	if me is Dictionary:
 		board["me"] = {"rank": int(me.get("rank", 0)), "gold": int(me.get("gold", 0))}
 	return board
+
+
+## Player feedback from the "Send Feedback" screen, to the same Google Sheet
+## (its "Feedback" tab). Returns "" when sent, else why not, for the player.
+func send_feedback(text: String) -> String:
+	text = text.strip_edges().left(FEEDBACK_LIMIT)
+	if text == "":
+		return "Write something first."
+	if not is_set_up():
+		return "Feedback isn't set up yet."
+	if not _can_post:
+		return "Test build: feedback isn't sent."
+	var url := "%s?action=feedback&id=%s&name=%s&day=%d&text=%s" % [_url, player_id, clean_name(GameState.player_name).uri_encode(), TimeManager.get_day_number(), text.uri_encode()]
+	var reply := await _request(url)
+	if reply.get("ok", false):
+		return ""
+	if reply.get("error", "") == "too many today":
+		return "Thanks, that's enough feedback for today."
+	return "Couldn't send it. Check your internet connection and try again."
 
 
 func _on_game_saved() -> void:

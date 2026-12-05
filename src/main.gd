@@ -82,6 +82,7 @@ func _show_title() -> void:
 	_menu.add_option(&"new", "New Game")
 	_menu.add_option(&"settings", "Settings")
 	_menu.add_option(&"leaderboard", "Leaderboard")
+	_menu.add_option(&"feedback", "Send Feedback")
 	if can_exit():
 		_menu.add_option(&"exit", "Exit Game")
 	match await _choose():
@@ -102,6 +103,7 @@ func _show_pause_menu() -> void:
 	_menu.add_option(&"load", "Load Game", SaveManager.has_save())
 	_menu.add_option(&"settings", "Settings")
 	_menu.add_option(&"leaderboard", "Leaderboard")
+	_menu.add_option(&"feedback", "Send Feedback")
 	_menu.add_option(&"title", "Quit to Title")
 	if can_exit():
 		_menu.add_option(&"exit", "Exit Game")
@@ -144,15 +146,15 @@ static func can_exit() -> bool:
 	return not OS.has_feature("web")
 
 
-## Waits for a choice in the open menu; Settings and the leaderboard open over it
-## and return to it.
+## Waits for a choice in the open menu; Settings, the leaderboard and the
+## feedback screen open over it and return to it.
 func _choose() -> StringName:
 	while true:
 		_menu.focus_first()
 		var id: StringName = await _menu.chosen
-		if id != &"settings" and id != &"leaderboard":
+		if id not in [&"settings", &"leaderboard", &"feedback"]:
 			return id
-		var screen: Control = SettingsMenu.new() if id == &"settings" else LeaderboardMenu.new()
+		var screen: Control = {&"settings": SettingsMenu, &"leaderboard": LeaderboardMenu, &"feedback": FeedbackMenu}[id].new()
 		_menu.hide()
 		$UI.add_child(screen)
 		await Signal(screen, &"closed")
