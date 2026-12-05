@@ -42,6 +42,11 @@ var selected_hotbar_slot := 0:
 var player_name := ""
 ## Chosen on the avatar selection screen (data/avatars/<id>.tres). Empty = not chosen yet.
 ## Avatar creator colours: part ("skin", "hair"...) -> choice index (see AvatarLook).
+## Avatar creator accessories: slot ("hat", "glasses", "back") -> item number (0 = none).
+var avatar_accessories: Dictionary = {}:
+	set(value):
+		avatar_accessories = value
+		EventBus.avatar_changed.emit(avatar_id)
 var avatar_colors: Dictionary = {}:
 	set(value):
 		avatar_colors = value
@@ -83,6 +88,7 @@ func new_game() -> void:
 	player_name = ""
 	avatar_id = &""
 	avatar_colors = {}
+	avatar_accessories = {}
 	farm.clear()
 	inventory.clear()
 	for item_id: StringName in STARTING_ITEMS:
@@ -234,6 +240,7 @@ func get_save_data() -> Dictionary:
 		"forage_taken": forage_taken,
 		"avatar_id": String(avatar_id),
 		"avatar_colors": avatar_colors,
+		"avatar_accessories": avatar_accessories,
 		"player_name": player_name,
 	}
 
@@ -250,4 +257,5 @@ func load_save_data(data: Dictionary) -> void:
 	forage_taken = data.get("forage_taken", [])
 	player_name = str(data.get("player_name", ""))
 	avatar_colors = data.get("avatar_colors", {})
+	avatar_accessories = data.get("avatar_accessories", {})
 	avatar_id = StringName(data.get("avatar_id", ""))

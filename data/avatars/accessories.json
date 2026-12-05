@@ -1,0 +1,18 @@
+{
+ "about": "Accessories for the avatar creator. pictures: front, back and side (facing right) views in assets/art/characters/accessories/. width: as a fraction of the head (hats, glasses) or the body (backs). The game finds the head and back in every frame of the look's sheet.",
+ "slots": {
+  "hat": {"label": "Hat", "items": [
+   {"id": "farm_cap", "name": "Farm Cap", "pictures": ["farm_cap_1", "farm_cap_2", "farm_cap_3"], "width": 1.25},
+   {"id": "sun_hat", "name": "Sun Hat", "pictures": ["sun_hat_1", "sun_hat_2", "sun_hat_3"], "width": 1.7},
+   {"id": "tech_beanie", "name": "Beanie", "pictures": ["tech_beanie_1", "tech_beanie_2", "tech_beanie_3"], "width": 1.15}
+  ]},
+  "glasses": {"label": "Glasses", "items": [
+   {"id": "round_glasses", "name": "Round", "pictures": ["round_glasses_1", "round_glasses_2", "round_glasses_3"], "width": 0.95},
+   {"id": "visor_goggles", "name": "Goggles", "pictures": ["visor_goggles_1", "visor_goggles_2", "visor_goggles_3"], "width": 1.05}
+  ]},
+  "back": {"label": "Backpack", "items": [
+   {"id": "adventure_backpack", "name": "Adventure", "pictures": ["adventure_backpack_1", "adventure_backpack_2", "adventure_backpack_3"], "width": 0.95},
+   {"id": "tech_backpack", "name": "Tech", "pictures": ["tech_backpack_1", "tech_backpack_2", "tech_backpack_3"], "width": 0.85}
+  ]}
+ }
+}

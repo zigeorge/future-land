@@ -53,10 +53,13 @@ unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 
-[node name="Colours" type="VBoxContainer" parent="Center"]
+[node name="Colours" type="GridContainer" parent="Center"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 1
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 0
+columns = 2
 
 [node name="NameRow" type="HBoxContainer" parent="Center"]
 unique_name_in_owner = true

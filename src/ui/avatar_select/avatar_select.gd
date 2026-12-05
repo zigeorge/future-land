@@ -16,7 +16,7 @@ const SPRITE_SIZE := Vector2(16, 32) * 5
 const PORTRAIT_SIZE := Vector2(88, 88)
 const SMALL_SPRITE_SIZE := Vector2(16, 32) * 2
 const WALK_FRAME_SECONDS := 0.15
-const LOOK_HINT := "A / D: choose  -  W / S: look or colours  -  E or Enter: continue"
+const LOOK_HINT := "A / D: choose  -  W / S: look, colours, accessories  -  E or Enter: continue"
 const NAME_HINT := "Enter to start  -  Esc to choose another look"
 
 var _avatars: Array[AvatarData] = []
@@ -30,10 +30,12 @@ var _row := 0
 var _parts: Array[String] = []
 ## part -> choice index; kept when switching looks.
 var _colors := {}
+## slot -> accessory number (0 = none); the same for every look.
+var _accessories := {}
 
 @onready var cards_box: HBoxContainer = %Cards
 @onready var name_label: Label = %NameLabel
-@onready var colours_box: VBoxContainer = %Colours
+@onready var colours_box: GridContainer = %Colours
 @onready var name_row: HBoxContainer = %NameRow
 @onready var name_edit: LineEdit = %NameEdit
 @onready var start_button: Button = %StartButton
@@ -97,10 +99,31 @@ func _make_card(index: int) -> PanelContainer:
 		portrait_rect.texture_filter = Art.filter_for(portrait, 64)
 		column.add_child(portrait_rect)
 	var sprite_size := SMALL_SPRITE_SIZE if portrait else SPRITE_SIZE
-	column.add_child(_texture_rect("Picture", _frames[index].get_frame_texture(&"idle_down", 0), sprite_size, TextureRect.STRETCH_SCALE))
+	column.add_child(_figure(index, sprite_size))
 	card.gui_input.connect(_on_card_input.bind(index))
 	cards_box.add_child(card)
 	return card
+
+
+## The walking figure: a real character sprite (not a picture), so it can
+## wear the chosen colours and accessories.
+func _figure(index: int, box: Vector2) -> Control:
+	var holder := Control.new()
+	holder.name = "Picture"
+	holder.custom_minimum_size = box
+	holder.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var figure := AnimatedSprite2D.new()
+	figure.name = "Figure"
+	figure.sprite_frames = _frames[index]
+	var frame_size := _frames[index].get_frame_texture(&"idle_down", 0).get_size()
+	Art.fit_sprite(figure, frame_size, box)
+	figure.position = Vector2(box.x / 2.0, box.y)
+	figure.play(&"idle_down")
+	figure.pause()
+	holder.add_child(figure)
+	figure.set_meta("worn", Accessories.new(figure))
+	return holder
 
 
 func _texture_rect(node_name: String, texture: Texture2D, size: Vector2, stretch: TextureRect.StretchMode) -> TextureRect:
@@ -132,6 +155,7 @@ func _select(index: int) -> void:
 		_cards[i].self_modulate = Color(2.0, 1.7, 0.6) if i == _selected else Color(0.7, 0.7, 0.7)
 	name_label.text = _avatars[_selected].display_name
 	_parts = AvatarLook.parts(_avatars[_selected].id)
+	_parts.append_array(Accessories.SLOTS)
 	_build_colour_rows()
 	_set_row(mini(_row, _parts.size()))
 	_apply_colours()
@@ -143,7 +167,10 @@ func _step(direction: int) -> void:
 		_select(_selected + direction)
 		return
 	var part := _parts[_row - 1]
-	_colors[part] = posmod(int(_colors.get(part, 0)) + direction, AvatarLook.options(part).size())
+	if part in Accessories.SLOTS:
+		_accessories[part] = posmod(int(_accessories.get(part, 0)) + direction, Accessories.names(part).size())
+	else:
+		_colors[part] = posmod(int(_colors.get(part, 0)) + direction, AvatarLook.options(part).size())
 	_build_colour_rows()
 	_apply_colours()
 
@@ -166,7 +193,8 @@ func _build_colour_rows() -> void:
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_theme_constant_override("separation", 4)
 		var label := Label.new()
-		label.text = AvatarLook.label(part)
+		var accessory := part in Accessories.SLOTS
+		label.text = Accessories.slot_label(part) if accessory else AvatarLook.label(part)
 		label.custom_minimum_size = Vector2(56, 0)
 		row.add_child(label)
 		for direction in [-1, 1]:
@@ -180,7 +208,7 @@ func _build_colour_rows() -> void:
 			row.add_child(arrow)
 			if direction < 0:
 				var value := Label.new()
-				value.text = AvatarLook.option_name(part, int(_colors.get(part, 0)))
+				value.text = Accessories.names(part)[int(_accessories.get(part, 0))] if accessory else AvatarLook.option_name(part, int(_colors.get(part, 0)))
 				value.custom_minimum_size = Vector2(64, 0)
 				value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				row.add_child(value)
@@ -193,17 +221,20 @@ func _apply_colours() -> void:
 	for i in _cards.size():
 		var selected := i == _selected
 		var id := _avatars[i].id
-		var picture := _cards[i].find_child("Picture", true, false) as CanvasItem
+		var picture := _cards[i].find_child("Figure", true, false) as AnimatedSprite2D
 		var portrait := _cards[i].find_child("Portrait", true, false) as CanvasItem
 		if picture:
 			picture.material = AvatarLook.material(id, _colors) if selected else null
+			(picture.get_meta("worn") as Accessories).wear(_accessories if selected else {})
 		if portrait:
 			portrait.material = AvatarLook.material(id, _colors, true) if selected else null
 
 
 func _show_frame(index: int, animation: StringName, frame: int) -> void:
 	if index < _cards.size():
-		(_cards[index].find_child("Picture", true, false) as TextureRect).texture = _frames[index].get_frame_texture(animation, frame)
+		var figure := _cards[index].find_child("Figure", true, false) as AnimatedSprite2D
+		figure.animation = animation
+		figure.frame = frame
 
 
 ## Look chosen: ask for the name.
@@ -231,8 +262,10 @@ func _start() -> void:
 	GameState.player_name = player_name
 	var colors := {}
 	for part in _parts:  # only parts this look has
-		colors[part] = int(_colors.get(part, 0))
+		if part not in Accessories.SLOTS:
+			colors[part] = int(_colors.get(part, 0))
 	GameState.avatar_colors = colors
+	GameState.avatar_accessories = _accessories.duplicate()
 	GameState.avatar_id = _avatars[_selected].id
 	avatar_chosen.emit(_avatars[_selected].id)
 	queue_free()

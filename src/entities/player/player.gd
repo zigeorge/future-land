@@ -24,6 +24,7 @@ var scripted := false
 var _walk_target: Variant = null  # Vector2 while a cutscene walks the player
 
 var _avatar: AvatarData
+var _accessories: Accessories
 ## True while waiting for a bite; the player can't move.
 var _fishing := false
 ## True while a tool is being swung; the player can't move or use another.
@@ -114,6 +115,9 @@ func apply_avatar(avatar: AvatarData) -> void:
 	if avatar:
 		Art.fit_sprite(sprite, Vector2(avatar.get_frame_size()), AvatarData.WORLD_FRAME_SIZE)
 	sprite.material = AvatarLook.material(avatar.id, GameState.avatar_colors) if avatar else null
+	if _accessories == null:
+		_accessories = Accessories.new(sprite)
+	_accessories.wear(GameState.avatar_accessories if avatar else {})
 	_update_animation(false)
 
 

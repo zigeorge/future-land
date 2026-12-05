@@ -35,3 +35,15 @@ func test_colours_are_saved() -> void:
 	GameState.load_save_data(data)
 	assert_eq(int(GameState.avatar_colors.get("outfit", 0)), 3)
 	GameState.avatar_colors = {}
+
+
+func test_accessories_are_listed_and_saved() -> void:
+	for slot in Accessories.SLOTS:
+		assert_true(Accessories.names(slot).size() >= 3, "%s: None plus at least two" % slot)
+		assert_eq(Accessories.names(slot)[0], "None")
+	GameState.avatar_accessories = {"hat": 2}
+	var data := GameState.get_save_data()
+	GameState.avatar_accessories = {}
+	GameState.load_save_data(data)
+	assert_eq(int(GameState.avatar_accessories.get("hat", 0)), 2)
+	GameState.avatar_accessories = {}
