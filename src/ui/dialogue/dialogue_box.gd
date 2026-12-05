@@ -62,9 +62,12 @@ func _on_line_shown(speaker: String, text: String) -> void:
 ## assets/art/portraits/<role>.png; the player's lines use the avatar's portrait.
 func _show_portrait(_speaker: String) -> void:
 	var texture: Texture2D = null
+	portrait.material = null
 	if DialogueManager.current_speaker_is_player:
 		var avatar := Registry.get_avatar(GameState.avatar_id) if GameState.avatar_id != &"" else null
 		texture = avatar.get_portrait() if avatar else null
+		if avatar:
+			portrait.material = AvatarLook.material(avatar.id, GameState.avatar_colors, true)
 	elif DialogueManager.current_speaker_role != "":
 		texture = Registry.get_portrait(DialogueManager.current_speaker_role)
 	portrait.texture = texture

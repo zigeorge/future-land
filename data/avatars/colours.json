@@ -1,0 +1,700 @@
+{
+ "about": "Colour choices for the avatar creator. 'presets' says which pixels of each look's sheet and portrait belong to each part (hue in degrees, saturation and value 0-1, y = height band inside a frame, 0 = top); the first matching rule wins; 'brighten' makes a dark part lighter when it is recoloured. 'options' are the choices: hue = new hue in degrees (absent = keep), sat = saturation x, sat_add = + saturation, val = brightness x. Pilot (avatar_4) has no skin or hair rules: her blonde hair and skin are the same colour.",
+ "labels": {
+  "skin": "Skin",
+  "hair": "Hair",
+  "outfit": "Outfit",
+  "shirt": "Shirt",
+  "glow": "Glow"
+ },
+ "options": {
+  "skin": [
+   {
+    "name": "Original"
+   },
+   {
+    "name": "Fair",
+    "sat": 0.75,
+    "val": 1.04
+   },
+   {
+    "name": "Tan",
+    "sat": 1.15,
+    "val": 0.86
+   },
+   {
+    "name": "Brown",
+    "sat": 1.2,
+    "val": 0.66
+   },
+   {
+    "name": "Deep",
+    "sat": 1.15,
+    "val": 0.46
+   }
+  ],
+  "hair": [
+   {
+    "name": "Original"
+   },
+   {
+    "name": "Black",
+    "sat": 0.35,
+    "val": 0.42
+   },
+   {
+    "name": "Blonde",
+    "hue": 42,
+    "sat": 0.75,
+    "val": 1.4
+   },
+   {
+    "name": "Red",
+    "hue": 8,
+    "sat": 1.2,
+    "val": 1.05
+   },
+   {
+    "name": "Silver",
+    "sat": 0.06,
+    "val": 1.5
+   },
+   {
+    "name": "Blue",
+    "hue": 215,
+    "sat": 0.9,
+    "val": 1.15
+   },
+   {
+    "name": "Pink",
+    "hue": 330,
+    "sat": 0.7,
+    "val": 1.35
+   }
+  ],
+  "outfit": [
+   {
+    "name": "Original"
+   },
+   {
+    "name": "Navy",
+    "hue": 225,
+    "sat_add": 0.35
+   },
+   {
+    "name": "Red",
+    "hue": 355,
+    "sat_add": 0.4
+   },
+   {
+    "name": "Forest",
+    "hue": 130,
+    "sat_add": 0.3
+   },
+   {
+    "name": "Purple",
+    "hue": 275,
+    "sat_add": 0.35
+   },
+   {
+    "name": "Orange",
+    "hue": 25,
+    "sat_add": 0.45
+   },
+   {
+    "name": "Charcoal",
+    "sat": 0.12,
+    "val": 0.75
+   }
+  ],
+  "shirt": [
+   {
+    "name": "Original"
+   },
+   {
+    "name": "Sky",
+    "hue": 200,
+    "sat_add": 0.3
+   },
+   {
+    "name": "Mint",
+    "hue": 150,
+    "sat_add": 0.28
+   },
+   {
+    "name": "Rose",
+    "hue": 350,
+    "sat_add": 0.28
+   },
+   {
+    "name": "Sun",
+    "hue": 50,
+    "sat_add": 0.4
+   },
+   {
+    "name": "Grey",
+    "val": 0.72
+   }
+  ],
+  "glow": [
+   {
+    "name": "Original"
+   },
+   {
+    "name": "Cyan",
+    "hue": 185
+   },
+   {
+    "name": "Green",
+    "hue": 120
+   },
+   {
+    "name": "Pink",
+    "hue": 320
+   },
+   {
+    "name": "Gold",
+    "hue": 45
+   },
+   {
+    "name": "Red",
+    "hue": 0
+   }
+  ]
+ },
+ "presets": {
+  "avatar_1": {
+   "sheet": [
+    {
+     "part": "skin",
+     "hue": [
+      10,
+      40
+     ],
+     "sat": [
+      0.2,
+      0.58
+     ],
+     "val": [
+      0.72,
+      1.0
+     ],
+     "y": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "part": "hair",
+     "hue": [
+      5,
+      40
+     ],
+     "sat": [
+      0.45,
+      1
+     ],
+     "val": [
+      0.18,
+      0.85
+     ],
+     "y": [
+      0,
+      0.3
+     ]
+    },
+    {
+     "part": "outfit",
+     "hue": [
+      195,
+      245
+     ],
+     "sat": [
+      0.3,
+      1
+     ],
+     "val": [
+      0.08,
+      0.8
+     ],
+     "y": [
+      0,
+      1
+     ]
+    },
+    {
+     "part": "shirt",
+     "hue": [
+      0,
+      360
+     ],
+     "sat": [
+      0,
+      0.2
+     ],
+     "val": [
+      0.72,
+      1
+     ],
+     "y": [
+      0.25,
+      0.5
+     ]
+    },
+    {
+     "part": "glow",
+     "hue": [
+      170,
+      200
+     ],
+     "sat": [
+      0.4,
+      1
+     ],
+     "val": [
+      0.75,
+      1
+     ],
+     "y": [
+      0,
+      1
+     ]
+    }
+   ],
+   "portrait": [
+    {
+     "part": "skin",
+     "hue": [
+      10,
+      40
+     ],
+     "sat": [
+      0.15,
+      0.58
+     ],
+     "val": [
+      0.72,
+      1.0
+     ],
+     "y": [
+      0.3,
+      0.85
+     ]
+    },
+    {
+     "part": "hair",
+     "hue": [
+      5,
+      40
+     ],
+     "sat": [
+      0.45,
+      1
+     ],
+     "val": [
+      0.12,
+      0.92
+     ],
+     "y": [
+      0.12,
+      0.58
+     ]
+    },
+    {
+     "part": "outfit",
+     "hue": [
+      195,
+      245
+     ],
+     "sat": [
+      0.3,
+      1
+     ],
+     "val": [
+      0.08,
+      0.8
+     ],
+     "y": [
+      0.6,
+      1
+     ]
+    },
+    {
+     "part": "shirt",
+     "hue": [
+      0,
+      360
+     ],
+     "sat": [
+      0,
+      0.2
+     ],
+     "val": [
+      0.72,
+      1
+     ],
+     "y": [
+      0.62,
+      1
+     ]
+    },
+    {
+     "part": "glow",
+     "hue": [
+      170,
+      200
+     ],
+     "sat": [
+      0.4,
+      1
+     ],
+     "val": [
+      0.75,
+      1
+     ],
+     "y": [
+      0,
+      1
+     ]
+    },
+    {
+     "part": "outfit",
+     "hue": [
+      195,
+      245
+     ],
+     "sat": [
+      0.3,
+      1
+     ],
+     "val": [
+      0.08,
+      0.8
+     ],
+     "y": [
+      0,
+      0.36
+     ]
+    }
+   ]
+  },
+  "avatar_3": {
+   "sheet": [
+    {
+     "part": "skin",
+     "hue": [
+      10,
+      40
+     ],
+     "sat": [
+      0.2,
+      0.58
+     ],
+     "val": [
+      0.72,
+      1.0
+     ],
+     "y": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "part": "hair",
+     "hue": [
+      0,
+      40
+     ],
+     "sat": [
+      0.4,
+      1
+     ],
+     "val": [
+      0.15,
+      0.85
+     ],
+     "y": [
+      0,
+      0.3
+     ]
+    },
+    {
+     "part": "outfit",
+     "hue": [
+      0,
+      360
+     ],
+     "sat": [
+      0,
+      0.6
+     ],
+     "val": [
+      0.08,
+      0.5
+     ],
+     "y": [
+      0.35,
+      0.92
+     ],
+     "brighten": 1.7
+    },
+    {
+     "part": "shirt",
+     "hue": [
+      0,
+      360
+     ],
+     "sat": [
+      0,
+      0.2
+     ],
+     "val": [
+      0.72,
+      1
+     ],
+     "y": [
+      0.25,
+      0.5
+     ]
+    },
+    {
+     "part": "glow",
+     "hue": [
+      70,
+      170
+     ],
+     "sat": [
+      0.45,
+      1
+     ],
+     "val": [
+      0.55,
+      1
+     ],
+     "y": [
+      0,
+      1
+     ]
+    }
+   ],
+   "portrait": [
+    {
+     "part": "skin",
+     "hue": [
+      10,
+      40
+     ],
+     "sat": [
+      0.15,
+      0.58
+     ],
+     "val": [
+      0.72,
+      1.0
+     ],
+     "y": [
+      0.3,
+      0.85
+     ]
+    },
+    {
+     "part": "hair",
+     "hue": [
+      0,
+      40
+     ],
+     "sat": [
+      0.4,
+      1
+     ],
+     "val": [
+      0.1,
+      0.92
+     ],
+     "y": [
+      0,
+      0.62
+     ]
+    },
+    {
+     "part": "outfit",
+     "hue": [
+      0,
+      360
+     ],
+     "sat": [
+      0,
+      0.6
+     ],
+     "val": [
+      0.08,
+      0.5
+     ],
+     "y": [
+      0.72,
+      1
+     ],
+     "brighten": 1.7
+    },
+    {
+     "part": "shirt",
+     "hue": [
+      0,
+      360
+     ],
+     "sat": [
+      0,
+      0.2
+     ],
+     "val": [
+      0.72,
+      1
+     ],
+     "y": [
+      0.7,
+      1
+     ]
+    },
+    {
+     "part": "glow",
+     "hue": [
+      70,
+      170
+     ],
+     "sat": [
+      0.45,
+      1
+     ],
+     "val": [
+      0.55,
+      1
+     ],
+     "y": [
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  "avatar_4": {
+   "sheet": [
+    {
+     "part": "outfit",
+     "hue": [
+      195,
+      245
+     ],
+     "sat": [
+      0.3,
+      1
+     ],
+     "val": [
+      0.08,
+      0.8
+     ],
+     "y": [
+      0.3,
+      1
+     ]
+    },
+    {
+     "part": "shirt",
+     "hue": [
+      0,
+      360
+     ],
+     "sat": [
+      0,
+      0.2
+     ],
+     "val": [
+      0.72,
+      1
+     ],
+     "y": [
+      0.25,
+      0.5
+     ]
+    },
+    {
+     "part": "glow",
+     "hue": [
+      170,
+      200
+     ],
+     "sat": [
+      0.4,
+      1
+     ],
+     "val": [
+      0.75,
+      1
+     ],
+     "y": [
+      0,
+      1
+     ]
+    }
+   ],
+   "portrait": [
+    {
+     "part": "outfit",
+     "hue": [
+      195,
+      245
+     ],
+     "sat": [
+      0.3,
+      1
+     ],
+     "val": [
+      0.08,
+      0.8
+     ],
+     "y": [
+      0.7,
+      1
+     ]
+    },
+    {
+     "part": "shirt",
+     "hue": [
+      0,
+      360
+     ],
+     "sat": [
+      0,
+      0.2
+     ],
+     "val": [
+      0.72,
+      1
+     ],
+     "y": [
+      0.72,
+      1
+     ]
+    },
+    {
+     "part": "glow",
+     "hue": [
+      170,
+      200
+     ],
+     "sat": [
+      0.4,
+      1
+     ],
+     "val": [
+      0.75,
+      1
+     ],
+     "y": [
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ }
+}

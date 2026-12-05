@@ -89,6 +89,7 @@ func apply_avatar(avatar: AvatarData) -> void:
 	placeholder.visible = sprite.sprite_frames == null
 	if avatar:
 		Art.fit_sprite(sprite, Vector2(avatar.get_frame_size()), AvatarData.WORLD_FRAME_SIZE)
+	sprite.material = AvatarLook.material(avatar.id, GameState.avatar_colors) if avatar else null
 	_update_animation(false)
 
 
