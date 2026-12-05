@@ -10,6 +10,11 @@ extends StaticBody2D
 @export var world_size := Vector2.ZERO
 ## Optional: one texture per season (Spring, Summer, Autumn, Winter).
 @export var seasonal_textures: Array[Texture2D] = []
+## Optional: pictures shown one after another (moving water...).
+@export var frames: Array[Texture2D] = []
+@export var frames_per_second := 6.0
+
+var _frame_time := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -19,6 +24,14 @@ func _ready() -> void:
 		_apply_season(TimeManager.season)
 		EventBus.day_started.connect(func(_d: int, season: int, _y: int) -> void: _apply_season(season))
 	_fit()
+	set_process(not frames.is_empty())
+
+
+func _process(delta: float) -> void:
+	_frame_time += delta
+	var texture := frames[int(_frame_time * frames_per_second) % frames.size()]
+	if sprite.texture != texture:
+		sprite.texture = texture
 
 
 ## Shows another picture at the same height (the width follows its shape).

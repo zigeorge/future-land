@@ -22,6 +22,15 @@ const TEXTURES := {
 	"rock_tex": preload("res://assets/art/terrain/rock.png"),
 	"water_tex": preload("res://assets/art/terrain/water.png"),
 }
+## Per season (Spring, Summer, Autumn, Winter): the textures that change.
+const SEASON_TEXTURES := {
+	"grass_tex": [preload("res://assets/art/terrain/grass.png"), preload("res://assets/art/terrain/grass_summer.png"),
+		preload("res://assets/art/terrain/grass_autumn.png"), preload("res://assets/art/terrain/grass_winter.png")],
+	"dirt_tex": [preload("res://assets/art/terrain/dirt.png"), preload("res://assets/art/terrain/dirt.png"),
+		preload("res://assets/art/terrain/dirt.png"), preload("res://assets/art/terrain/dirt_winter.png")],
+	"paving_tex": [preload("res://assets/art/terrain/paving.png"), preload("res://assets/art/terrain/paving.png"),
+		preload("res://assets/art/terrain/paving.png"), preload("res://assets/art/terrain/paving_winter.png")],
+}
 const CELL := 16
 ## The masks are this many pixels per cell, smoothed, so edges curve.
 const MASK_SCALE := 4
@@ -47,6 +56,7 @@ const CHANNELS := {
 			rebuild()
 
 var _material: ShaderMaterial
+var _season := -1
 
 
 func _ready() -> void:
@@ -58,9 +68,18 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	if not Engine.is_editor_hint():
-		SeasonLook.register(_material)
+		set_process(true)
 	_connect_map()
 	rebuild()
+
+
+## The ground's own textures change with the season (no tint on top).
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint() or TimeManager.season == _season:
+		return
+	_season = TimeManager.season
+	for key: String in SEASON_TEXTURES:
+		_material.set_shader_parameter(key, SEASON_TEXTURES[key][_season])
 
 
 func _connect_map() -> void:

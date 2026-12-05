@@ -98,6 +98,8 @@
 [ext_resource type="PackedScene" path="res://src/world/props/world/boulder_large.tscn" id="96_e4ly1"]
 [ext_resource type="PackedScene" path="res://src/world/props/world/boulder_medium.tscn" id="97_cueha"]
 [ext_resource type="PackedScene" path="res://src/world/props/world/log.tscn" id="98_jxlsa"]
+[ext_resource type="PackedScene" path="res://src/world/props/world/umbrella_stand.tscn" id="rain_umbrella"]
+[ext_resource type="PackedScene" path="res://src/world/props/world/rain_barrel.tscn" id="rain_barrel"]
 [ext_resource type="Script" path="res://src/world/cutscenes/saucer_arrival.gd" id="cut_saucer"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x4imo"]
@@ -2428,6 +2430,18 @@ shape = SubResource("WorldBoundaryShape2D_70ktv")
 
 [node name="4" type="CollisionShape2D" parent="Bounds" unique_id=188460892]
 shape = SubResource("WorldBoundaryShape2D_ouhmu")
+
+[node name="UmbrellaStand" parent="Entities" instance=ExtResource("rain_umbrella")]
+position = Vector2(1470, 512)
+
+[node name="UmbrellaStand2" parent="Entities" instance=ExtResource("rain_umbrella")]
+position = Vector2(1330, 1226)
+
+[node name="RainBarrel" parent="Entities" instance=ExtResource("rain_barrel")]
+position = Vector2(990, 660)
+
+[node name="RainBarrel2" parent="Entities" instance=ExtResource("rain_barrel")]
+position = Vector2(1334, 868)
 
 [node name="SaucerArrival" type="Node2D" parent="." node_paths=PackedStringArray("npc")]
 script = ExtResource("cut_saucer")

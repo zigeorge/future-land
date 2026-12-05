@@ -322,6 +322,8 @@ func _build() -> void:
 	finds.set("area", Rect2i(10, 70, 62, 11))
 	_add(entities, finds)
 
+	# Rainy-day things (after the trees, so the random placements stay the same).
+	var rainy := [["umbrella_stand", Vector2(1470, 512)], ["umbrella_stand", Vector2(1330, 1226)], ["rain_barrel", Vector2(990, 660)], ["rain_barrel", Vector2(1334, 868)]]
 	_cliffs()
 	_bridge()
 	_waterfall()
@@ -329,6 +331,8 @@ func _build() -> void:
 	_mountains()
 	_trees()
 	_decorate(decor)
+	for item in rainy:
+		_prop(item[0], item[1])
 
 	var arrival := SaucerArrival.new()
 	arrival.name = "SaucerArrival"

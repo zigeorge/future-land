@@ -9,6 +9,9 @@ extends CanvasLayer
 ## and snow also dim the light a little (Daylight multiplies by `tint`), and
 ## rain waters the farm in the morning.
 ##
+## On rainy days the level also gets puddles on its paths (some rippling)
+## and splashes around the player.
+##
 ## Debug builds: F8 cycles through the weathers to look at them.
 
 enum Kind { CLEAR, RAIN, WIND, LEAVES, SNOW }
@@ -33,6 +36,11 @@ const RAIN_DROPS := 170
 const SNOW_FLAKES := 140
 const LEAVES := 60
 const GUSTS := 14
+const RAIN_ART := "res://assets/art/environment/rain/"
+const PUDDLES := 70
+const PUDDLE_WIDTH := Vector2(18, 38)
+const SPLASHES_PER_SECOND := 26.0
+const SPLASH_WIDTH := 9.0
 const LEAF_COLORS: Array[Color] = [Color(0.86, 0.38, 0.12), Color(0.93, 0.62, 0.16), Color(0.7, 0.22, 0.12), Color(0.62, 0.42, 0.18)]
 
 ## Daylight multiplies the time-of-day colour by this.
@@ -44,6 +52,13 @@ var _particles: Array = []
 var _gusts: Array = []
 var _canvas := Node2D.new()
 var _debug := false
+## Puddles and splashes in the level (world space) on rainy days.
+var _rain_ground: Node2D
+var _splash_timer := 0.0
+var _retry := 0.0
+var _puddle_art: Array[Texture2D] = []
+var _ripple_art: Array[Texture2D] = []
+var _splash_art: Array[Texture2D] = []
 
 
 ## The weather on `day_of_year` of `year`: every 3 or 4 days from day 3,
@@ -62,6 +77,10 @@ func _ready() -> void:
 	_canvas.draw.connect(_draw_particles)
 	add_child(_canvas)
 	_debug = OS.is_debug_build()
+	for i in range(1, 5):
+		_puddle_art.append(load(RAIN_ART + "puddle_%d.png" % i))
+		_ripple_art.append(load(RAIN_ART + "puddle_ripples_%d.png" % i))
+		_splash_art.append(load(RAIN_ART + "rain_splash_%d.png" % i))
 	EventBus.day_started.connect(func(_d: int, _s: int, _y: int) -> void: _start_day(true))
 	EventBus.game_loaded.connect(func() -> void: _start_day(false))
 	_start_day(false)
@@ -94,6 +113,72 @@ func _set_kind(new_kind: Kind) -> void:
 		for i in GUSTS:
 			_gusts.append(_new_gust(true))
 	_canvas.queue_redraw()
+	_update_rain_ground()
+
+
+## Puddles on dirt paths and paving (the same spots all day), some rippling.
+func _update_rain_ground() -> void:
+	if _rain_ground and is_instance_valid(_rain_ground):
+		_rain_ground.queue_free()
+	_rain_ground = null
+	var level := get_parent().get("_level") as Node
+	var ground := level.get_node_or_null("GroundDetails") as Node2D if level else null
+	var map := level.get_node_or_null("GroundMap") as TileMapLayer if level else null
+	if kind != Kind.RAIN or ground == null or map == null:
+		return
+	_rain_ground = Node2D.new()
+	_rain_ground.name = "RainPuddles"
+	_rain_ground.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	ground.add_child(_rain_ground)
+	var spots: Array[Vector2i] = []
+	for cell in map.get_used_cells():
+		if map.get_cell_atlas_coords(cell).x in [Terrain.Ground.DIRT, Terrain.Ground.PAVING]:
+			spots.append(cell)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("puddles:%d" % TimeManager.get_day_number())
+	for i in mini(PUDDLES, spots.size()):
+		var cell: Vector2i = spots.pop_at(rng.randi() % spots.size())
+		var puddle := Sprite2D.new()
+		puddle.texture = _puddle_art[rng.randi() % _puddle_art.size()]
+		puddle.scale = Vector2.ONE * rng.randf_range(PUDDLE_WIDTH.x, PUDDLE_WIDTH.y) / puddle.texture.get_width()
+		puddle.position = Vector2(cell) * 16.0 + Vector2(8, 8)
+		puddle.flip_h = rng.randf() < 0.5
+		puddle.modulate.a = 0.85
+		_rain_ground.add_child(puddle)
+		if i % 3 == 0:
+			var ripple := AnimatedSprite2D.new()
+			var frames := SpriteFrames.new()
+			for art in _ripple_art:
+				frames.add_frame(&"default", art)
+			frames.set_animation_speed(&"default", 5.0)
+			ripple.sprite_frames = frames
+			ripple.scale = Vector2.ONE * puddle.texture.get_width() * puddle.scale.x * 0.7 / _ripple_art[3].get_width()
+			ripple.position = puddle.position
+			ripple.frame = rng.randi() % 4
+			ripple.modulate.a = 0.8
+			ripple.play()
+			_rain_ground.add_child(ripple)
+
+
+## A splash where a drop lands, somewhere on screen around the player.
+func _splash() -> void:
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player == null or _rain_ground == null:
+		return
+	var at := player.global_position + Vector2(randf_range(-170, 170), randf_range(-100, 100))
+	var splash := AnimatedSprite2D.new()
+	var frames := SpriteFrames.new()
+	for art in _splash_art:
+		frames.add_frame(&"default", art)
+	frames.set_animation_speed(&"default", 14.0)
+	frames.set_animation_loop(&"default", false)
+	splash.sprite_frames = frames
+	splash.scale = Vector2.ONE * SPLASH_WIDTH / _splash_art[0].get_width()
+	splash.global_position = at
+	splash.modulate.a = 0.75
+	_rain_ground.add_child(splash)
+	splash.play()
+	splash.animation_finished.connect(splash.queue_free)
 
 
 func _new_particle(anywhere: bool) -> Array:
@@ -120,6 +205,15 @@ func _process(delta: float) -> void:
 	if kind == Kind.CLEAR:
 		return
 	var speed := 0.0 if get_tree().paused else delta
+	if kind == Kind.RAIN and speed > 0.0:
+		_retry -= speed
+		if (_rain_ground == null or not is_instance_valid(_rain_ground)) and _retry <= 0.0:
+			_retry = 1.0  # e.g. a new level was loaded
+			_update_rain_ground()
+		_splash_timer += speed * SPLASHES_PER_SECOND
+		while _splash_timer >= 1.0:
+			_splash_timer -= 1.0
+			_splash()
 	_canvas.modulate = Daylight.current.lerp(Color.WHITE, 0.35)  # dimmer at night
 	for p: Array in _particles:
 		p[3] += speed * 2.0

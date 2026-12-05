@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" path="res://src/world/props/prop.gd" id="1_prop"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/world/fountain.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/world/fountain_water_animation_1.png" id="frame_1"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/world/fountain_water_animation_2.png" id="frame_2"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/world/fountain_water_animation_3.png" id="frame_3"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/world/fountain_water_animation_4.png" id="frame_4"]
 
 [ext_resource type="Shader" path="res://src/world/props/water_flow.gdshader" id="water_flow"]
 
@@ -14,11 +18,11 @@ size = Vector2(72.1, 26)
 [node name="Fountain" type="StaticBody2D"]
 collision_mask = 0
 script = ExtResource("1_prop")
-world_size = Vector2(96.1, 96)
+world_size = Vector2(94.2, 96)
+frames = Array[Texture2D]([ExtResource("frame_1"), ExtResource("frame_2"), ExtResource("frame_3"), ExtResource("frame_4")])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-material = SubResource("ShaderMaterial_water")
-texture = ExtResource("tex_0")
+texture = ExtResource("frame_1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -14.0)

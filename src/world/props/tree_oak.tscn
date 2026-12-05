@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" path="res://src/world/props/prop.gd" id="1_prop"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/hd/oak.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/seasons/four_season_oak_1.png" id="season_0"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/seasons/four_season_oak_2.png" id="season_1"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/seasons/four_season_oak_3.png" id="season_2"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/seasons/four_season_oak_4.png" id="season_3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(10.4, 7.2)
@@ -9,10 +13,11 @@ size = Vector2(10.4, 7.2)
 [node name="TreeOak" type="StaticBody2D"]
 collision_mask = 0
 script = ExtResource("1_prop")
-world_size = Vector2(93.0, 96)
+world_size = Vector2(83.4, 96.0)
+seasonal_textures = Array[Texture2D]([ExtResource("season_0"), ExtResource("season_1"), ExtResource("season_2"), ExtResource("season_3")])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("tex_0")
+texture = ExtResource("season_0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -3)

@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" path="res://src/world/props/prop.gd" id="1_prop"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/world/cliff_wall_ends_and_corners_1.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/world/cliff_wall_ends_and_corners_1.png" id="season_0"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/seasons/winter_cliff_ends_and_corners_1.png" id="season_3"]
 
 [node name="CliffEndLeft" type="StaticBody2D"]
 collision_mask = 0
 script = ExtResource("1_prop")
 world_size = Vector2(54.1, 64)
+seasonal_textures = Array[Texture2D]([ExtResource("season_0"), ExtResource("season_0"), ExtResource("season_0"), ExtResource("season_3")])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("tex_0")

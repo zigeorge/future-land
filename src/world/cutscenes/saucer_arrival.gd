@@ -9,7 +9,7 @@ extends Node2D
 ## first day he is present and his first conversation isn't done; his own
 ## auto_talk is switched off (this scene starts the conversation instead).
 
-const SAUCER := preload("res://assets/art/environment/world/saucer.png")
+const SAUCER := preload("res://assets/art/environment/world/flying_saucer.png")
 const SAUCER_WIDTH := 104.0
 const FLY_IN := Vector2(260, -300)   # where the saucer comes from, from the landing spot
 const FLY_SECONDS := 2.4
