@@ -45,6 +45,9 @@ const DEBRIS_COUNTS := {"weed": 70, "stone": 35, "branch": 35}
 const DEBRIS_FIELD_CELLS := 2000.0
 ## No debris this close (in tiles) to the farmhouse door.
 const CLEAR_AROUND_DOOR := 5
+## No tilling where buildings, fences and other objects are within this box
+## round the tile (world units): the tile and most of its neighbours.
+const KEEP_CLEAR := Vector2(52, 34)
 ## Debris the player can't walk through (weeds stay passable).
 const SOLID_DEBRIS := ["stone", "branch"]
 const SOLID_DEBRIS_SIZE := 12.0
@@ -109,10 +112,20 @@ func can_till(cell: Vector2i) -> bool:
 			return false
 	if _ground(cell) not in [-1, Terrain.Ground.GRASS, Terrain.Ground.FOREST]:
 		return false
-	var query := PhysicsPointQueryParameters2D.new()
-	query.position = to_global((Vector2(cell) + Vector2(0.5, 0.5)) * CELL_SIZE)
+	return not _near_obstacle(cell)
+
+
+## Something built (a house, fence, tree...) on or right next to the tile.
+## Debris doesn't count: it's cleared, not built around.
+func _near_obstacle(cell: Vector2i) -> bool:
+	var query := PhysicsShapeQueryParameters2D.new()
+	var area := RectangleShape2D.new()
+	area.size = KEEP_CLEAR
+	query.shape = area
+	query.transform = Transform2D(0.0, to_global((Vector2(cell) + Vector2(0.5, 0.5)) * CELL_SIZE))
 	query.collision_mask = OBSTACLE_MASK
-	return get_world_2d().direct_space_state.intersect_point(query, 1).is_empty()
+	query.exclude = [_debris_body.get_rid()]
+	return not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
 ## Why `cell` can't be tilled, as a message for the player ("" = it can).
@@ -141,7 +154,7 @@ func till_problem(cell: Vector2i) -> String:
 		Terrain.Ground.SAND:
 			return "Nothing grows in sand"
 	if not can_till(cell):
-		return "Something is in the way"
+		return "Too close to something built" if _near_obstacle(cell) else "Something is in the way"
 	return ""
 
 
