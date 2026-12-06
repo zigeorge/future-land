@@ -32,13 +32,16 @@ const SEASON_TEXTURES := {
 		preload("res://assets/art/terrain/paving.png"), preload("res://assets/art/terrain/paving_winter.png")],
 }
 const CELL := 16
+const MASKS := 2
 ## The masks are this many pixels per cell, smoothed, so edges curve.
 const MASK_SCALE := 4
 ## Which mask texture and channel holds each ground type (grass is the rest).
+## Bridges and piers are drawn by their own pictures, with water under them.
+## Two masks only: the shader may use at most 8 textures (see terrain.gdshader).
 const CHANNELS := {
 	Ground.WATER: [0, 0], Ground.DEEP: [0, 1], Ground.SAND: [0, 2], Ground.FOREST: [0, 3],
 	Ground.THICKET: [1, 0], Ground.DIRT: [1, 1], Ground.PAVING: [1, 2], Ground.ROCK: [1, 3],
-	Ground.BRIDGE: [2, 0], Ground.PIER: [2, 1],
+	Ground.BRIDGE: [0, 0], Ground.PIER: [0, 0],
 }
 
 ## The painted ground map (usually the sibling GroundMap).
@@ -93,7 +96,7 @@ func rebuild() -> void:
 		return
 	var size := Vector2i(maxi(size_cells.x, 1), maxi(size_cells.y, 1))
 	var masks: Array[Image] = []
-	for i in 3:
+	for i in MASKS:
 		masks.append(Image.create(size.x, size.y, false, Image.FORMAT_RGBA8))
 		masks[i].fill(Color(0, 0, 0, 0))
 	if map:
@@ -107,7 +110,7 @@ func rebuild() -> void:
 			var c := mask.get_pixel(cell.x, cell.y)
 			c[slot[1]] = 1.0
 			mask.set_pixel(cell.x, cell.y, c)
-	for i in 3:
+	for i in MASKS:
 		masks[i].resize(size.x * MASK_SCALE, size.y * MASK_SCALE, Image.INTERPOLATE_CUBIC)
 		_material.set_shader_parameter("mask_%d" % i, ImageTexture.create_from_image(masks[i]))
 	_material.set_shader_parameter("map_size", Vector2(size * CELL))

@@ -5,10 +5,15 @@ shader_type canvas_item;
 // makes them wavy. Order (bottom to top): water, sand, grass, forest, dirt,
 // paving, rock; bridges and piers sit over the water.
 
+// At most 8 samplers: Godot's canvas renderer binds them to texture units
+// 1-8, and on GPUs with 16 units (Mac OpenGL; Chrome and Edge on Windows,
+// through ANGLE) unit 9 holds its own plain white texture. A 9th sampler
+// reads white there: that was the white water of GitHub #24 and #28.
+// tests/test_shaders.gd checks the count.
+
 // Smoothed masks, one channel per ground type (see terrain.gd CHANNELS).
 uniform sampler2D mask_0 : filter_linear, repeat_disable;
 uniform sampler2D mask_1 : filter_linear, repeat_disable;
-uniform sampler2D mask_2 : filter_linear, repeat_disable;
 uniform vec2 map_size = vec2(2400.0, 1600.0);
 uniform sampler2D grass_tex : repeat_enable, filter_linear_mipmap;
 uniform sampler2D dirt_tex : repeat_enable, filter_linear_mipmap;
@@ -38,11 +43,8 @@ void vertex() {
 	world = VERTEX;
 }
 
-// A random number in 0..1 for each point. No sin(): the usual
-// fract(sin(x) * 43758) hash breaks on GPUs whose sin() is inexact for large
-// x (Apple, and Direct3D under ANGLE in browsers on Windows). It then returns
-// nearly the same high value everywhere, a glint lights every water pixel,
-// and the water turns white (GitHub #24, #28).
+// A random number in 0..1 for each point (without sin(), which is inexact
+// for large values on some GPUs).
 float hash(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
 	p3 += dot(p3, p3.yzx + 33.33);
@@ -56,7 +58,7 @@ float noise(vec2 p) {
 	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
-struct Mix { vec4 a; vec4 b; vec4 c; };
+struct Mix { vec4 a; vec4 b; };
 
 // A soft blur (3 x 3 taps, 1-2-1 weights) so edges curve instead of
 // following the cell grid.
@@ -64,14 +66,12 @@ Mix sample_at(vec2 p) {
 	Mix m;
 	m.a = vec4(0.0);
 	m.b = vec4(0.0);
-	m.c = vec4(0.0);
 	for (int i = -1; i <= 1; i++) {
 		for (int j = -1; j <= 1; j++) {
 			float wt = (2.0 - abs(float(i))) * (2.0 - abs(float(j))) / 16.0;
 			vec2 uv = (p + vec2(float(i), float(j)) * BLUR) / map_size;
 			m.a += texture(mask_0, uv) * wt;
 			m.b += texture(mask_1, uv) * wt;
-			m.c += texture(mask_2, uv) * wt;
 		}
 	}
 	return m;
@@ -105,9 +105,7 @@ void fragment() {
 	vec2 pn = wobble(p);
 	Mix k = sample_at(pn);
 	float deep = k.a.g;
-	float bridge = k.c.r;
-	float pier = k.c.g;
-	float water = clamp(k.a.r + deep + bridge + pier, 0.0, 1.0);
+	float water = clamp(k.a.r + deep, 0.0, 1.0);  // bridges and piers count as water
 	float sand = k.a.b;
 	float thicket = k.b.r;
 	float forest = clamp(k.a.a + thicket, 0.0, 1.0);
