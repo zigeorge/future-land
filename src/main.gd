@@ -79,7 +79,7 @@ static func debug_keys_enabled() -> bool:
 
 func _show_title() -> void:
 	_close_menu()
-	AudioManager.play_season(TimeManager.season)
+	AudioManager.play_title()
 	_menu = _open_menu("Future Land", true)
 	_menu.add_option(&"continue", "Continue", SaveManager.has_save())
 	_menu.add_option(&"new", "New Game")
@@ -229,6 +229,7 @@ func _end_day() -> void:
 		return
 	_transitioning = true
 	TimeManager.paused = true
+	AudioManager.play_effect(&"door")
 	await _fade_to(1.0)
 	if not GameState.has_story_flag(&"first_sleep"):
 		GameState.set_story_flag(&"first_sleep")
@@ -240,6 +241,7 @@ func _end_day() -> void:
 	_transitioning = false
 	var morning := "Good morning! %s" % TimeManager.get_date_text()
 	if GameState.last_shipping_income > 0:
+		AudioManager.play_effect(&"coins")
 		morning += "  The shipping bin earned %s g." % GameState.format_money(GameState.last_shipping_income)
 	if GameState.last_withered_message != "":
 		morning += "  " + GameState.last_withered_message

@@ -13,6 +13,8 @@ extends Node
 # --- Time ---------------------------------------------------------------
 signal time_ticked(day: int, hour: int, minute: int)
 signal day_started(day: int, season: int, year: int)
+## The weather changed (Weather.Kind).
+signal weather_changed(kind: int)
 
 # --- Player / economy ---------------------------------------------------
 signal avatar_changed(avatar_id: StringName)

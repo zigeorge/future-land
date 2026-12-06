@@ -25,6 +25,15 @@ func _ready() -> void:
 	add_child(_music)
 	_music.finished.connect(_on_track_finished)
 	EventBus.day_started.connect(func(_d: int, season: int, _y: int) -> void: play_season(season))
+	EventBus.time_ticked.connect(func(_d: int, _h: int, _m: int) -> void:
+		_update_music()
+		_update_ambience())
+	EventBus.weather_changed.connect(func(_kind: int) -> void:
+		_update_music()
+		_update_ambience())
+	_ambience = AudioStreamPlayer.new()
+	_ambience.bus = SFX_BUS
+	add_child(_ambience)
 	for i in SFX_VOICES:
 		var player := AudioStreamPlayer.new()
 		player.bus = SFX_BUS
@@ -36,37 +45,87 @@ func _ready() -> void:
 const MUSIC_LIST_PATH := "res://data/music.json"
 ## Music volume (dB) on the Music bus; quiet enough to talk over.
 const MUSIC_DB := -8.0
+const SEASON_KEYS := ["spring", "summer", "autumn", "winter"]
+## From this hour the music calms down for the evening.
+const EVENING_HOUR := 18
 
-var _season_tracks: Array[AudioStream] = []
-var _season_index := 0
-var _current_season := -1
+var _tracks: Array[AudioStream] = []
+var _track_index := 0
+var _playlist_key := ""  # "title" or "<season>/<mood>": what is playing now
+var _in_game := false    # false on the title screen: the clock and weather don't change the music
 
 
-## Starts the playlist for a season from data/music.json (silence if empty).
-func play_season(season: int) -> void:
-	if season == _current_season and _music.playing:
+## Title screen music (data/music.json "title").
+func play_title() -> void:
+	_in_game = false
+	_set_ambience(null)
+	_play_list("title", _music_data().get("title", []))
+
+
+## In-game music for a season: data/music.json lists, per season, tracks for
+## the day, calm ones for the evening and rainy or snowy days, and storm
+## music for summer rain. Called on new game, load and each morning; the
+## clock and the weather switch between them during the day.
+func play_season(_season: int = -1) -> void:
+	_in_game = true
+	_update_music()
+	_update_ambience()
+
+
+## "day", "calm" or "storm" for now.
+static func mood_for(hour: int, weather: int, season: int, has_storm: bool) -> String:
+	var wet := weather in [Weather.Kind.RAIN, Weather.Kind.SNOW]
+	if weather == Weather.Kind.RAIN and season == 1 and has_storm:
+		return "storm"
+	if wet or hour >= EVENING_HOUR or hour < 6:
+		return "calm"
+	return "day"
+
+
+func _update_music() -> void:
+	if not _in_game:
 		return
-	_current_season = season
-	_season_tracks.clear()
-	_season_index = 0
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(MUSIC_LIST_PATH))
-	var names := ["spring", "summer", "autumn", "winter"]
-	if data is Dictionary:
-		for path: String in data.get("seasons", {}).get(names[season], []):
-			var stream := load(path) as AudioStream
-			if stream:
-				_season_tracks.append(stream)
-	if _season_tracks.is_empty():
+	var entry: Variant = _music_data().get("seasons", {}).get(SEASON_KEYS[TimeManager.season], {})
+	# Old format: one list per season.
+	var lists: Dictionary = {"day": entry} if entry is Array else entry
+	var mood := mood_for(TimeManager.get_hour(), Weather.current, TimeManager.season, not lists.get("storm", []).is_empty())
+	var paths: Array = lists.get(mood, [])
+	if paths.is_empty():
+		paths = lists.get("day", [])
+	_play_list("%s/%s" % [SEASON_KEYS[TimeManager.season], mood], paths)
+
+
+func _play_list(key: String, paths: Array) -> void:
+	if key == _playlist_key and _music.playing:
+		return
+	_playlist_key = key
+	_tracks.clear()
+	_track_index = 0
+	for path: String in paths:
+		var stream := load(path) as AudioStream
+		if stream:
+			_tracks.append(stream)
+	if _tracks.is_empty():
 		stop_music()
 	else:
-		play_music(_season_tracks[0])
+		play_music(_tracks[0], 2.0)
+
+
+var _music_list := {}
+
+
+func _music_data() -> Dictionary:
+	if _music_list.is_empty():
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(MUSIC_LIST_PATH))
+		_music_list = data if data is Dictionary else {}
+	return _music_list
 
 
 func _on_track_finished() -> void:
-	if _season_tracks.is_empty():
+	if _tracks.is_empty():
 		return
-	_season_index = (_season_index + 1) % _season_tracks.size()
-	_music.stream = _season_tracks[_season_index]
+	_track_index = (_track_index + 1) % _tracks.size()
+	_music.stream = _tracks[_track_index]
 	_music.play()
 
 
@@ -113,10 +172,82 @@ func play_ui(sound_name: StringName) -> void:
 	play_sfx(_sound(UI_SOUND_DIR % sound_name))
 
 
-## The sound of using a tool (silent for items without one).
-func play_tool(item: ItemData) -> void:
-	if item:
-		play_sfx(_sound(TOOL_SOUND_DIR % item.id), 0.06)
+## The sound of using a tool (silent for items without one). A tool can have
+## several recordings (axe.wav, axe_2.wav ...): one is picked at random.
+## `sound` plays sfx/tools/<sound>.wav instead (e.g. &"stone" for the axe on a stone).
+func play_tool(item: ItemData, sound: StringName = &"") -> void:
+	if item == null:
+		return
+	if sound != &"":
+		play_sfx(_sound(TOOL_SOUND_DIR % sound), 0.06)
+		return
+	var takes: Array[AudioStream] = []
+	for take in ["%s" % item.id, "%s_2" % item.id, "%s_3" % item.id]:
+		var stream := _sound(TOOL_SOUND_DIR % take)
+		if stream:
+			takes.append(stream)
+	if not takes.is_empty():
+		play_sfx(takes.pick_random(), 0.06)
+
+
+const EFFECT_DIR := "res://assets/audio/sfx/effects/%s.wav"
+
+## Game sounds that aren't tools or menus: coin, coins, splash, reel, door,
+## knock, lock, step_<ground>.
+func play_effect(sound_name: StringName, pitch_variation := 0.05) -> void:
+	play_sfx(_sound(EFFECT_DIR % sound_name), pitch_variation)
+
+
+# --- Background sounds ---------------------------------------------------------
+
+const AMBIENCE_DIR := "res://assets/audio/sfx/ambience/%s.ogg"
+const AMBIENCE_DB := -6.0
+
+var _ambience: AudioStreamPlayer
+var _frog_wait := 5.0
+
+
+## Wind on windy, snowy and leafy days; crickets on clear summer days; frogs
+## croak now and then on spring and summer nights.
+func _update_ambience() -> void:
+	if not _in_game:
+		return
+	var hour := TimeManager.get_hour()
+	var sound := ""
+	if Weather.current in [Weather.Kind.WIND, Weather.Kind.SNOW, Weather.Kind.LEAVES]:
+		sound = "wind"
+	elif TimeManager.season == 1 and Weather.current == Weather.Kind.CLEAR and hour >= 9 and hour < 19:
+		sound = "crickets"
+	_set_ambience(_loop(sound) if sound != "" else null)
+
+
+func _set_ambience(stream: AudioStream) -> void:
+	if stream == _ambience.stream and (_ambience.playing or stream == null):
+		return
+	_ambience.stop()
+	_ambience.stream = stream
+	if stream:
+		_ambience.volume_db = AMBIENCE_DB
+		_ambience.play()
+
+
+func _loop(sound: String) -> AudioStream:
+	var stream := _sound(AMBIENCE_DIR % sound) as AudioStreamOggVorbis
+	if stream:
+		stream.loop = true
+	return stream
+
+
+func _process(delta: float) -> void:
+	if not _in_game or get_tree().paused:
+		return
+	var hour := TimeManager.get_hour()
+	var night := hour >= 20 or hour < 5
+	if night and TimeManager.season <= 1 and Weather.current != Weather.Kind.SNOW:
+		_frog_wait -= delta
+		if _frog_wait <= 0.0:
+			_frog_wait = randf_range(4.0, 10.0)
+			play_sfx(_sound(AMBIENCE_DIR % "frogs"), 0.12)
 
 
 func _sound(path: String) -> AudioStream:

@@ -29,6 +29,11 @@ var _sidestep := 0.0
 var _sidestep_side := 1.0
 var _stalled := 0.0
 var _area_check := 0.0  # seconds until the next "which area am I in" check
+var _step_wait := 0.0
+## Footstep sound per ground type (Terrain.Ground order): grass, forest, dirt,
+## paving, sand, -, -, -, -, bridge, pier.
+const STEP_SOUNDS := [&"step_grass", &"step_grass", &"step_dirt", &"step_stone", &"step_sand", &"", &"", &"", &"", &"step_stone", &"step_wood"]
+const STEP_SECONDS := 0.34
 var _best_distance := INF
 const SIDESTEP_AFTER := 0.35
 const GIVE_UP_AFTER := 3.0
@@ -70,6 +75,7 @@ func _physics_process(delta: float) -> void:
 	if scripted and _walk_target != null:
 		_track_blocked(moving, delta)
 	_update_animation(moving)
+	_footsteps(moving, delta)
 	_area_check -= delta
 	if _area_check <= 0.0:
 		_area_check = 1.0
@@ -228,7 +234,8 @@ func _use_selected_item() -> void:
 	var action := _show_tool_action(item, farm, cell)
 	await action.hit
 	if farm.use_item(item, cell):
-		AudioManager.play_tool(item)
+		# The axe on a stone cracks it instead of chopping.
+		AudioManager.play_tool(item, &"stone" if item.id == &"axe" and debris_kind == "stone" else &"")
 		action.burst(ToolAction.bit_color(item, debris_kind))
 	else:
 		AudioManager.play_ui(&"error")
@@ -323,3 +330,21 @@ static func _direction_name(direction: Vector2) -> String:
 		Vector2.RIGHT:
 			return "right"
 	return "down"
+
+
+## A footstep every STEP_SECONDS while walking, sounding like the ground.
+func _footsteps(moving: bool, delta: float) -> void:
+	if not moving:
+		_step_wait = 0.05
+		return
+	_step_wait -= delta
+	if _step_wait > 0.0:
+		return
+	_step_wait = STEP_SECONDS
+	var level := get_tree().current_scene.get("_level") as Node
+	var map := level.get_node_or_null("GroundMap") as TileMapLayer if level else null
+	if map == null:
+		return
+	var ground := map.get_cell_atlas_coords(map.local_to_map(map.to_local(global_position))).x
+	if ground >= 0 and ground < STEP_SOUNDS.size() and STEP_SOUNDS[ground] != &"":
+		AudioManager.play_effect(STEP_SOUNDS[ground], 0.1)

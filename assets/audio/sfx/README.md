@@ -15,3 +15,22 @@ recordings.
 - `ui/`: `click` (any button), `hover` (button focus), `select` (hotbar),
   `confirm` (buy, sell, ship), `error` (an action that failed), `pickup`
   (harvest, catch, beach finds), `cancel` (not used yet).
+
+## December additions
+
+Made by `tools/prepare_new_audio.py "future-land-asset/audio new"` (needs
+numpy and soundfile) from:
+- Pixabay (Pixabay Content License, free to use): freesound_community
+  (watering can, chainsaw, lawn mower), yodguard (axe strikes), lordsonny
+  (rock break), magiaz (digging).
+- Cozy Farm Free Sampler (CC0, Freesound.org / OpenGameArt.org).
+
+Files:
+- `tools/`: `watering_can`, `axe` and `axe_2` (picked at random), `hoe`,
+  `sickle`, `stone` (the axe on a stone).
+- `effects/`: `coin` (selling), `coins` (the bin's overnight income),
+  `splash` (the bobber lands), `reel` (a catch), `door` (going to bed),
+  `knock` (reading the notice board), `lock` (for the saucer),
+  `step_grass`, `step_dirt`, `step_sand`, `step_stone`, `step_wood`.
+- `ambience/`: `wind` (windy, snowy and leafy days), `crickets` (clear
+  summer days), `frogs` (now and then on spring and summer nights).

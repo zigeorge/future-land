@@ -56,6 +56,8 @@ var _debug := false
 var _rain_ground: Node2D
 var _splash_timer := 0.0
 var _retry := 0.0
+## Today's weather, for anything that isn't the Weather node (music, sounds).
+static var current := Kind.CLEAR
 var _day_shown := -1  # the game day whose weather is showing
 var _puddle_art: Array[Texture2D] = []
 var _ripple_art: Array[Texture2D] = []
@@ -109,6 +111,8 @@ func _start_day(morning: bool) -> void:
 
 func _set_kind(new_kind: Kind) -> void:
 	kind = new_kind
+	current = new_kind
+	EventBus.weather_changed.emit(new_kind)
 	tint = TINTS[kind]
 	_particles.clear()
 	_gusts.clear()

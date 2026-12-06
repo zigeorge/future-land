@@ -1,9 +1,50 @@
 {
-  "about": "Background music per season: tracks play one after another and loop. Only use music we may legally ship (CC0 / public-domain recordings); write the source next to each file in assets/audio/music/CREDITS.md.",
+  "about": "Music. title: the title screen. seasons: per season, 'day' plays by day, 'calm' in the evening (from 18:00) and on rain or snow days, 'storm' on summer rain (Vivaldi's own summer storm, the Presto). Tracks in a list play one after another and loop. Only use music we may legally ship; credit each file in assets/audio/music/CREDITS.md.",
+  "title": [
+    "res://assets/audio/music/spring/spring_on_the_horizon.mp3"
+  ],
   "seasons": {
-    "spring": ["res://assets/audio/music/spring/spring_on_the_horizon.mp3"],
-    "summer": [],
-    "autumn": [],
-    "winter": []
+    "spring": {
+      "day": [
+        "res://assets/audio/music/spring/spring_1.ogg",
+        "res://assets/audio/music/spring/spring_3.ogg"
+      ],
+      "calm": [
+        "res://assets/audio/music/spring/spring_2.ogg"
+      ],
+      "storm": []
+    },
+    "summer": {
+      "day": [
+        "res://assets/audio/music/summer/summer_1.ogg",
+        "res://assets/audio/music/summer/summer_3.ogg"
+      ],
+      "calm": [
+        "res://assets/audio/music/summer/summer_2.ogg"
+      ],
+      "storm": [
+        "res://assets/audio/music/summer/summer_3.ogg"
+      ]
+    },
+    "autumn": {
+      "day": [
+        "res://assets/audio/music/autumn/autumn_1.ogg",
+        "res://assets/audio/music/autumn/autumn_3.ogg"
+      ],
+      "calm": [
+        "res://assets/audio/music/autumn/autumn_2.ogg"
+      ],
+      "storm": []
+    },
+    "winter": {
+      "day": [
+        "res://assets/audio/music/winter/winter_1.ogg",
+        "res://assets/audio/music/winter/winter_3.ogg"
+      ],
+      "calm": [
+        "res://assets/audio/music/winter/winter_2.ogg"
+      ],
+      "storm": []
+    }
   }
 }

@@ -95,6 +95,7 @@ func _run() -> void:
 	await fly.finished
 	_phase = Phase.WAITING
 	_splash = 1.0
+	AudioManager.play_effect(&"splash", 0.1)
 	await get_tree().create_timer(randf_range(WAIT_RANGE.x, WAIT_RANGE.y)).timeout
 	if _phase != Phase.WAITING:
 		return  # the player reeled in early
@@ -126,6 +127,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _reel(fish: ItemData) -> void:
 	_phase = Phase.REELING
+	if fish:
+		AudioManager.play_effect(&"reel")
 	_alert.visible = false
 	var from := _bobber
 	var back := create_tween()
