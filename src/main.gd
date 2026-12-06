@@ -48,10 +48,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("toggle_inventory") and _can_pause():
 		open_backpack()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("quick_save"):
+	elif event.is_action_pressed("quick_save") and _can_pause():
+		# F5 or Ctrl+S, only while playing (not on the title screen or in a menu).
 		_save()
-	elif event.is_action_pressed("quick_load"):
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("quick_load") and _can_pause():
 		_load()
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("debug_next_day") and _debug_keys:
 		TimeManager.start_next_day()
 		EventBus.notification_requested.emit("[debug] %s" % TimeManager.get_date_text())

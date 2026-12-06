@@ -109,8 +109,17 @@ func _update_energy(current: int, maximum: int) -> void:
 func _build_hotbar() -> void:
 	for i in GameState.HOTBAR_SIZE:
 		var slot := ItemSlot.new()
+		# Clicking a slot selects that tool (and doesn't use the old one).
+		slot.interactive = true
+		slot.pressed.connect(_select_slot.bind(i))
 		hotbar.add_child(slot)
 		_slots.append(slot)
+
+
+func _select_slot(index: int) -> void:
+	if GameState.selected_hotbar_slot != index:
+		GameState.selected_hotbar_slot = index
+		AudioManager.play_ui(&"select")
 
 
 func _update_hotbar() -> void:
