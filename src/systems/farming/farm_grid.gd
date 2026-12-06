@@ -59,6 +59,10 @@ var _debris_shapes: Dictionary = {}  # Vector2i -> CollisionShape2D
 var _cursor_cell := Vector2i.MAX
 var _has_ripe_crop := false
 var _target_cell := Vector2i.MAX
+## With a drone selected: the area it would work, and the drone (see Drones).
+var _drone_area := Rect2i()
+var _drone_kind: StringName = &""
+var _drone_jobs: Array[Vector2i] = []
 ## crop id -> CropData, loaded outside _draw(): a texture loaded for the first
 ## time inside _draw() renders as a white box.
 var _crops: Dictionary = {}
@@ -90,6 +94,7 @@ func _process(_delta: float) -> void:
 		queue_redraw()  # animate the sparkles
 	var player := get_tree().get_first_node_in_group("player") as Player
 	var target := world_to_cell(player.get_target_position()) if player else Vector2i.MAX
+	_update_drone_area(player, target)
 	if target == _target_cell:
 		return
 	_target_cell = target
@@ -101,13 +106,36 @@ func _process(_delta: float) -> void:
 		queue_redraw()
 
 
+## A drone on the hotbar shows the area it would work instead of one tile.
+func _update_drone_area(player: Player, target: Vector2i) -> void:
+	var item := GameState.get_selected_item()
+	var kind: StringName = item.id if player and Drones.is_drone(item) else &""
+	var drone_area := Drones.area_ahead(target, player.facing, Drones.area_size()) if kind != &"" else Rect2i()
+	if kind != _drone_kind and kind != &"":
+		var team := "  -  G: all your drones" if GameState.has_upgrade(Drones.LINK) else ""
+		EventBus.notification_requested.emit("C: send the %s to the marked area%s" % [item.display_name, team])
+	if kind != _drone_kind or drone_area != _drone_area:
+		_drone_kind = kind
+		_drone_area = drone_area
+		_find_drone_jobs()
+		queue_redraw()
+
+
+func _find_drone_jobs() -> void:
+	var player := get_tree().get_first_node_in_group("player") as Player if is_inside_tree() else null
+	_drone_jobs.clear()
+	if player and _drone_kind != &"":
+		_drone_jobs = Drones.jobs(_drone_kind, _drone_area, self, player.facing)
+
+
 func world_to_cell(world_position: Vector2) -> Vector2i:
 	return Vector2i((to_local(world_position) / CELL_SIZE).floor())
 
 
-func can_till(cell: Vector2i) -> bool:
+## `ignore_debris`: whether it could be tilled once its weed or branch is cleared.
+func can_till(cell: Vector2i, ignore_debris := false) -> bool:
 	var farm := GameState.farm
-	if not area.has_point(cell) or farm.is_tilled(cell) or farm.has_sprinkler(cell) or farm.debris.has(cell):
+	if not area.has_point(cell) or farm.is_tilled(cell) or farm.has_sprinkler(cell) or (farm.debris.has(cell) and not ignore_debris):
 		return false
 	for layer in _blocking_layers:
 		if layer.get_cell_source_id(cell) != -1:
@@ -214,8 +242,6 @@ func _use_tool(item: ItemData, cell: Vector2i) -> bool:
 				EventBus.notification_requested.emit("Already watered today")
 				return false
 			success = GameState.farm.water(cell)
-		ItemData.ToolType.CULTIVATOR:
-			success = _cultivate(cell, item.effective_range)
 		ItemData.ToolType.SCYTHE, ItemData.ToolType.AXE, ItemData.ToolType.PICKAXE:
 			success = _clear(item, cell)
 		ItemData.ToolType.SPRINKLER:
@@ -225,29 +251,9 @@ func _use_tool(item: ItemData, cell: Vector2i) -> bool:
 	return success
 
 
-## Tills up to `reach` tiles in a line, starting at `cell`, away from the player.
-func _cultivate(cell: Vector2i, reach: int) -> bool:
-	var player := get_tree().get_first_node_in_group("player") as Player
-	var step := Vector2i(player.facing) if player else Vector2i.DOWN
-	var tilled := 0
-	for i in reach:
-		var target := cell + step * i
-		if can_till(target) and GameState.farm.till(target):
-			tilled += 1
-	if tilled == 0:
-		EventBus.notification_requested.emit(till_problem(cell))
-	return tilled > 0
-
-
-## Clears debris with a sickle / axe (and a line of `effective_range` cells
-## for the lawn mower).
+## Clears debris with the sickle or the axe.
 func _clear(item: ItemData, cell: Vector2i) -> bool:
-	var player := get_tree().get_first_node_in_group("player") as Player
-	var step := Vector2i(player.facing) if player else Vector2i.DOWN
-	var cleared := 0
-	for i in item.effective_range:
-		if GameState.farm.clear_debris(cell + step * i, item.tool_type) != "":
-			cleared += 1
+	var cleared := 1 if GameState.farm.clear_debris(cell, item.tool_type) != "" else 0
 	if cleared == 0 and GameState.farm.debris.has(cell):
 		var kind: String = GameState.farm.debris[cell]
 		var tool_name := "sickle" if kind == "weed" else "axe"
@@ -386,12 +392,25 @@ func _draw() -> void:
 			_draw_debris(texture, cell, kind)
 	for cell: Vector2i in GameState.farm.sprinklers:
 		draw_texture_rect(SPRINKLER_ICON, Rect2(cell * CELL_SIZE, Vector2.ONE * CELL_SIZE), false)
-	if _cursor_cell != Vector2i.MAX:
+	if _drone_kind != &"":
+		_draw_drone_area()
+	elif _cursor_cell != Vector2i.MAX:
 		draw_rect(Rect2(_cursor_cell * CELL_SIZE, Vector2.ONE * CELL_SIZE), CURSOR_COLOR, false, 1.0)
+
+
+## The drone's area: a frame in its colour, and a dot on each tile it has work on.
+func _draw_drone_area() -> void:
+	var color: Color = Drones.COLORS.get(_drone_kind, Color.WHITE)
+	var rect := Rect2(_drone_area.position * CELL_SIZE, _drone_area.size * CELL_SIZE)
+	draw_rect(rect, Color(color, 0.12))
+	draw_rect(rect, Color(color, 0.85), false, 1.0)
+	for cell in _drone_jobs:
+		draw_circle((Vector2(cell) + Vector2(0.5, 0.5)) * CELL_SIZE, 1.5, Color(color, 0.9))
 
 
 func _refresh() -> void:
 	_target_cell = Vector2i.MAX  # Re-check the cursor cell.
+	_find_drone_jobs()
 	_sync_debris_shapes()
 	for tile: FarmState.FarmTile in GameState.farm.tiles.values():
 		if tile.has_crop() and not _crops.has(tile.crop_id):

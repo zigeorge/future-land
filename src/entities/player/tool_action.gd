@@ -3,8 +3,8 @@ extends Node2D
 ## One use of a tool, played over the tile it works on (the character isn't
 ## animated holding tools; only fishing is): the hoe and axe chop down onto
 ## the tile, the sickle sweeps across it, the watering can tips and pours,
-## seeds are shaken from the packet, machines roll over it. Bits fly up from
-## the tile when the tool lands.
+## seeds are shaken from the packet. Bits fly up from the tile when the tool
+## lands. (The cultivator, mower and chainsaw are drones: see Drone.)
 ##
 ##   var action := ToolAction.new()
 ##   player.add_child(action)
@@ -18,11 +18,10 @@ extends Node2D
 signal hit
 signal finished
 
-enum Motion { CHOP, SWEEP, POUR, RUN, TOSS }
+enum Motion { CHOP, SWEEP, POUR, TOSS }
 
 ## Size of the tool over the tile (a tile is 16; the player 16 x 32).
 const TOOL_SIZE := 17.0
-const MACHINE_SIZE := 20.0
 ## Chop and sweep: where the handle end is held, from the tile centre
 ## (facing right; mirrored facing left), and the raised and landing angles.
 const HANDLE := Vector2(-9, 1)
@@ -33,7 +32,6 @@ const WIND_SECONDS := 0.14
 const STRIKE_SECONDS := 0.09
 const HOLD_SECONDS := 0.14
 const POUR_SECONDS := 0.45
-const RUN_SECONDS := 0.45
 const GRAVITY := 260.0
 
 ## Handle end of each icon (fraction of the image), found from its pixels.
@@ -49,14 +47,9 @@ var _drops := 0.0  # watering: seconds of drops still to spawn
 
 
 static func motion_for(item: ItemData) -> Motion:
-	# The chainsaw and the lawn mower are machines, though they clear like an axe and a sickle.
-	if item.id in [&"chainsaw", &"lawn_mower"]:
-		return Motion.RUN
 	match item.tool_type:
 		ItemData.ToolType.WATERING_CAN:
 			return Motion.POUR
-		ItemData.ToolType.CULTIVATOR:
-			return Motion.RUN
 		ItemData.ToolType.SCYTHE:
 			return Motion.SWEEP
 	if item.category == ItemData.Category.SEED:
@@ -88,7 +81,7 @@ func play(item: ItemData, facing: Vector2, target: Vector2) -> void:
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_sprite.flip_h = facing == Vector2.LEFT
 	var size := item.icon.get_size() if item.icon else Vector2(128, 128)
-	_sprite.scale = Vector2.ONE * (MACHINE_SIZE if _motion == Motion.RUN else TOOL_SIZE) / maxf(size.x, size.y)
+	_sprite.scale = Vector2.ONE * TOOL_SIZE / maxf(size.x, size.y)
 	add_child(_sprite)
 	match _motion:
 		Motion.CHOP:
@@ -97,8 +90,6 @@ func play(item: ItemData, facing: Vector2, target: Vector2) -> void:
 			_swing(item, SWEEP_ANGLES)
 		Motion.POUR:
 			_pour()
-		Motion.RUN:
-			_run()
 		Motion.TOSS:
 			_toss()
 
@@ -148,23 +139,6 @@ func _pour() -> void:
 	tween.tween_interval(POUR_SECONDS - 0.12)
 	tween.tween_property(_sprite, "rotation_degrees", 0.0, 0.1)
 	tween.tween_property(_sprite, "modulate:a", 0.0, 0.08)
-	tween.finished.connect(_end)
-
-
-## Machines roll across the tile, shaking while they work.
-func _run() -> void:
-	var side := -1.0 if _facing == Vector2.LEFT else 1.0
-	var start := _target + Vector2(-9.0 * side, -4.0)
-	var stop := _target + Vector2(5.0 * side, -4.0)
-	_sprite.position = start
-	var tween := create_tween()
-	var steps := int(RUN_SECONDS / 0.045)
-	for i in steps:
-		var at := start.lerp(stop, float(i + 1) / steps)
-		tween.tween_property(_sprite, "position", at + Vector2(randf_range(-0.5, 0.5), randf_range(-0.6, 0.6)), 0.045)
-		if i == steps / 2:
-			tween.tween_callback(hit.emit)
-	tween.tween_property(_sprite, "modulate:a", 0.0, 0.1)
 	tween.finished.connect(_end)
 
 

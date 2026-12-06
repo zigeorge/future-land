@@ -7,6 +7,8 @@ extends Control
 signal closed
 
 const SHOPS_PATH := "res://data/shops.json"
+## Upgrades a shop sells once each (Ethan's drone kits).
+const UPGRADES_PATH := "res://data/upgrades.json"
 ## Shop id -> the role of its owner (for the name above the list).
 const OWNERS := {&"merchant": "Merchant", &"inventor": "Technological Inventor", &"fisherman": "Fisherman"}
 
@@ -76,6 +78,17 @@ static func items_for(shop: StringName) -> Array[ItemData]:
 	return items
 
 
+## Upgrades this shop has for the player now: not bought yet, and the one
+## each needs ("requires") already bought.
+static func upgrades_for(shop: StringName) -> Array:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(UPGRADES_PATH))
+	if not data is Dictionary:
+		return []
+	return data.get(String(shop), []).filter(func(upgrade: Dictionary) -> bool:
+		return not GameState.has_upgrade(StringName(upgrade["id"])) \
+			and (not upgrade.has("requires") or GameState.has_upgrade(StringName(upgrade["requires"]))))
+
+
 ## Buys `amount` of an item if there is enough money and room.
 static func buy(item: ItemData, amount: int) -> bool:
 	var cost := item.buy_price * amount
@@ -125,10 +138,68 @@ func _build_list() -> void:
 			buttons.append(button)
 		list.add_child(row)
 		_rows.append({"item": item, "buttons": buttons, "price": price})
+	for upgrade: Dictionary in upgrades_for(shop_id):
+		_add_upgrade_row(upgrade)
 	if _rows.is_empty():
 		var empty := Label.new()
 		empty.text = "Nothing for sale right now."
 		list.add_child(empty)
+
+
+## An upgrade: shown like an item (picture, name, what it does, price), bought once.
+func _add_upgrade_row(upgrade: Dictionary) -> void:
+	var shown := ItemData.new()
+	shown.id = StringName(upgrade["id"])
+	shown.display_name = str(upgrade["name"])
+	shown.description = str(upgrade["description"])
+	shown.buy_price = int(upgrade["price"])
+	shown.max_stack = 1
+	shown.icon = load(str(upgrade["icon"]))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var slot := ItemSlot.new()
+	slot.show_item(shown, 1)
+	row.add_child(slot)
+	var text := VBoxContainer.new()
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.add_theme_constant_override("separation", 0)
+	var name_label := Label.new()
+	name_label.text = shown.display_name + "  (upgrade)"
+	var info := Label.new()
+	info.text = shown.description
+	info.add_theme_font_size_override("font_size", 7)
+	info.modulate = Color(1, 1, 1, 0.7)
+	text.add_child(name_label)
+	text.add_child(info)
+	row.add_child(text)
+	var price := Label.new()
+	price.text = "%s g" % GameState.format_money(shown.buy_price)
+	price.custom_minimum_size = Vector2(46, 0)
+	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(price)
+	var button := Button.new()
+	button.text = "Buy"
+	button.custom_minimum_size = Vector2(32, 0)
+	button.pressed.connect(func() -> void:
+		if GameState.buy_upgrade(shown.id, shown.buy_price):
+			AudioManager.play_ui(&"confirm")
+			EventBus.notification_requested.emit("%s installed on your drones" % shown.display_name)
+			_rebuild.call_deferred()
+		else:
+			AudioManager.play_ui(&"error"))
+	row.add_child(button)
+	list.add_child(row)
+	_rows.append({"item": shown, "buttons": [button] as Array[Button], "price": price})
+
+
+func _rebuild() -> void:
+	_rows.clear()
+	for child in list.get_children():
+		list.remove_child(child)
+		child.queue_free()
+	_build_list()
+	_refresh()
+	_focus_first()
 
 
 func _info_text(item: ItemData) -> String:

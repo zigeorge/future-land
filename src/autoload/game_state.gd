@@ -76,6 +76,8 @@ var progress: Dictionary = {}
 var trees_cut: Dictionary = {}
 ## Added to the buyback price by joyrides in Alexander's saucer (SaucerFlight).
 var saucer_debt := 0
+## Upgrades bought from Ethan (ids from data/upgrades.json).
+var upgrades: Array = []
 
 
 func _ready() -> void:
@@ -95,6 +97,7 @@ func new_game() -> void:
 	progress = {}
 	trees_cut = {}
 	saucer_debt = 0
+	upgrades = []
 	shipping.clear()
 	last_shipping_income = 0
 	player_name = ""
@@ -251,6 +254,7 @@ func get_save_data() -> Dictionary:
 		"progress": progress,
 		"trees_cut": trees_cut,
 		"saucer_debt": saucer_debt,
+		"upgrades": upgrades,
 		"shipping": shipping,
 		"forage_taken": forage_taken,
 		"avatar_id": String(avatar_id),
@@ -271,6 +275,7 @@ func load_save_data(data: Dictionary) -> void:
 	progress = data.get("progress", {})
 	trees_cut = data.get("trees_cut", {})
 	saucer_debt = int(data.get("saucer_debt", 0))
+	upgrades = data.get("upgrades", [])
 	_note_tools()  # saves from before progress was kept: count the tools they have
 	shipping = data.get("shipping", [])
 	forage_taken = data.get("forage_taken", [])
@@ -297,6 +302,23 @@ func _note_tools() -> void:
 	for slot in inventory.slots:
 		if not slot.is_empty() and slot.item.category == ItemData.Category.TOOL:
 			note_progress("tools", slot.item.id)
+
+
+func has_upgrade(id: StringName) -> bool:
+	return String(id) in upgrades
+
+
+## Buys an upgrade (one of data/upgrades.json) if there's enough money.
+func buy_upgrade(id: StringName, price: int) -> bool:
+	if has_upgrade(id):
+		return false
+	if money < price:
+		EventBus.notification_requested.emit("Not enough money")
+		return false
+	money -= price
+	upgrades.append(String(id))
+	note_progress("tools", id)
+	return true
 
 
 ## What the land costs now: the city's price plus any saucer joyrides.

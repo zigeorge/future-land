@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://src/core/resources/item_data.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://assets/art/items/chainsaw.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/art/drones/chainsaw_side.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item")
 icon = ExtResource("2_icon")
 id = &"chainsaw"
-display_name = "Chainsaw"
-description = "A powerful cutting tool used to cut down trees, process logs, and clear heavy wooden obstacles quickly."
+display_name = "Chainsaw Drone"
+description = "A wheeled drone that clears branches and stones by itself. Select it and press C: it works the marked area while you carry on."
 category = 1
 level = 2
 buy_price = 900

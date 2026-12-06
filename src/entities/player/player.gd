@@ -97,6 +97,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("use_tool"):
 		_use_selected_item()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("drone_team"):
+		var item := GameState.get_selected_item()
+		if Drones.is_drone(item):
+			_send_drones(item, true)
+		else:
+			EventBus.notification_requested.emit("Select a drone on the hotbar first")
+			AudioManager.play_ui(&"error")
+		get_viewport().set_input_as_handled()
 
 
 ## Cutscenes: walk to `point` (straight), then emit `arrived`. Set `scripted`
@@ -211,6 +219,9 @@ func _use_selected_item() -> void:
 	var farm := _get_farm_grid()
 	if item == null:
 		return
+	if Drones.is_drone(item):
+		_send_drones(item, false)
+		return
 	if item.id == &"axe":
 		var tree := Trees.tree_at(get_tree().current_scene.get("_level") as Node, get_target_position())
 		if tree:
@@ -246,6 +257,49 @@ func _use_selected_item() -> void:
 		AudioManager.play_ui(&"error")
 	await action.finished
 	_using_tool = false
+
+
+## Sends the selected drone (with `team`, every drone the player has: needs
+## Ethan's Drone Link) to work the area in front of the player. The player
+## can walk on while they work.
+func _send_drones(item: ItemData, team: bool) -> void:
+	var farm := _get_farm_grid()
+	if farm == null:
+		EventBus.notification_requested.emit("Drones work on your farm")
+		AudioManager.play_ui(&"error")
+		return
+	if team and not GameState.has_upgrade(Drones.LINK):
+		EventBus.notification_requested.emit("Ethan's Drone Link lets your drones work together")
+		AudioManager.play_ui(&"error")
+		return
+	var sending: Array[ItemData] = [item]
+	if team:
+		sending = Drones.owned()
+	var kinds := sending.filter(func(drone: ItemData) -> bool: return not Drones.working.has(drone.id)).map(func(drone: ItemData) -> StringName: return drone.id)
+	var area := Drones.area_ahead(farm.world_to_cell(get_target_position()), facing, Drones.area_size())
+	var plans := []
+	var cost := 0
+	for drone in sending:
+		if drone.id not in kinds:
+			continue
+		var cells := Drones.jobs(drone.id, area, farm, facing, kinds if team else [])
+		if not cells.is_empty():
+			plans.append([drone, cells])
+			cost += drone.energy_cost
+	if plans.is_empty():
+		var message := "Nothing for the drones to do here" if team else "Nothing for the %s to do here" % item.display_name
+		if kinds.is_empty():
+			message = "Your drones are still working" if team else "The %s is still working" % item.display_name
+		EventBus.notification_requested.emit(message)
+		AudioManager.play_ui(&"error")
+		return
+	if not GameState.spend_energy(cost):
+		EventBus.notification_requested.emit("Too tired...")
+		AudioManager.play_ui(&"error")
+		return
+	for plan: Array in plans:
+		Drone.send(plan[0], plan[1], farm, self)
+	AudioManager.play_ui(&"confirm")
 
 
 ## A small lean towards the tile while a tool works (the character has no

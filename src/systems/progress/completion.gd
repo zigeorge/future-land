@@ -33,10 +33,10 @@ const DISCOVERIES: Array[String] = ["tree_cut"]
 
 ## Milestones a good player passes, and roughly when.
 const MILESTONES := [
-	[20, "End of spring week 2: met everyone, Ethan's deal, a first fish, about 6 crops, the first machine"],
-	[40, "Mid-summer: every spring and summer crop, half the fish, the first sprinklers"],
+	[20, "End of spring week 2: met everyone, Ethan's deal, a first fish, about 6 crops, the first drone"],
+	[40, "Mid-summer: every spring and summer crop, half the fish, the first sprinklers and a drone kit"],
 	[60, "Start of autumn: most tools, every area visited, rarer fish"],
-	[80, "Early winter: every crop, almost every fish, money close to the buyback"],
+	[80, "Early winter: every crop, almost every fish, all three drones, money close to the buyback"],
 	[95, "Before day 365: the land is bought back"],
 ]
 
@@ -54,7 +54,7 @@ static func parts(progress: Dictionary, flags: Dictionary) -> Array:
 		_part("buyback", "Buy back the land", 10, 1 if flags.has(BUYBACK_FLAG) else 0, 1),
 		_count("crops", "Crops harvested", 20, progress, all_of("crops")),
 		_count("fish", "Fish caught", 15, progress, all_of("fish")),
-		_count("tools", "Tools and machines owned", 15, progress, all_of("tools")),
+		_count("tools", "Tools, drones and upgrades", 15, progress, all_of("tools")),
 		_part("livestock", "Livestock", 10, 0, 0),
 		_part("quests", "Side quests", 10, 0, 0),
 		_count("areas", "Places visited", 5, progress, AREAS.keys()),
@@ -75,7 +75,8 @@ static func percent(progress: Dictionary, flags: Dictionary) -> float:
 	return 0.0 if weight == 0.0 else 100.0 * done / weight
 
 
-## Every id of a kind that counts: "crops", "fish" or "tools".
+## Every id of a kind that counts: "crops", "fish" or "tools" (with Ethan's
+## upgrades).
 static func all_of(kind: String) -> Array:
 	if _lists.has(kind):
 		return _lists[kind]
@@ -89,6 +90,10 @@ static func all_of(kind: String) -> Array:
 			var item := Registry.get_item(StringName(file))
 			if item and item.category == category:
 				ids.append(file)
+		if kind == "tools":
+			for upgrades: Array in _upgrades().values():
+				for upgrade: Dictionary in upgrades:
+					ids.append(str(upgrade["id"]))
 	ids.sort()
 	_lists[kind] = ids
 	return ids
@@ -112,6 +117,11 @@ static func _count(key: String, label: String, weight: int, progress: Dictionary
 
 static func _part(key: String, label: String, weight: int, done: int, total: int) -> Dictionary:
 	return {"key": key, "name": label, "weight": weight, "done": done, "total": total}
+
+
+static func _upgrades() -> Dictionary:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(Shop.UPGRADES_PATH))
+	return data if data is Dictionary else {}
 
 
 ## Resource names (without extension) in a folder, also in an exported game.

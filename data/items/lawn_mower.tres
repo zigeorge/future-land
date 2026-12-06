@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://src/core/resources/item_data.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://assets/art/items/lawn_mower.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/art/drones/lawn_mower_side.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item")
 icon = ExtResource("2_icon")
 id = &"lawn_mower"
-display_name = "Lawn Mower"
-description = "A powered machine used to cut grass and clear large grassy areas more efficiently than a sickle."
+display_name = "Mower Drone"
+description = "A wheeled drone that cuts the weeds by itself. Select it and press C: it works the marked area while you carry on."
 category = 1
 level = 2
 buy_price = 600
@@ -16,4 +16,3 @@ shop = &"merchant"
 max_stack = 1
 sell_price = 600
 tool_type = 5
-effective_range = 4

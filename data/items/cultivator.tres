@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="ItemData" format=3]
 
 [ext_resource type="Script" path="res://src/core/resources/item_data.gd" id="1_item"]
-[ext_resource type="Texture2D" path="res://assets/art/items/cultivator.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/art/drones/cultivator_side.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item")
 icon = ExtResource("2_icon")
 id = &"cultivator"
-display_name = "Cultivator"
-description = "A powered farming machine used to quickly till larger areas of soil and prepare farmland for planting."
+display_name = "Cultivator Drone"
+description = "A wheeled drone that tills the soil by itself. Select it and press C: it works the marked area while you carry on."
 category = 1
 level = 2
 buy_price = 800
@@ -16,4 +16,3 @@ shop = &"merchant"
 max_stack = 1
 sell_price = 800
 tool_type = 6
-effective_range = 4

@@ -1,0 +1,26 @@
+{
+  "inventor": [
+    {
+      "id": "drone_range_2",
+      "name": "Drone Range Kit",
+      "description": "Your drones work a 3 x 3 area instead of 2 x 2.",
+      "price": 1500,
+      "icon": "res://assets/art/drones/cultivator_side.png"
+    },
+    {
+      "id": "drone_range_3",
+      "name": "Long-Range Drone Kit",
+      "description": "Your drones work a 4 x 4 area.",
+      "price": 4000,
+      "icon": "res://assets/art/drones/lawn_mower_side.png",
+      "requires": "drone_range_2"
+    },
+    {
+      "id": "drone_link",
+      "name": "Drone Link",
+      "description": "Press G: all your drones work one area together.",
+      "price": 2500,
+      "icon": "res://assets/art/drones/chainsaw_side.png"
+    }
+  ]
+}

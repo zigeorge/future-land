@@ -28,6 +28,8 @@ numpy and soundfile) from:
 Files:
 - `tools/`: `watering_can`, `axe` and `axe_2` (picked at random), `hoe`,
   `sickle`, `stone` (the axe on a stone).
+- `drones/`: engine loops while a drone works: `chainsaw`, `lawn_mower`, and
+  `cultivator` (the mower slowed down).
 - `effects/`: `coin` (selling), `coins` (the bin's overnight income),
   `splash` (the bobber lands), `reel` (a catch), `door` (going to bed),
   `knock` (reading the notice board), `lock` (for the saucer),
