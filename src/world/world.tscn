@@ -425,7 +425,7 @@ shape = SubResource("RectangleShape2D_x4imo")
 position = Vector2(308, 478)
 
 [node name="SolarPanel" type="StaticBody2D" parent="Entities" unique_id=572738707 instance=ExtResource("38_f2vqh")]
-position = Vector2(418, 446)
+position = Vector2(433, 452)
 
 [node name="SolarPanel2" type="StaticBody2D" parent="Entities" unique_id=589088116 instance=ExtResource("38_f2vqh")]
 position = Vector2(446, 446)
@@ -434,7 +434,7 @@ position = Vector2(446, 446)
 position = Vector2(448, 704)
 
 [node name="SignToBeach" type="StaticBody2D" parent="Entities" unique_id=885383899 instance=ExtResource("40_c6067")]
-position = Vector2(216, 912)
+position = Vector2(236, 902)
 
 [node name="Barrel" type="StaticBody2D" parent="Entities" unique_id=374978893 instance=ExtResource("41_ftrfh")]
 position = Vector2(264, 462)
@@ -649,7 +649,7 @@ position = Vector2(1488, 864)
 scale = Vector2(1.5, 1.5)
 
 [node name="Scarecrow2" type="StaticBody2D" parent="Entities" unique_id=1063268872 instance=ExtResource("39_mbr8n")]
-position = Vector2(1152, 504)
+position = Vector2(1146, 510)
 
 [node name="Fountain" type="StaticBody2D" parent="Entities" unique_id=1714351045 instance=ExtResource("64_14j8v")]
 position = Vector2(1256, 656)
@@ -684,16 +684,16 @@ position = Vector2(1323.8822, 568.11774)
 seasonal_textures = Array[Texture2D]([ExtResource("71_yu43b"), ExtResource("71_yu43b"), ExtResource("71_yu43b"), ExtResource("72_xpxcm")])
 
 [node name="Bench" type="StaticBody2D" parent="Entities" unique_id=688095290 instance=ExtResource("73_270il")]
-position = Vector2(1200, 708)
+position = Vector2(1188, 750)
 
 [node name="Bench2" type="StaticBody2D" parent="Entities" unique_id=1354429261 instance=ExtResource("73_270il")]
-position = Vector2(1312, 708)
+position = Vector2(1323, 750)
 
 [node name="Bench3" type="StaticBody2D" parent="Entities" unique_id=1410604756 instance=ExtResource("73_270il")]
-position = Vector2(1200, 554)
+position = Vector2(1160, 640)
 
 [node name="Bench4" type="StaticBody2D" parent="Entities" unique_id=1860296202 instance=ExtResource("73_270il")]
-position = Vector2(1312, 554)
+position = Vector2(1350, 640)
 
 [node name="TreeCherry" type="StaticBody2D" parent="Entities" unique_id=660705862 instance=ExtResource("74_bhkor")]
 position = Vector2(960, 544)
@@ -708,7 +708,7 @@ position = Vector2(1584, 800)
 seasonal_textures = Array[Texture2D]([ExtResource("75_tqeu6"), ExtResource("76_vfp6d"), ExtResource("77_x55yf"), ExtResource("78_voxka")])
 
 [node name="TreeCherry4" type="StaticBody2D" parent="Entities" unique_id=1835974393 instance=ExtResource("74_bhkor")]
-position = Vector2(1168, 768)
+position = Vector2(1095, 800)
 seasonal_textures = Array[Texture2D]([ExtResource("75_tqeu6"), ExtResource("76_vfp6d"), ExtResource("77_x55yf"), ExtResource("78_voxka")])
 
 [node name="TreeCherry5" type="StaticBody2D" parent="Entities" unique_id=63363696 instance=ExtResource("74_bhkor")]
@@ -756,11 +756,11 @@ position = Vector2(1350, 870)
 seasonal_textures = Array[Texture2D]([ExtResource("80_7oiwn"), ExtResource("80_7oiwn"), ExtResource("80_7oiwn"), ExtResource("81_dwya1")])
 
 [node name="FlowerPot10" type="StaticBody2D" parent="Entities" unique_id=224125752 instance=ExtResource("79_spw6i")]
-position = Vector2(1418, 870)
+position = Vector2(1464, 882)
 seasonal_textures = Array[Texture2D]([ExtResource("80_7oiwn"), ExtResource("80_7oiwn"), ExtResource("80_7oiwn"), ExtResource("81_dwya1")])
 
 [node name="FlowerPot11" type="StaticBody2D" parent="Entities" unique_id=471956451 instance=ExtResource("79_spw6i")]
-position = Vector2(1454, 870)
+position = Vector2(1470, 870)
 seasonal_textures = Array[Texture2D]([ExtResource("80_7oiwn"), ExtResource("80_7oiwn"), ExtResource("80_7oiwn"), ExtResource("81_dwya1")])
 
 [node name="FlowerPot12" type="StaticBody2D" parent="Entities" unique_id=60471722 instance=ExtResource("79_spw6i")]
@@ -778,10 +778,10 @@ position = Vector2(1384, 576)
 position = Vector2(1496, 500)
 
 [node name="Crate2" type="StaticBody2D" parent="Entities" unique_id=820587737 instance=ExtResource("44_cueha")]
-position = Vector2(1520, 502)
+position = Vector2(1514, 508)
 
 [node name="CrateStack2" type="StaticBody2D" parent="Entities" unique_id=579875584 instance=ExtResource("42_x1lsm")]
-position = Vector2(1008, 500)
+position = Vector2(1016, 500)
 
 [node name="Arthur" type="CharacterBody2D" parent="Entities" unique_id=1216150557 instance=ExtResource("48_70ktv")]
 position = Vector2(1256, 510)
@@ -922,11 +922,11 @@ position = Vector2(1920, 512)
 position = Vector2(2160, 512)
 
 [node name="HoverPad" type="StaticBody2D" parent="Entities" unique_id=935546222 instance=ExtResource("98_2o5od")]
-position = Vector2(2208, 688)
+position = Vector2(2178, 688)
 
 [node name="ParkedSaucer" type="Sprite2D" parent="Entities" unique_id=114838609]
 texture_filter = 4
-position = Vector2(2208, 686)
+position = Vector2(2178, 686)
 scale = Vector2(0.13541667, 0.13541667)
 texture = ExtResource("99_6bhr4")
 offset = Vector2(0, -269)
@@ -943,16 +943,16 @@ requires_flag = &"main_quest_started"
 walk_sheet = ExtResource("50_546dy")
 
 [node name="StreetLamp5" type="StaticBody2D" parent="Entities" unique_id=463899132 instance=ExtResource("69_yaejo")]
-position = Vector2(2109.2964, 717.29645)
+position = Vector2(2109.3, 687.3)
 
 [node name="StreetLamp6" type="StaticBody2D" parent="Entities" unique_id=1908098743 instance=ExtResource("69_yaejo")]
-position = Vector2(1970.7035, 717.29645)
+position = Vector2(1970.7, 687.3)
 
 [node name="StreetLamp7" type="StaticBody2D" parent="Entities" unique_id=980956688 instance=ExtResource("69_yaejo")]
-position = Vector2(1970.7035, 578.70355)
+position = Vector2(1938, 578)
 
 [node name="StreetLamp8" type="StaticBody2D" parent="Entities" unique_id=197750926 instance=ExtResource("69_yaejo")]
-position = Vector2(2109.2964, 578.7035)
+position = Vector2(2142, 578)
 
 [node name="FlowerBedRound5" type="StaticBody2D" parent="Entities" unique_id=430071772 instance=ExtResource("70_57ou3")]
 position = Vector2(2000, 584)
@@ -1122,7 +1122,7 @@ position = Vector2(712, 798)
 position = Vector2(2248, 766)
 
 [node name="ReedsShort3" type="StaticBody2D" parent="Entities" unique_id=2070025954 instance=ExtResource("113_4f837")]
-position = Vector2(2264, 798)
+position = Vector2(2233, 829)
 
 [node name="ReedsTall4" type="StaticBody2D" parent="Entities" unique_id=1152670286 instance=ExtResource("112_olbys")]
 position = Vector2(2168, 830)
@@ -2003,7 +2003,7 @@ position = Vector2(249, 64)
 seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126_eel5p"), ExtResource("127_fis5e"), ExtResource("128_pv1o0")])
 
 [node name="TreeMaple12" type="StaticBody2D" parent="Entities" unique_id=185284179 instance=ExtResource("134_max3g")]
-position = Vector2(302, 61)
+position = Vector2(300, 69)
 
 [node name="TreeOak222" type="StaticBody2D" parent="Entities" unique_id=697135936 instance=ExtResource("123_aeg03")]
 position = Vector2(322, 66)
@@ -2122,10 +2122,10 @@ position = Vector2(494, 87)
 seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126_eel5p"), ExtResource("127_fis5e"), ExtResource("128_pv1o0")])
 
 [node name="BoulderSmall" type="StaticBody2D" parent="Entities" unique_id=1950248376 instance=ExtResource("135_o5r03")]
-position = Vector2(543, 81)
+position = Vector2(539, 88)
 
 [node name="Stump" type="StaticBody2D" parent="Entities" unique_id=858586081 instance=ExtResource("136_rv2ek")]
-position = Vector2(601, 84)
+position = Vector2(628, 91)
 
 [node name="TreeOak228" type="StaticBody2D" parent="Entities" unique_id=1776935904 instance=ExtResource("123_aeg03")]
 position = Vector2(699, 84)
@@ -2166,7 +2166,7 @@ position = Vector2(327, 106)
 position = Vector2(379, 104)
 
 [node name="BoulderSmall2" type="StaticBody2D" parent="Entities" unique_id=1962455472 instance=ExtResource("135_o5r03")]
-position = Vector2(530, 107)
+position = Vector2(538, 107)
 
 [node name="BoulderSmall3" type="StaticBody2D" parent="Entities" unique_id=1864683011 instance=ExtResource("135_o5r03")]
 position = Vector2(689, 104)
@@ -2179,7 +2179,7 @@ seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126
 position = Vector2(1029, 106)
 
 [node name="StumpSprout" type="StaticBody2D" parent="Entities" unique_id=603920266 instance=ExtResource("137_pqdf3")]
-position = Vector2(1316, 101)
+position = Vector2(1312, 108)
 
 [node name="TreeMaple24" type="StaticBody2D" parent="Entities" unique_id=1151034456 instance=ExtResource("134_max3g")]
 position = Vector2(1361, 104)
@@ -2197,7 +2197,7 @@ position = Vector2(51, 125)
 seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126_eel5p"), ExtResource("127_fis5e"), ExtResource("128_pv1o0")])
 
 [node name="BoulderLarge" type="StaticBody2D" parent="Entities" unique_id=26081447 instance=ExtResource("138_manwt")]
-position = Vector2(263, 125)
+position = Vector2(240, 131)
 
 [node name="TreeOak34" type="StaticBody2D" parent="Entities" unique_id=1696594684 instance=ExtResource("129_5mtpb")]
 position = Vector2(467, 125)
@@ -2268,7 +2268,7 @@ position = Vector2(329, 183)
 position = Vector2(375, 185)
 
 [node name="BoulderMedium2" type="StaticBody2D" parent="Entities" unique_id=208093377 instance=ExtResource("139_fjt7b")]
-position = Vector2(537, 182)
+position = Vector2(569, 182)
 
 [node name="TreeOak41" type="StaticBody2D" parent="Entities" unique_id=1611169725 instance=ExtResource("129_5mtpb")]
 position = Vector2(999, 181)
@@ -2285,7 +2285,7 @@ position = Vector2(54, 206)
 seasonal_textures = Array[Texture2D]([ExtResource("130_0qm3y"), ExtResource("131_r0rbb"), ExtResource("132_h4i5e"), ExtResource("133_mc5g5")])
 
 [node name="BoulderLarge3" type="StaticBody2D" parent="Entities" unique_id=391909919 instance=ExtResource("138_manwt")]
-position = Vector2(211, 206)
+position = Vector2(163, 206)
 
 [node name="BoulderLarge4" type="StaticBody2D" parent="Entities" unique_id=1004548478 instance=ExtResource("138_manwt")]
 position = Vector2(438, 204)
@@ -2310,21 +2310,21 @@ position = Vector2(1227, 201)
 seasonal_textures = Array[Texture2D]([ExtResource("75_tqeu6"), ExtResource("76_vfp6d"), ExtResource("77_x55yf"), ExtResource("78_voxka")])
 
 [node name="BoulderLarge5" type="StaticBody2D" parent="Entities" unique_id=1128426141 instance=ExtResource("138_manwt")]
-position = Vector2(1589, 204)
+position = Vector2(1579, 187)
 
 [node name="TreePine61" type="StaticBody2D" parent="Entities" unique_id=2142054682 instance=ExtResource("124_mgj04")]
 position = Vector2(12, 223)
 seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126_eel5p"), ExtResource("127_fis5e"), ExtResource("128_pv1o0")])
 
 [node name="StumpSprout2" type="StaticBody2D" parent="Entities" unique_id=92505003 instance=ExtResource("137_pqdf3")]
-position = Vector2(145, 225)
+position = Vector2(143, 233)
 
 [node name="TreeCherry10" type="StaticBody2D" parent="Entities" unique_id=1455957516 instance=ExtResource("74_bhkor")]
 position = Vector2(216, 227)
 seasonal_textures = Array[Texture2D]([ExtResource("75_tqeu6"), ExtResource("76_vfp6d"), ExtResource("77_x55yf"), ExtResource("78_voxka")])
 
 [node name="Log" type="StaticBody2D" parent="Entities" unique_id=632599953 instance=ExtResource("140_ibwl1")]
-position = Vector2(298, 224)
+position = Vector2(306, 224)
 
 [node name="BoulderMedium3" type="StaticBody2D" parent="Entities" unique_id=2075425560 instance=ExtResource("139_fjt7b")]
 position = Vector2(376, 222)
@@ -2351,13 +2351,13 @@ position = Vector2(973, 223)
 position = Vector2(1024, 222)
 
 [node name="Log2" type="StaticBody2D" parent="Entities" unique_id=1322918667 instance=ExtResource("140_ibwl1")]
-position = Vector2(1101, 222)
+position = Vector2(1121, 222)
 
 [node name="TreeMaple31" type="StaticBody2D" parent="Entities" unique_id=1806568473 instance=ExtResource("134_max3g")]
 position = Vector2(1181, 227)
 
 [node name="BoulderLarge6" type="StaticBody2D" parent="Entities" unique_id=1846911572 instance=ExtResource("138_manwt")]
-position = Vector2(1546, 225)
+position = Vector2(1529, 208)
 
 [node name="TreePine63" type="StaticBody2D" parent="Entities" unique_id=1288914758 instance=ExtResource("124_mgj04")]
 position = Vector2(2063, 224)
@@ -2375,13 +2375,13 @@ seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126
 position = Vector2(179, 243)
 
 [node name="BoulderMedium4" type="StaticBody2D" parent="Entities" unique_id=1713190436 instance=ExtResource("139_fjt7b")]
-position = Vector2(836, 246)
+position = Vector2(844, 246)
 
 [node name="StumpSprout4" type="StaticBody2D" parent="Entities" unique_id=999145682 instance=ExtResource("137_pqdf3")]
 position = Vector2(882, 241)
 
 [node name="BoulderMedium5" type="StaticBody2D" parent="Entities" unique_id=896856920 instance=ExtResource("139_fjt7b")]
-position = Vector2(1219, 247)
+position = Vector2(1243, 247)
 
 [node name="TreeMaple32" type="StaticBody2D" parent="Entities" unique_id=73859305 instance=ExtResource("134_max3g")]
 position = Vector2(1299, 244)
@@ -2401,7 +2401,7 @@ seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126
 position = Vector2(63, 261)
 
 [node name="Stump3" type="StaticBody2D" parent="Entities" unique_id=751808586 instance=ExtResource("136_rv2ek")]
-position = Vector2(272, 263)
+position = Vector2(256, 291)
 
 [node name="BoulderSmall4" type="StaticBody2D" parent="Entities" unique_id=1413574996 instance=ExtResource("135_o5r03")]
 position = Vector2(665, 266)
@@ -2410,7 +2410,7 @@ position = Vector2(665, 266)
 position = Vector2(741, 261)
 
 [node name="StumpSprout5" type="StaticBody2D" parent="Entities" unique_id=1993138983 instance=ExtResource("137_pqdf3")]
-position = Vector2(996, 263)
+position = Vector2(994, 271)
 
 [node name="TreeOak236" type="StaticBody2D" parent="Entities" unique_id=1965470653 instance=ExtResource("123_aeg03")]
 position = Vector2(1076, 263)
@@ -2420,7 +2420,7 @@ position = Vector2(1187, 262)
 seasonal_textures = Array[Texture2D]([ExtResource("75_tqeu6"), ExtResource("76_vfp6d"), ExtResource("77_x55yf"), ExtResource("78_voxka")])
 
 [node name="Stump4" type="StaticBody2D" parent="Entities" unique_id=1654572536 instance=ExtResource("136_rv2ek")]
-position = Vector2(1314, 264)
+position = Vector2(1357, 275)
 
 [node name="TreeMaple34" type="StaticBody2D" parent="Entities" unique_id=1626423605 instance=ExtResource("134_max3g")]
 position = Vector2(1367, 267)
@@ -2458,7 +2458,7 @@ position = Vector2(1979, 283)
 seasonal_textures = Array[Texture2D]([ExtResource("130_0qm3y"), ExtResource("131_r0rbb"), ExtResource("132_h4i5e"), ExtResource("133_mc5g5")])
 
 [node name="TreeOak240" type="StaticBody2D" parent="Entities" unique_id=620081261 instance=ExtResource("123_aeg03")]
-position = Vector2(14, 302)
+position = Vector2(31, 285)
 
 [node name="TreePine68" type="StaticBody2D" parent="Entities" unique_id=812267638 instance=ExtResource("124_mgj04")]
 position = Vector2(35, 305)
@@ -2468,7 +2468,7 @@ seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126
 position = Vector2(92, 306)
 
 [node name="BoulderSmall5" type="StaticBody2D" parent="Entities" unique_id=291816291 instance=ExtResource("135_o5r03")]
-position = Vector2(797, 303)
+position = Vector2(840, 292)
 
 [node name="TreeCherry14" type="StaticBody2D" parent="Entities" unique_id=282907732 instance=ExtResource("74_bhkor")]
 position = Vector2(1653, 307)
@@ -2797,7 +2797,7 @@ position = Vector2(104, 921)
 seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126_eel5p"), ExtResource("127_fis5e"), ExtResource("128_pv1o0")])
 
 [node name="TreePine104" type="StaticBody2D" parent="Entities" unique_id=38627276 instance=ExtResource("124_mgj04")]
-position = Vector2(570, 926)
+position = Vector2(570, 894)
 seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126_eel5p"), ExtResource("127_fis5e"), ExtResource("128_pv1o0")])
 
 [node name="TreeOak260" type="StaticBody2D" parent="Entities" unique_id=382608306 instance=ExtResource("123_aeg03")]
@@ -2808,7 +2808,7 @@ position = Vector2(67, 945)
 seasonal_textures = Array[Texture2D]([ExtResource("130_0qm3y"), ExtResource("131_r0rbb"), ExtResource("132_h4i5e"), ExtResource("133_mc5g5")])
 
 [node name="TreeMaple57" type="StaticBody2D" parent="Entities" unique_id=1651464179 instance=ExtResource("134_max3g")]
-position = Vector2(607, 947)
+position = Vector2(642, 990)
 
 [node name="TreeOak261" type="StaticBody2D" parent="Entities" unique_id=129419930 instance=ExtResource("123_aeg03")]
 position = Vector2(1394, 942)
@@ -2829,14 +2829,14 @@ position = Vector2(57, 962)
 seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126_eel5p"), ExtResource("127_fis5e"), ExtResource("128_pv1o0")])
 
 [node name="TreePine107" type="StaticBody2D" parent="Entities" unique_id=621845938 instance=ExtResource("124_mgj04")]
-position = Vector2(598, 963)
+position = Vector2(618, 998)
 seasonal_textures = Array[Texture2D]([ExtResource("125_4clf0"), ExtResource("126_eel5p"), ExtResource("127_fis5e"), ExtResource("128_pv1o0")])
 
 [node name="TreeMaple58" type="StaticBody2D" parent="Entities" unique_id=1411604780 instance=ExtResource("134_max3g")]
 position = Vector2(2106, 965)
 
 [node name="TreeOak69" type="StaticBody2D" parent="Entities" unique_id=1696869699 instance=ExtResource("129_5mtpb")]
-position = Vector2(225, 986)
+position = Vector2(276, 992)
 seasonal_textures = Array[Texture2D]([ExtResource("130_0qm3y"), ExtResource("131_r0rbb"), ExtResource("132_h4i5e"), ExtResource("133_mc5g5")])
 
 [node name="TreePine108" type="StaticBody2D" parent="Entities" unique_id=2011257259 instance=ExtResource("124_mgj04")]
@@ -2872,10 +2872,10 @@ seasonal_textures = Array[Texture2D]([ExtResource("130_0qm3y"), ExtResource("131
 position = Vector2(380, 1067)
 
 [node name="BoulderMedium6" type="StaticBody2D" parent="Entities" unique_id=533898455 instance=ExtResource("139_fjt7b")]
-position = Vector2(485, 1067)
+position = Vector2(553, 1067)
 
 [node name="BoulderLarge9" type="StaticBody2D" parent="Entities" unique_id=271297754 instance=ExtResource("138_manwt")]
-position = Vector2(2148, 1062)
+position = Vector2(2102, 1074)
 
 [node name="BoulderLarge10" type="StaticBody2D" parent="Entities" unique_id=515584724 instance=ExtResource("138_manwt")]
 position = Vector2(257, 1083)
@@ -2884,7 +2884,7 @@ position = Vector2(257, 1083)
 position = Vector2(833, 1081)
 
 [node name="BoulderMedium8" type="StaticBody2D" parent="Entities" unique_id=1647910701 instance=ExtResource("139_fjt7b")]
-position = Vector2(1090, 1082)
+position = Vector2(1114, 1082)
 
 [node name="BoulderMedium9" type="StaticBody2D" parent="Entities" unique_id=902340420 instance=ExtResource("139_fjt7b")]
 position = Vector2(870, 1102)
@@ -2899,7 +2899,7 @@ position = Vector2(1470, 512)
 position = Vector2(1330, 1226)
 
 [node name="RainBarrel" type="StaticBody2D" parent="Entities" unique_id=265912 instance=ExtResource("142_ujnjy")]
-position = Vector2(990, 660)
+position = Vector2(996, 666)
 
 [node name="RainBarrel2" type="StaticBody2D" parent="Entities" unique_id=1625837464 instance=ExtResource("142_ujnjy")]
 position = Vector2(1334, 868)
