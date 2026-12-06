@@ -4,12 +4,12 @@
   "nodes": {
     "MERCH_D1_001": {
       "speaker": "Merchant",
-      "text": "Welcome! You must be the new farmer. I run the village shop. Come in whenever you need supplies.",
+      "text": "Hello there! You must be the new farmer. I run the village shop on the square. Come by whenever you need supplies.",
       "next": "PLAYER_MERCH_D1_001"
     },
     "PLAYER_MERCH_D1_001": {
       "speaker": "{player}",
-      "text": "Nice to meet you! What can I find here?",
+      "text": "Nice to meet you! What can I find at your shop?",
       "next": "MERCH_D1_002"
     },
     "MERCH_D1_002": {
@@ -24,7 +24,7 @@
     },
     "MERCH_D1_003": {
       "speaker": "Merchant",
-      "text": "Start small. Plant a few seeds, water them every day, and bring your harvest here when it is ready. A steady income adds up!",
+      "text": "Start small. Plant a few seeds, water them every day, and bring your harvest to the shop or put it in your shipping bin when it is ready. A steady income adds up!",
       "next": "PLAYER_MERCH_D1_003"
     },
     "PLAYER_MERCH_D1_003": {
@@ -44,7 +44,7 @@
     },
     "PLAYER_MERCH_D1_004": {
       "speaker": "{player}",
-      "text": "Thank you. I will be back when I have my first harvest!",
+      "text": "Thank you. I will come by when I have my first harvest!",
       "next": "MERCH_D1_006"
     },
     "MERCH_D1_006": {
@@ -55,5 +55,6 @@
         "merchant_introduction_complete"
       ]
     }
-  }
+  },
+  "story_edits": "MERCH_D1_001, PLAYER_MERCH_D1_001, MERCH_D1_003, PLAYER_MERCH_D1_004 reworded for the game's story and map (docs/dialogue_story_edits.json)"
 }

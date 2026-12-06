@@ -4,7 +4,7 @@
   "nodes": {
     "INV_001": {
       "speaker": "Technological Inventor",
-      "text": "Hey. I live next to your farm. I heard about the government's plan to take this land.",
+      "text": "Hey. My workshop is in the village, just east of your farm. I heard about the government's plan to take this land.",
       "next": "INV_002"
     },
     "INV_002": {
@@ -60,5 +60,6 @@
       "text": "Then I have another way to make this farm stronger. Maybe buying the land back is possible after all.",
       "next": "END"
     }
-  }
+  },
+  "story_edits": "INV_001 reworded for the game's story and map (docs/dialogue_story_edits.json)"
 }

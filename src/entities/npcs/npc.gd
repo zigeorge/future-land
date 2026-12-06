@@ -37,6 +37,12 @@ const AUTO_TALK_DISTANCE := 200.0
 @export var auto_talk := false
 ## Said in a bubble when there's no conversation to play.
 @export var greetings: PackedStringArray = []
+## News told once, the first time the player talks to them from
+## `news_from_day` on, before anything else (Arthur's livestock store
+## announcement). The dialogue sets `news_flag` itself.
+@export var news_dialogue_id: StringName
+@export var news_flag: StringName
+@export var news_from_day := 1
 
 @export_group("Presence")
 @export var appear_from_day := 1
@@ -250,6 +256,11 @@ func walk_to_point(point: Vector2) -> void:
 
 
 func _on_interacted(player: Node) -> void:
+	if news_dialogue_id != &"" and not GameState.has_story_flag(news_flag) \
+			and TimeManager.get_day_number() >= news_from_day:
+		_turn_to(player as Node2D)
+		DialogueManager.start(news_dialogue_id)
+		return
 	# The Village Chief gives and takes the side quests (see Quests).
 	if npc_name == "Village Chief" and GameState.has_story_flag(&"village_introduction_complete"):
 		var quest := Quests.chief_dialogue()

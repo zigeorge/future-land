@@ -63,3 +63,25 @@ func test_sleep_prompt_asks_yes_or_no() -> void:
 	assert_eq(choices.size(), 2)
 	assert_true(graph.get_node_data(choices[0]["next"]).get("end_day", false), "Yes ends the day")
 	assert_eq(choices[1]["next"], DialogueGraph.END, "No just closes")
+
+
+func test_story_edits_of_the_dialogue_sheet_are_in_the_game() -> void:
+	# docs/ is outside the game; run tools/dialogue_from_xlsx.py after editing.
+	var edits_path := ProjectSettings.globalize_path("res://").path_join("../docs/dialogue_story_edits.json")
+	var edits: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(edits_path))["edits"]
+	assert_true(edits.size() > 0, "the edits file was read")
+	var lines := {}
+	for file in DirAccess.get_files_at("res://data/dialogue"):
+		if file.ends_with(".json"):
+			var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/" + file))
+			for id: String in data.get("nodes", {}):
+				lines[id] = str(data["nodes"][id]["text"])
+	for id: String in edits:
+		assert_eq(lines.get(id), edits[id]["text"], "%s is reworded in the game" % id)
+
+
+func test_speakers_named_in_the_sheet_have_portraits() -> void:
+	# Zheng's sheet writes "Oliver" as the speaker; his portrait file is by role.
+	assert_true(Registry.get_portrait("Oliver") != null, "Oliver by name")
+	assert_true(Registry.get_portrait("Village Chief") != null, "a role still works")
+	assert_eq(Registry.get_portrait("Nobody"), null)

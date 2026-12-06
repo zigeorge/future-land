@@ -1,0 +1,98 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (scene \"Livestock Store Opening\"); edit the spreadsheet, then run tools/dialogue_from_xlsx.py",
+  "start": "LIVE_D14_001",
+  "nodes": {
+    "LIVE_D14_001": {
+      "speaker": "Oliver",
+      "text": "Welcome! You must be the new farmer everyone has been talking about.",
+      "next": "LIVE_D14_002"
+    },
+    "LIVE_D14_002": {
+      "speaker": "Oliver",
+      "text": "I recently brought some animals back from the city, and I'm ready to start my business here.",
+      "next": "LIVE_D14_003"
+    },
+    "LIVE_D14_003": {
+      "speaker": "Oliver",
+      "text": "I sell chickens, cows, sheep, and everything you need to feed them. I've put up a barn and a pen for you, just east of your field.",
+      "next": "LIVE_D14_004"
+    },
+    "LIVE_D14_004": {
+      "speaker": "Oliver",
+      "text": "Take good care of your animals, and they'll reward you with valuable products.",
+      "next": "LIVE_D14_005"
+    },
+    "LIVE_D14_005": {
+      "speaker": "Oliver",
+      "text": "I heard about the government's plan. Hopefully, my animals can help you keep your farm.",
+      "next": "LIVE_D14_MENU",
+      "set_flags": [
+        "livestock_introduction_complete"
+      ]
+    },
+    "LIVE_D14_MENU": {
+      "speaker": "{player}",
+      "text": "What would you like to say?",
+      "choices": [
+        {
+          "text": "I want to buy an animal.",
+          "next": "PLAYER_LIVE_D14_BUY"
+        },
+        {
+          "text": "How do I raise animals?",
+          "next": "PLAYER_LIVE_D14_RAISE"
+        },
+        {
+          "text": "How can I make money from animals?",
+          "next": "PLAYER_LIVE_D14_PROFIT"
+        },
+        {
+          "text": "I'll come back later.",
+          "next": "PLAYER_LIVE_D14_LATER"
+        }
+      ]
+    },
+    "PLAYER_LIVE_D14_BUY": {
+      "speaker": "{player}",
+      "text": "I want to buy an animal.",
+      "next": "LIVE_D14_BUY"
+    },
+    "PLAYER_LIVE_D14_RAISE": {
+      "speaker": "{player}",
+      "text": "How do I raise animals?",
+      "next": "LIVE_D14_RAISE"
+    },
+    "PLAYER_LIVE_D14_PROFIT": {
+      "speaker": "{player}",
+      "text": "How can I make money from animals?",
+      "next": "LIVE_D14_PROFIT"
+    },
+    "PLAYER_LIVE_D14_LATER": {
+      "speaker": "{player}",
+      "text": "I'll come back later.",
+      "next": "LIVE_D14_LATER"
+    },
+    "LIVE_D14_BUY": {
+      "speaker": "Oliver",
+      "text": "Excellent! Let me show you what I have available.",
+      "next": "END",
+      "open_shop": "livestock"
+    },
+    "LIVE_D14_RAISE": {
+      "speaker": "Oliver",
+      "text": "Put their feed in the trough by the pen every day. Once they grow up, they will start producing eggs, milk, or wool.",
+      "next": "LIVE_D14_MENU"
+    },
+    "LIVE_D14_PROFIT": {
+      "speaker": "Oliver",
+      "text": "Collect their products and sell them to the Merchant, or put them in your shipping bin. It's a reliable way to earn money. I also buy grown animals back for more than they cost.",
+      "next": "LIVE_D14_MENU"
+    },
+    "LIVE_D14_LATER": {
+      "speaker": "Oliver",
+      "text": "No problem! My store will be here whenever you're ready.",
+      "next": "END"
+    }
+  },
+  "story_edits": "LIVE_D14_003, LIVE_D14_RAISE, LIVE_D14_PROFIT reworded for the game's story and map (docs/dialogue_story_edits.json)"
+}

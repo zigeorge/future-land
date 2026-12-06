@@ -1,0 +1,20 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (scene \"Livestock Store Announcement\"); edit the spreadsheet, then run tools/dialogue_from_xlsx.py",
+  "start": "CHIEF_D14_001",
+  "nodes": {
+    "CHIEF_D14_001": {
+      "speaker": "Village Chief",
+      "text": "Good morning! Have you heard the news? A new livestock store has opened on the road between your farm and the village.",
+      "next": "CHIEF_D14_002"
+    },
+    "CHIEF_D14_002": {
+      "speaker": "Village Chief",
+      "text": "You should visit it. Raising animals might help you earn some extra money to save your farm.",
+      "next": "END",
+      "set_flags": [
+        "livestock_announcement_complete"
+      ]
+    }
+  },
+  "story_edits": "CHIEF_D14_001 reworded for the game's story and map (docs/dialogue_story_edits.json)"
+}

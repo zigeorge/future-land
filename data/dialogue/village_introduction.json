@@ -4,22 +4,22 @@
   "nodes": {
     "CHIEF_D1_001": {
       "speaker": "Village Chief",
-      "text": "Oh, hello! You must be the farmer from the house west of the village. Welcome! I am the village chief.",
+      "text": "Good evening! You must be the farmer in this house, just west of our village. Welcome! I am the village chief.",
       "next": "CHIEF_D1_002"
     },
     "CHIEF_D1_002": {
       "speaker": "Village Chief",
-      "text": "Our village may be small, but everyone here looks out for one another. This square is where we meet, share news, and celebrate together.",
+      "text": "Our village may be small, but everyone there looks out for one another. The village square is where we meet, share news, and celebrate together.",
       "next": "PLAYER_CHIEF_D1_001"
     },
     "PLAYER_CHIEF_D1_001": {
       "speaker": "{player}",
-      "text": "It seems like a nice place. Could you show me where everything is?",
+      "text": "It sounds like a nice place. Could you tell me where everything is?",
       "next": "CHIEF_D1_003"
     },
     "CHIEF_D1_003": {
       "speaker": "Village Chief",
-      "text": "Of course! The merchant runs the shop near the square. You can buy seeds and supplies there, and sell the crops you grow.",
+      "text": "Of course! The merchant runs the shop on the square. You can buy seeds and supplies there, and sell the crops you grow. In fact, he's on his way here to meet you.",
       "next": "CHIEF_D1_004"
     },
     "CHIEF_D1_004": {
@@ -29,12 +29,12 @@
     },
     "CHIEF_D1_005": {
       "speaker": "Village Chief",
-      "text": "The path to the west takes you back to your farm. Head farther west from there and you will reach the beach. It is a peaceful spot to explore.",
+      "text": "The road east takes you to the village. From the square, a path goes south down the cliffs to the beach. It is a peaceful spot to explore.",
       "next": "CHIEF_D1_006"
     },
     "CHIEF_D1_006": {
       "speaker": "Village Chief",
-      "text": "For now, learn the village, meet your neighbors, and get your farm running. A strong community will matter in the days ahead.",
+      "text": "For now, learn the village, meet your neighbors, and get your farm running. After the city's notice this morning, a strong community will matter in the days ahead.",
       "next": "PLAYER_CHIEF_D1_002"
     },
     "PLAYER_CHIEF_D1_002": {
@@ -44,7 +44,7 @@
     },
     "CHIEF_D1_007": {
       "speaker": "Village Chief",
-      "text": "You are always welcome here. Check the notice board in the square for village news. Good luck with your first day!",
+      "text": "You are always welcome in the village. Check the notice board in the square for village news. Good luck with your new farm!",
       "next": "END",
       "set_flags": [
         "village_introduction_complete"
@@ -54,5 +54,6 @@
         "Village Chief": 1
       }
     }
-  }
+  },
+  "story_edits": "CHIEF_D1_001, CHIEF_D1_002, PLAYER_CHIEF_D1_001, CHIEF_D1_003, CHIEF_D1_005, CHIEF_D1_006, CHIEF_D1_007 reworded for the game's story and map (docs/dialogue_story_edits.json)"
 }

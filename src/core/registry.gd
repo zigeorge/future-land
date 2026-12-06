@@ -49,11 +49,18 @@ static func get_npc_name(role: String) -> String:
 
 
 ## Portrait for a file name or a speaker name, e.g. "Village Chief" ->
-## assets/art/portraits/village_chief.png. Null if there is none (yet).
+## assets/art/portraits/village_chief.png. A display name from npcs.json
+## works too ("Oliver" -> the Livestock Keeper's). Null if there is none (yet).
 static func get_portrait(name: String) -> Texture2D:
 	var file := name.to_lower().replace(" ", "_")
 	var path := PORTRAITS_DIR + file + ".png"
-	return load(path) if ResourceLoader.exists(path) else null
+	if ResourceLoader.exists(path):
+		return load(path)
+	get_npc_name("")  # loads the names
+	for role: String in _npc_names:
+		if str(_npc_names[role]) == name and role != name:
+			return get_portrait(role)
+	return null
 
 
 

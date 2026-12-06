@@ -1,0 +1,17 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (scene \"Repeatable Shop Greeting\"); edit the spreadsheet, then run tools/dialogue_from_xlsx.py",
+  "start": "LIVE_REPEAT_001",
+  "nodes": {
+    "LIVE_REPEAT_001": {
+      "speaker": "Oliver",
+      "text": "Welcome back! Remember, happy and well-fed animals are the key to a successful farm.",
+      "next": "LIVE_SHOP_REPEAT_001"
+    },
+    "LIVE_SHOP_REPEAT_001": {
+      "speaker": "Oliver",
+      "text": "Looking for animals or feed? Let me show you what I have in stock.",
+      "next": "END",
+      "open_shop": "livestock"
+    }
+  }
+}

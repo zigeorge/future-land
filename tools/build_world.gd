@@ -249,13 +249,13 @@ func _build() -> void:
 	_npc(old_farm, "Entities/NPC2", house.position + Vector2(140, 60), "EthanVisiting")
 	# Arthur and Marcus visit the farm on day 2 (see the FarmVisit nodes below).
 	var chief_visit := _npc(old_village, "Entities/NPC", house.position + Vector2(160, 60), "ArthurVisiting")
-	chief_visit.set("dialogue_id", &"chief_farm_visit")
+	chief_visit.set("dialogue_id", &"village_introduction")  # Zheng's, reworded for the visit
 	chief_visit.set("repeat_dialogue_id", &"")
 	chief_visit.set("appear_from_day", 2)
 	chief_visit.set("requires_flag", &"main_quest_started")
 	chief_visit.set("hidden_by_flag", &"village_introduction_complete")
 	var merchant_visit := _npc(old_village, "Entities/NPC2", house.position + Vector2(180, 60), "MarcusVisiting")
-	merchant_visit.set("dialogue_id", &"merchant_farm_visit")
+	merchant_visit.set("dialogue_id", &"merchant_introduction")
 	merchant_visit.set("repeat_dialogue_id", &"")
 	merchant_visit.set("appear_from_day", 2)
 	merchant_visit.set("requires_flag", &"village_introduction_complete")
@@ -292,7 +292,11 @@ func _build() -> void:
 	for item in [["barrel", Vector2(93 * T + 8, 31 * T + 4)], ["crate", Vector2(95 * T, 31 * T + 6)], ["crate_stack", Vector2(63 * T, 31 * T + 4)]]:
 		_prop(item[0], item[1])
 	# In the village only after they've visited the farm (day 2).
-	_npc(old_village, "Entities/NPC", Vector2(78 * T + 8, 31 * T + 14), "Arthur").set("requires_flag", &"village_introduction_complete")
+	var arthur := _npc(old_village, "Entities/NPC", Vector2(78 * T + 8, 31 * T + 14), "Arthur")
+	arthur.set("requires_flag", &"village_introduction_complete")
+	arthur.set("news_dialogue_id", &"livestock_store_announcement")  # day 14, once
+	arthur.set("news_flag", &"livestock_announcement_complete")
+	arthur.set("news_from_day", 14)
 	_npc(old_village, "Entities/NPC2", Vector2(87 * T, 33 * T), "Marcus").set("requires_flag", &"merchant_introduction_complete")
 	_npc(old_village, "Entities/NPC3", Vector2(69 * T + 8, 33 * T), "Ethan")
 	_npc(old_village, "Entities/Banker", Vector2(90 * T, 41 * T + 8), "Banker")
@@ -729,9 +733,9 @@ func _livestock(old_village: Node) -> void:
 	_prop("livestock_store", store_at, "LivestockStore", 1.5)
 	var oliver := _npc(old_village, "Entities/NPC2", store_at + Vector2(34, 16), "Oliver")
 	oliver.set("npc_name", "Livestock Keeper")
-	oliver.set("dialogue_id", &"livestock_introduction")
+	oliver.set("dialogue_id", &"livestock_store_opening")
 	oliver.set("done_flag", &"livestock_introduction_complete")
-	oliver.set("repeat_dialogue_id", &"repeatable_shop_greeting_livestock_keeper")
+	oliver.set("repeat_dialogue_id", &"repeatable_shop_greeting_oliver")
 	oliver.set("walk_sheet", load("res://assets/art/characters/livestock_keeper.png"))
 	oliver.set("appear_from_day", 14)  # back from the city with the animals
 
