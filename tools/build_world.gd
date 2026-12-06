@@ -338,6 +338,11 @@ func _build() -> void:
 	official.set("hidden_by_flag", &"")
 	official.set("greetings", PackedStringArray(["The deadline hasn't moved, I'm afraid.", "Good day. How is the farm coming along?", "The expansion plans keep my office busy."]))
 	official.scale = Vector2.ONE * SaucerArrival.BUILD
+	var joyride := SaucerFlight.new()
+	joyride.name = "SaucerFlight"
+	_add(root, joyride)
+	joyride.saucer = parked
+	joyride.owner_npc = official
 	for angle in [45, 135, 225, 315]:
 		_prop("street_lamp", plaza + Vector2.from_angle(deg_to_rad(angle)) * 98)
 	for spot in [Vector2(-40, 14), Vector2(40, 14)]:

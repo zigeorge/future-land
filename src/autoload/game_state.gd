@@ -74,6 +74,8 @@ var relationships: Dictionary = {}
 var progress: Dictionary = {}
 ## Trees cut down: node name -> day number it was cut (see Trees).
 var trees_cut: Dictionary = {}
+## Added to the buyback price by joyrides in Alexander's saucer (SaucerFlight).
+var saucer_debt := 0
 
 
 func _ready() -> void:
@@ -92,6 +94,7 @@ func new_game() -> void:
 	relationships.clear()
 	progress = {}
 	trees_cut = {}
+	saucer_debt = 0
 	shipping.clear()
 	last_shipping_income = 0
 	player_name = ""
@@ -155,9 +158,9 @@ func change_relationship(npc_name: String, amount: int) -> void:
 func pay_buyback() -> bool:
 	if has_story_flag(&"land_repurchase_paid"):
 		return true
-	if money < BUYBACK_PRICE:
+	if money < buyback_price():
 		return false
-	money -= BUYBACK_PRICE
+	money -= buyback_price()
 	set_story_flag(&"land_repurchase_paid")
 	return true
 
@@ -247,6 +250,7 @@ func get_save_data() -> Dictionary:
 		"relationships": relationships,
 		"progress": progress,
 		"trees_cut": trees_cut,
+		"saucer_debt": saucer_debt,
 		"shipping": shipping,
 		"forage_taken": forage_taken,
 		"avatar_id": String(avatar_id),
@@ -266,6 +270,7 @@ func load_save_data(data: Dictionary) -> void:
 	relationships = data.get("relationships", {})
 	progress = data.get("progress", {})
 	trees_cut = data.get("trees_cut", {})
+	saucer_debt = int(data.get("saucer_debt", 0))
 	_note_tools()  # saves from before progress was kept: count the tools they have
 	shipping = data.get("shipping", [])
 	forage_taken = data.get("forage_taken", [])
@@ -292,3 +297,8 @@ func _note_tools() -> void:
 	for slot in inventory.slots:
 		if not slot.is_empty() and slot.item.category == ItemData.Category.TOOL:
 			note_progress("tools", slot.item.id)
+
+
+## What the land costs now: the city's price plus any saucer joyrides.
+func buyback_price() -> int:
+	return BUYBACK_PRICE + saucer_debt

@@ -62,7 +62,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		EventBus.notification_requested.emit("[debug] %s" % TimeManager.get_date_text())
 	elif event.is_action_pressed("debug_end_year") and _debug_keys:
 		# Jump to the last day of the story year (sleep once more to reach the deadline).
-		GameState.set_story_flag(&"main_quest_started")
+		# As after a played year: the story visits have happened.
+		for flag in [&"main_quest_started", &"village_introduction_complete", &"merchant_introduction_complete", &"inventor_deal_accepted"]:
+			GameState.set_story_flag(flag)
 		TimeManager.day_of_year = GameState.DEADLINE_DAYS
 		TimeManager.reset_clock()
 		EventBus.notification_requested.emit("[debug] Last day of the year. Sleep to reach the deadline.")
@@ -264,7 +266,7 @@ func _check_deadline() -> void:
 		await get_tree().process_frame
 	if not GameState.is_deadline_reached():
 		return
-	var can_pay := GameState.money >= GameState.BUYBACK_PRICE or GameState.has_story_flag(&"land_repurchase_paid")
+	var can_pay := GameState.money >= GameState.buyback_price() or GameState.has_story_flag(&"land_repurchase_paid")
 	DialogueManager.start(&"year_end_resolution_farm_saved" if can_pay else &"year_end_resolution_demolition")
 
 
@@ -283,7 +285,7 @@ func _show_ending(kind: String) -> void:
 	fade.color = Color.BLACK
 	_menu = _open_menu("The Farm Endures" if saved else "The Farm Is Demolished", false,
 		"You raised the money and bought back your land. A year ago this was just a place to live; now it's home." if saved
-		else "You couldn't raise %s g in time. The city cleared the land, and your family's farm is gone. You'll have to start over from the first day." % GameState.format_money(GameState.BUYBACK_PRICE))
+		else "You couldn't raise %s g in time. The city cleared the land, and your family's farm is gone. You'll have to start over from the first day." % GameState.format_money(GameState.buyback_price()))
 	if saved:
 		_menu.add_option(&"continue", "Keep farming")
 	else:

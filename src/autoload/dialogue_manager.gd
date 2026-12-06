@@ -106,7 +106,7 @@ func _apply_effects(node: Dictionary) -> void:
 ## Replaces {player}, {buyback_price} and {days_remaining} in a line.
 func _fill(text: String) -> String:
 	return text.replace(PLAYER_TOKEN, _player_name()) \
-		.replace("{buyback_price}", GameState.format_money(GameState.BUYBACK_PRICE)) \
+		.replace("{buyback_price}", GameState.format_money(GameState.buyback_price())) \
 		.replace("{days_remaining}", str(GameState.get_days_remaining()))
 
 

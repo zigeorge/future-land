@@ -23,7 +23,7 @@ static func current() -> Dictionary:
 
 
 static func current_text() -> String:
-	return str(current().get("text", "")).replace("{buyback_price}", GameState.format_money(GameState.BUYBACK_PRICE))
+	return str(current().get("text", "")).replace("{buyback_price}", GameState.format_money(GameState.buyback_price()))
 
 
 ## World position the arrow should point to in `level`, or null: the target

@@ -46,6 +46,8 @@ func _ready() -> void:
 func _due() -> bool:
 	if not npc.should_be_present() or GameState.avatar_id == &"":
 		return false
+	if GameState.is_deadline_reached():
+		return false  # the year-end decision comes first
 	if npc.done_flag != &"" and GameState.has_story_flag(npc.done_flag):
 		return false
 	# Not before `from_hour` on the first day it may come.
