@@ -27,9 +27,9 @@ const AREAS := {
 	"beach": Rect2(96, 1056, 2144, 272),
 	"pier": Rect2(1200, 1248, 96, 160),
 }
-## Things to find that aren't in the other lists. Empty until those features
-## exist ("tree_cut", "saucer_flight").
-const DISCOVERIES: Array[String] = []
+## Things to find that aren't in the other lists ("saucer_flight" comes with
+## the saucer).
+const DISCOVERIES: Array[String] = ["tree_cut"]
 
 ## Milestones a good player passes, and roughly when.
 const MILESTONES := [

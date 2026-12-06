@@ -12,6 +12,7 @@ func test_everything_done_is_100() -> void:
 	for kind in ["crops", "fish", "tools"]:
 		progress[kind] = Completion.all_of(kind)
 	progress["areas"] = Completion.AREAS.keys()
+	progress["discoveries"] = Completion.DISCOVERIES.duplicate()
 	var flags := {Completion.BUYBACK_FLAG: true}
 	for flag in Completion.STORY_FLAGS:
 		flags[flag] = true

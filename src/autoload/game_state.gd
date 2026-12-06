@@ -72,6 +72,8 @@ var relationships: Dictionary = {}
 ## What the player has done, for the completion profile (see Completion):
 ## kind ("crops", "fish", "tools", "areas", "discoveries") -> Array of ids.
 var progress: Dictionary = {}
+## Trees cut down: node name -> day number it was cut (see Trees).
+var trees_cut: Dictionary = {}
 
 
 func _ready() -> void:
@@ -89,6 +91,7 @@ func new_game() -> void:
 	story_flags.clear()
 	relationships.clear()
 	progress = {}
+	trees_cut = {}
 	shipping.clear()
 	last_shipping_income = 0
 	player_name = ""
@@ -243,6 +246,7 @@ func get_save_data() -> Dictionary:
 		"story_flags": story_flags,
 		"relationships": relationships,
 		"progress": progress,
+		"trees_cut": trees_cut,
 		"shipping": shipping,
 		"forage_taken": forage_taken,
 		"avatar_id": String(avatar_id),
@@ -261,6 +265,7 @@ func load_save_data(data: Dictionary) -> void:
 	story_flags = data.get("story_flags", {})
 	relationships = data.get("relationships", {})
 	progress = data.get("progress", {})
+	trees_cut = data.get("trees_cut", {})
 	_note_tools()  # saves from before progress was kept: count the tools they have
 	shipping = data.get("shipping", [])
 	forage_taken = data.get("forage_taken", [])

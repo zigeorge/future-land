@@ -211,6 +211,11 @@ func _use_selected_item() -> void:
 	var farm := _get_farm_grid()
 	if item == null:
 		return
+	if item.id == &"axe":
+		var tree := Trees.tree_at(get_tree().current_scene.get("_level") as Node, get_target_position())
+		if tree:
+			_chop(item, tree)
+			return
 	if farm == null:
 		var farm_item := item.category == ItemData.Category.SEED or item.tool_type != ItemData.ToolType.NONE
 		EventBus.notification_requested.emit("Use this on your farm" if farm_item else "You can't use %s here" % item.display_name)
@@ -251,6 +256,31 @@ func _lean() -> void:
 	tween.tween_property(sprite, "position", base + facing * 1.5, 0.1).set_ease(Tween.EASE_OUT)
 	tween.tween_interval(0.12)
 	tween.tween_property(sprite, "position", base, 0.15).set_ease(Tween.EASE_IN_OUT)
+
+
+## The axe on a tree (see Trees): a few chops and it falls.
+func _chop(axe: ItemData, tree: Node2D) -> void:
+	if not Trees.can_cut(tree):
+		EventBus.notification_requested.emit("The village looks after this tree")
+		AudioManager.play_ui(&"error")
+		return
+	if not GameState.spend_energy(axe.energy_cost):
+		EventBus.notification_requested.emit("Too tired...")
+		AudioManager.play_ui(&"error")
+		return
+	_using_tool = true
+	_update_animation(false)
+	_lean()
+	var action := ToolAction.new()
+	add_child(action)
+	action.play(axe, facing, tree.global_position + Vector2(0, -8) - global_position)
+	await action.hit
+	AudioManager.play_tool(axe)
+	action.burst(ToolAction.bit_color(axe, "branch"))
+	if Trees.chop(tree):
+		AudioManager.play_effect(&"knock")
+	await action.finished
+	_using_tool = false
 
 
 func _show_tool_action(item: ItemData, farm: FarmGrid, cell: Vector2i) -> ToolAction:

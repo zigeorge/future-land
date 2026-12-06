@@ -31,6 +31,8 @@ func _ready() -> void:
 	EventBus.ending_requested.connect(_show_ending)
 	EventBus.end_day_requested.connect(_end_day)
 	EventBus.day_started.connect(func(_d: int, _s: int, _y: int) -> void: _check_deadline())
+	EventBus.day_started.connect(func(_d: int, _s: int, _y: int) -> void: Trees.refresh(_level))
+	EventBus.game_loaded.connect(func() -> void: Trees.refresh(_level))
 	SaveManager.register("world", self)
 	add_child(Daylight.new())
 	add_child(Weather.new())
@@ -377,6 +379,7 @@ func _load_level(level_path: String, spawn_point: StringName) -> void:
 	_level_path = level_path
 	world.add_child(_level)
 	_level.place_player(spawn_point)
+	Trees.refresh(_level)
 
 
 func _fade_to(alpha: float) -> void:
