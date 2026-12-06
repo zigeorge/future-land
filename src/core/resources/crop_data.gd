@@ -61,8 +61,5 @@ func get_stage_texture(stage: int) -> Texture2D:
 		return stage_textures[stage]
 	if not _strip_frames.has(stage):
 		var side := stage_strip.get_height()
-		var atlas := AtlasTexture.new()
-		atlas.atlas = stage_strip
-		atlas.region = Rect2(stage * side, 0, side, side)
-		_strip_frames[stage] = atlas
+		_strip_frames[stage] = Art.cut(stage_strip, Rect2i(stage * side, 0, side, side))
 	return _strip_frames[stage]

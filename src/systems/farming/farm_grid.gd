@@ -66,6 +66,9 @@ var _drone_jobs: Array[Vector2i] = []
 ## crop id -> CropData, loaded outside _draw(): a texture loaded for the first
 ## time inside _draw() renders as a white box.
 var _crops: Dictionary = {}
+## The soil textures cut into SOIL_CELLS x SOIL_CELLS pieces, row by row (Art.cut).
+var _dry_soil: Array[Texture2D] = []
+var _wet_soil: Array[Texture2D] = []
 
 
 ## Sibling tile layers whose tiles can't be farmed on (water, paths).
@@ -75,6 +78,8 @@ var _crops: Dictionary = {}
 func _ready() -> void:
 	add_to_group(GROUP)
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS  # HD crop, soil and sprinkler art
+	_dry_soil = _soil_pieces(dry_soil_texture)
+	_wet_soil = _soil_pieces(wet_soil_texture)
 	_debris_body.collision_layer = 1
 	_debris_body.collision_mask = 0
 	add_child(_debris_body)
@@ -376,11 +381,9 @@ func _draw() -> void:
 	for cell: Vector2i in GameState.farm.tiles:
 		var tile: FarmState.FarmTile = GameState.farm.tiles[cell]
 		var rect := Rect2(cell * CELL_SIZE, Vector2.ONE * CELL_SIZE)
-		var soil_texture := wet_soil_texture if tile.watered else dry_soil_texture
-		if soil_texture:
-			var part := soil_texture.get_size() / SOIL_CELLS
-			var corner := Vector2(posmod(cell.x, SOIL_CELLS), posmod(cell.y, SOIL_CELLS)) * part
-			draw_texture_rect_region(soil_texture, rect, Rect2(corner, part))
+		var soil: Array = _wet_soil if tile.watered else _dry_soil
+		if not soil.is_empty():
+			draw_texture_rect(soil[posmod(cell.y, SOIL_CELLS) * SOIL_CELLS + posmod(cell.x, SOIL_CELLS)], rect, false)
 		else:
 			draw_rect(rect, WET_SOIL_COLOR if tile.watered else SOIL_COLOR)
 		if tile.has_crop():
@@ -417,8 +420,21 @@ func _refresh() -> void:
 			var crop := Registry.get_crop(tile.crop_id)
 			_crops[tile.crop_id] = crop
 			if crop and crop.get_stage_count() > 0:
+				for stage in crop.get_stage_count():
+					crop.get_stage_texture(stage)  # cut the pieces now, not in _draw()
 				texture_filter = Art.filter_for(crop.get_stage_texture(0), CELL_SIZE)
 	queue_redraw()
+
+
+func _soil_pieces(texture: Texture2D) -> Array[Texture2D]:
+	var pieces: Array[Texture2D] = []
+	if texture == null:
+		return pieces
+	var part := Vector2i(texture.get_size()) / SOIL_CELLS
+	for y in SOIL_CELLS:
+		for x in SOIL_CELLS:
+			pieces.append(Art.cut(texture, Rect2i(Vector2i(x, y) * part, part)))
+	return pieces
 
 
 ## One piece of debris, sitting on the bottom of its cell; every other cell

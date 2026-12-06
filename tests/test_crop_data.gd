@@ -31,6 +31,14 @@ func test_carrot_has_a_texture_per_stage() -> void:
 func test_stage_strip_splits_at_any_resolution() -> void:
 	for side in [16, 128]:
 		var crop := CropData.new()
-		crop.stage_strip = ImageTexture.create_from_image(Image.create(side * 4, side, false, Image.FORMAT_RGBA8))
+		# Each stage is a different colour, so the cut can be checked.
+		var image := Image.create(side * 4, side, false, Image.FORMAT_RGBA8)
+		for stage in 4:
+			image.fill_rect(Rect2i(side * stage, 0, side, side), Color(stage / 4.0, 0, 0))
+		crop.stage_strip = ImageTexture.create_from_image(image)
 		assert_eq(crop.get_stage_count(), 4)
-		assert_eq((crop.get_stage_texture(2) as AtlasTexture).region, Rect2(side * 2, 0, side, side))
+		var texture := crop.get_stage_texture(2)
+		assert_eq(texture.get_size(), Vector2(side, side), "one square per stage")
+		var piece := texture.get_image()
+		assert_eq(piece.get_pixel(0, 0), image.get_pixel(side * 2, 0), "the 3rd stage's left edge")
+		assert_eq(piece.get_pixel(side - 1, side - 1), image.get_pixel(side * 3 - 1, side - 1), "and its right edge")
