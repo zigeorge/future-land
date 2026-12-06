@@ -12,21 +12,6 @@ var _slots: Array[ItemSlot] = []
 var _message_tween: Tween
 var _message_msec := -100000
 const STACK_MSEC := 400
-## The mouse wheel picks the hotbar item (GitHub #34). A mouse notch is one
-## event (factor 1, or about 3 in a browser) and moves one slot. A trackpad,
-## or a smooth-scrolling wheel, sends many small events (factor well under 1):
-## they add up, and every WHEEL_SWIPE of scrolling moves one slot, so a swipe
-## doesn't race across the bar.
-const WHEEL_SWIPE := 2.0
-## Least time between moves: notches (a fast spin still counts each one) and
-## trackpad swipes.
-const WHEEL_NOTCH_GAP_MSEC := 60
-const WHEEL_SWIPE_GAP_MSEC := 150
-## Scrolling left over from a slow swipe is forgotten after this long.
-const WHEEL_FORGET_MSEC := 300
-var _wheel_amount := 0.0
-var _wheel_msec := -100000
-var _wheel_moved_msec := -100000
 
 @onready var date_label: Label = %DateLabel
 @onready var clock_label: Label = %ClockLabel
@@ -65,32 +50,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		AudioManager.play_ui(&"select")
 
 
+## Number keys 1-8 pick the hotbar item. The mouse wheel doesn't: scrolling
+## changed the tool in hand by accident (GitHub #34).
 func _change_hotbar_slot(event: InputEvent) -> void:
-	if event.is_action_pressed("hotbar_next") or event.is_action_pressed("hotbar_prev"):
-		var step := 1 if event.is_action_pressed("hotbar_next") else -1
-		if event is InputEventMouseButton:
-			step = _wheel_step(step, (event as InputEventMouseButton).factor)
-		GameState.selected_hotbar_slot += step
-	elif event is InputEventKey and event.pressed and not event.echo:
+	if event is InputEventKey and event.pressed and not event.echo:
 		var key: Key = event.physical_keycode
 		if key >= KEY_1 and key < KEY_1 + GameState.HOTBAR_SIZE:
 			GameState.selected_hotbar_slot = key - KEY_1
-
-
-## How many slots one wheel event moves: -1, 0 or 1.
-func _wheel_step(direction: int, factor: float) -> int:
-	var now := Time.get_ticks_msec()
-	var notch := factor <= 0.0 or factor >= 0.999
-	if now - _wheel_msec > WHEEL_FORGET_MSEC or signf(_wheel_amount) != float(direction):
-		_wheel_amount = 0.0
-	_wheel_msec = now
-	_wheel_amount += direction * (WHEEL_SWIPE if notch else factor)
-	var gap := WHEEL_NOTCH_GAP_MSEC if notch else WHEEL_SWIPE_GAP_MSEC
-	if absf(_wheel_amount) < WHEEL_SWIPE - 0.001 or now - _wheel_moved_msec < gap:
-		return 0
-	_wheel_amount = 0.0
-	_wheel_moved_msec = now
-	return direction
 
 
 ## Messages that come together (the morning's rain, withered crops, hungry
