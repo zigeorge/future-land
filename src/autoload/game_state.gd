@@ -69,12 +69,17 @@ var last_shipping_income := 0
 var last_withered_message := ""
 ## NPC name -> friendship points, changed by dialogue.
 var relationships: Dictionary = {}
+## What the player has done, for the completion profile (see Completion):
+## kind ("crops", "fish", "tools", "areas", "discoveries") -> Array of ids.
+var progress: Dictionary = {}
 
 
 func _ready() -> void:
 	inventory.changed.connect(EventBus.inventory_changed.emit)
+	inventory.changed.connect(_note_tools)
 	farm.cell_changed.connect(EventBus.farm_changed.emit)
 	EventBus.day_started.connect(_on_day_started)
+	EventBus.crop_harvested.connect(func(_cell: Vector2i, crop_id: StringName) -> void: note_progress("crops", crop_id))
 	new_game()
 
 
@@ -83,6 +88,7 @@ func new_game() -> void:
 	energy = MAX_ENERGY
 	story_flags.clear()
 	relationships.clear()
+	progress = {}
 	shipping.clear()
 	last_shipping_income = 0
 	player_name = ""
@@ -236,6 +242,7 @@ func get_save_data() -> Dictionary:
 		"farm": farm.to_data(),
 		"story_flags": story_flags,
 		"relationships": relationships,
+		"progress": progress,
 		"shipping": shipping,
 		"forage_taken": forage_taken,
 		"avatar_id": String(avatar_id),
@@ -253,9 +260,30 @@ func load_save_data(data: Dictionary) -> void:
 	farm.from_data(data.get("farm", {}))
 	story_flags = data.get("story_flags", {})
 	relationships = data.get("relationships", {})
+	progress = data.get("progress", {})
+	_note_tools()  # saves from before progress was kept: count the tools they have
 	shipping = data.get("shipping", [])
 	forage_taken = data.get("forage_taken", [])
 	player_name = str(data.get("player_name", ""))
 	avatar_colors = data.get("avatar_colors", {})
 	avatar_accessories = data.get("avatar_accessories", {})
 	avatar_id = StringName(data.get("avatar_id", ""))
+
+
+## Records something done for the completion profile (once per id).
+func note_progress(kind: String, id: Variant) -> void:
+	var done: Array = progress.get(kind, [])
+	var key := str(id)
+	if key not in done:
+		done.append(key)
+		progress[kind] = done
+
+
+func completion() -> float:
+	return Completion.percent(progress, story_flags)
+
+
+func _note_tools() -> void:
+	for slot in inventory.slots:
+		if not slot.is_empty() and slot.item.category == ItemData.Category.TOOL:
+			note_progress("tools", slot.item.id)

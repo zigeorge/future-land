@@ -28,6 +28,7 @@ var _blocked := 0.0
 var _sidestep := 0.0
 var _sidestep_side := 1.0
 var _stalled := 0.0
+var _area_check := 0.0  # seconds until the next "which area am I in" check
 var _best_distance := INF
 const SIDESTEP_AFTER := 0.35
 const GIVE_UP_AFTER := 3.0
@@ -69,6 +70,12 @@ func _physics_process(delta: float) -> void:
 	if scripted and _walk_target != null:
 		_track_blocked(moving, delta)
 	_update_animation(moving)
+	_area_check -= delta
+	if _area_check <= 0.0:
+		_area_check = 1.0
+		var area := Completion.area_at(global_position)
+		if area != "":
+			GameState.note_progress("areas", area)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -276,6 +283,7 @@ func _cast(rod: ItemData) -> void:
 		EventBus.notification_requested.emit("Your backpack is full, the %s got away" % fish.display_name)
 	else:
 		AudioManager.play_ui(&"pickup")
+		GameState.note_progress("fish", fish.id)
 		EventBus.notification_requested.emit("You caught a %s! (sells for %d g)" % [fish.display_name, fish.sell_price])
 
 
