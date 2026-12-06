@@ -32,7 +32,7 @@ var _area_check := 0.0  # seconds until the next "which area am I in" check
 var _step_wait := 0.0
 ## Footstep sound per ground type (Terrain.Ground order): grass, forest, dirt,
 ## paving, sand, -, -, -, -, bridge, pier.
-const STEP_SOUNDS := [&"step_grass", &"step_grass", &"step_dirt", &"step_stone", &"step_sand", &"", &"", &"", &"", &"step_stone", &"step_wood"]
+const STEP_SOUNDS := [&"grass", &"grass", &"dirt", &"stone", &"sand", &"", &"", &"", &"", &"stone", &"wood"]
 const STEP_SECONDS := 0.34
 var _best_distance := INF
 const SIDESTEP_AFTER := 0.35
@@ -503,4 +503,4 @@ func _footsteps(moving: bool, delta: float) -> void:
 		return
 	var ground := map.get_cell_atlas_coords(map.local_to_map(map.to_local(global_position))).x
 	if ground >= 0 and ground < STEP_SOUNDS.size() and STEP_SOUNDS[ground] != &"":
-		AudioManager.play_effect(STEP_SOUNDS[ground], 0.1)
+		AudioManager.play_step(STEP_SOUNDS[ground])

@@ -10,12 +10,21 @@ extends Node
 
 const MUSIC_BUS := &"Music"
 const SFX_BUS := &"SFX"
+## Footsteps: quieter than other sounds, with their click softened by a
+## low-pass filter (default_bus_layout.tres). It feeds the SFX bus, so the
+## sound-effects volume setting covers it.
+const STEPS_BUS := &"Steps"
+## Each step is a little louder or softer and higher or lower than the last,
+## so walking doesn't sound like a hammer keeping time.
+const STEP_VOLUME_SPREAD_DB := 2.5
+const STEP_PITCH_SPREAD := 0.12
 const SFX_VOICES := 8
 const SILENT_DB := -40.0
 
 var _music: AudioStreamPlayer
 var _sfx_players: Array[AudioStreamPlayer] = []
 var _next_sfx := 0
+var _steps: AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -39,6 +48,9 @@ func _ready() -> void:
 		player.bus = SFX_BUS
 		add_child(player)
 		_sfx_players.append(player)
+	_steps = AudioStreamPlayer.new()
+	_steps.bus = STEPS_BUS
+	add_child(_steps)
 	get_tree().node_added.connect(_on_node_added)
 
 
@@ -196,6 +208,17 @@ const EFFECT_DIR := "res://assets/audio/sfx/effects/%s.wav"
 ## knock, lock, step_<ground>.
 func play_effect(sound_name: StringName, pitch_variation := 0.05) -> void:
 	play_sfx(_sound(EFFECT_DIR % sound_name), pitch_variation)
+
+
+## A footstep: sfx/effects/step_<ground>.wav on the Steps bus.
+func play_step(ground: StringName) -> void:
+	var stream := _sound(EFFECT_DIR % ("step_%s" % ground))
+	if stream == null:
+		return
+	_steps.stream = stream
+	_steps.volume_db = randf_range(-STEP_VOLUME_SPREAD_DB, 0.0)
+	_steps.pitch_scale = 1.0 + randf_range(-STEP_PITCH_SPREAD, STEP_PITCH_SPREAD * 0.5)
+	_steps.play()
 
 
 # --- Background sounds ---------------------------------------------------------
