@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_SPR_03); run tools/quests_from_xlsx.py",
+  "start": "SQ_SPR_03_OFFER_001",
+  "nodes": {
+    "SQ_SPR_03_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new spring side quest on the village notice board: 'Breakfast for the Neighbors'. Our neighbors are gathering for breakfast and could use fresh eggs.",
+      "next": "SQ_SPR_03_OFFER_002"
+    },
+    "SQ_SPR_03_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 4 Eggs before the end of Day 45. Complete it and the village will pay 520 coins.",
+      "next": "SQ_SPR_03_MENU"
+    },
+    "SQ_SPR_03_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_SPR_03_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_SPR_03_LATER"
+        }
+      ]
+    },
+    "SQ_SPR_03_YES": {
+      "speaker": "{player}",
+      "text": "I'll look after my chickens and gather four eggs.",
+      "next": "SQ_SPR_03_ACCEPTED"
+    },
+    "SQ_SPR_03_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Oliver's Livestock Store opens on Day 14; chickens grow for 5 days and then produce eggs daily when fed. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_SPR_03"
+    },
+    "SQ_SPR_03_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_SPR_03_POSTPONED"
+    },
+    "SQ_SPR_03_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Breakfast for the Neighbors' from the notice board through Day 45.",
+      "next": "END"
+    },
+    "SQ_SPR_03_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 4 Eggs for 'Breakfast for the Neighbors'. The deadline is Day 45.",
+      "next": "END"
+    },
+    "SQ_SPR_03_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "Wonderful eggs! It seems your new animals are already helping the community. Here are 520 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_SPR_03",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_SPR_03_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Breakfast for the Neighbors' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_SPR_03"
+    }
+  }
+}

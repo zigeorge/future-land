@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_AUT_02); run tools/quests_from_xlsx.py",
+  "start": "SQ_AUT_02_OFFER_001",
+  "nodes": {
+    "SQ_AUT_02_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new autumn side quest on the village notice board: 'Autumn Salmon Supper'. The village would like a special autumn fish for our supper.",
+      "next": "SQ_AUT_02_OFFER_002"
+    },
+    "SQ_AUT_02_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 2 Crimson Salmon before the end of Day 233. Complete it and the village will pay 1,050 coins.",
+      "next": "SQ_AUT_02_MENU"
+    },
+    "SQ_AUT_02_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_AUT_02_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_AUT_02_LATER"
+        }
+      ]
+    },
+    "SQ_AUT_02_YES": {
+      "speaker": "{player}",
+      "text": "I'll use better fishing equipment to catch the salmon.",
+      "next": "SQ_AUT_02_ACCEPTED"
+    },
+    "SQ_AUT_02_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Crimson Salmon are found at the beach in Autumn and require a Level 2+ fishing tool. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_AUT_02"
+    },
+    "SQ_AUT_02_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_AUT_02_POSTPONED"
+    },
+    "SQ_AUT_02_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Autumn Salmon Supper' from the notice board through Day 233.",
+      "next": "END"
+    },
+    "SQ_AUT_02_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 2 Crimson Salmon for 'Autumn Salmon Supper'. The deadline is Day 233.",
+      "next": "END"
+    },
+    "SQ_AUT_02_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "Two Crimson Salmon! You must be getting very skilled with that fishing equipment. Here are 1,050 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_AUT_02",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_AUT_02_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Autumn Salmon Supper' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_AUT_02"
+    }
+  }
+}

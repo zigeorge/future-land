@@ -32,6 +32,8 @@ signal farm_changed(cell: Vector2i)
 signal crop_harvested(cell: Vector2i, crop_id: StringName)
 ## The animals in the pen changed (bought, fed, grew, product collected).
 signal animals_changed
+## A side quest was accepted or completed (see Quests).
+signal quests_changed
 
 # --- Dialogue / story ---------------------------------------------------
 signal dialogue_started(dialogue_id: StringName)

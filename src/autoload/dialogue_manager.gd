@@ -31,7 +31,9 @@ func is_choosing() -> bool:
 	return is_active() and not _graph.get_choices(_node_id).is_empty()
 
 
-func start(dialogue_id: StringName) -> void:
+## `at`: the line to begin with (default: the file's start), e.g. a side
+## quest's reminder.
+func start(dialogue_id: StringName, at := "") -> void:
 	if is_active():
 		return
 	var graph := DialogueGraph.load_file(DIALOGUE_DIR + String(dialogue_id) + ".json")
@@ -41,7 +43,7 @@ func start(dialogue_id: StringName) -> void:
 	_graph = graph
 	_current_id = dialogue_id
 	EventBus.dialogue_started.emit(dialogue_id)
-	_show(graph.start)
+	_show(at if at != "" else graph.start)
 
 
 ## Moves past the current line. Does nothing while a choice is waiting.
@@ -101,6 +103,12 @@ func _apply_effects(node: Dictionary) -> void:
 		GameState.change_relationship(npc_name, int(relationship[npc_name]))
 	if node.has("notify"):
 		EventBus.notification_requested.emit(str(node["notify"]))
+	if node.has("quest_accept"):
+		Quests.accept(str(node["quest_accept"]))
+	if node.has("quest_complete") and Quests.complete(str(node["quest_complete"])):
+		AudioManager.play_effect(&"coins")
+	if node.has("quest_expired_seen") and str(node["quest_expired_seen"]) not in GameState.quest_expiry_seen:
+		GameState.quest_expiry_seen.append(str(node["quest_expired_seen"]))
 
 
 ## Replaces {player}, {buyback_price} and {days_remaining} in a line.

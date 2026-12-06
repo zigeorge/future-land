@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_SUM_02); run tools/quests_from_xlsx.py",
+  "start": "SQ_SUM_02_OFFER_001",
+  "nodes": {
+    "SQ_SUM_02_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new summer side quest on the village notice board: 'Coastal Cookout'. The village wants to share a meal made with the season's local catch.",
+      "next": "SQ_SUM_02_OFFER_002"
+    },
+    "SQ_SUM_02_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 5 Coastal Mackerel before the end of Day 132. Complete it and the village will pay 680 coins.",
+      "next": "SQ_SUM_02_MENU"
+    },
+    "SQ_SUM_02_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_SUM_02_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_SUM_02_LATER"
+        }
+      ]
+    },
+    "SQ_SUM_02_YES": {
+      "speaker": "{player}",
+      "text": "I'll catch enough mackerel for the cookout.",
+      "next": "SQ_SUM_02_ACCEPTED"
+    },
+    "SQ_SUM_02_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Coastal Mackerel can be caught at the beach in Summer using a Level 1 fishing tool. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_SUM_02"
+    },
+    "SQ_SUM_02_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_SUM_02_POSTPONED"
+    },
+    "SQ_SUM_02_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Coastal Cookout' from the notice board through Day 132.",
+      "next": "END"
+    },
+    "SQ_SUM_02_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 5 Coastal Mackerel for 'Coastal Cookout'. The deadline is Day 132.",
+      "next": "END"
+    },
+    "SQ_SUM_02_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "Five fine mackerel! The beach cookout can go ahead thanks to you. Here are 680 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_SUM_02",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_SUM_02_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Coastal Cookout' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_SUM_02"
+    }
+  }
+}

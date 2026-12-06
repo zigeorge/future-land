@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_SUM_04); run tools/quests_from_xlsx.py",
+  "start": "SQ_SUM_04_OFFER_001",
+  "nodes": {
+    "SQ_SUM_04_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new summer side quest on the village notice board: 'Summer Melon Table'. We need large watermelons for the late-summer village market.",
+      "next": "SQ_SUM_04_OFFER_002"
+    },
+    "SQ_SUM_04_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 3 Watermelons before the end of Day 180. Complete it and the village will pay 1,700 coins.",
+      "next": "SQ_SUM_04_MENU"
+    },
+    "SQ_SUM_04_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_SUM_04_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_SUM_04_LATER"
+        }
+      ]
+    },
+    "SQ_SUM_04_YES": {
+      "speaker": "{player}",
+      "text": "I'll grow three watermelons before the season ends.",
+      "next": "SQ_SUM_04_ACCEPTED"
+    },
+    "SQ_SUM_04_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Watermelon Seeds take 13 days to mature in Summer. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_SUM_04"
+    },
+    "SQ_SUM_04_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_SUM_04_POSTPONED"
+    },
+    "SQ_SUM_04_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Summer Melon Table' from the notice board through Day 180.",
+      "next": "END"
+    },
+    "SQ_SUM_04_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 3 Watermelons for 'Summer Melon Table'. The deadline is Day 180.",
+      "next": "END"
+    },
+    "SQ_SUM_04_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "Those watermelons look magnificent! The late-summer market will remember your farm. Here are 1,700 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_SUM_04",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_SUM_04_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Summer Melon Table' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_SUM_04"
+    }
+  }
+}

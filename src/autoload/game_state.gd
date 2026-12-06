@@ -81,6 +81,10 @@ var upgrades: Array = []
 ## Animals in the pen (see Livestock) and the feed in their trough (id -> count).
 var animals: Array = []
 var trough: Dictionary = {}
+## Side quests: id -> "offered" / "active" / "completed" (see Quests), and
+## the expired ones whose notice Arthur has given.
+var quests: Dictionary = {}
+var quest_expiry_seen: Array = []
 
 
 func _ready() -> void:
@@ -103,6 +107,8 @@ func new_game() -> void:
 	upgrades = []
 	animals = []
 	trough = {}
+	quests = {}
+	quest_expiry_seen = []
 	shipping.clear()
 	last_shipping_income = 0
 	player_name = ""
@@ -267,6 +273,8 @@ func get_save_data() -> Dictionary:
 		"upgrades": upgrades,
 		"animals": animals,
 		"trough": trough,
+		"quests": quests,
+		"quest_expiry_seen": quest_expiry_seen,
 		"shipping": shipping,
 		"forage_taken": forage_taken,
 		"avatar_id": String(avatar_id),
@@ -290,6 +298,8 @@ func load_save_data(data: Dictionary) -> void:
 	upgrades = data.get("upgrades", [])
 	animals = data.get("animals", [])
 	trough = data.get("trough", {})
+	quests = data.get("quests", {})
+	quest_expiry_seen = data.get("quest_expiry_seen", [])
 	EventBus.animals_changed.emit()
 	_note_tools()  # saves from before progress was kept: count the tools they have
 	shipping = data.get("shipping", [])

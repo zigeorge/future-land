@@ -26,6 +26,7 @@ shape = SubResource("RectangleShape2D_base")
 script = ExtResource("2_sign")
 prompt = "Read"
 dialogue_id = &"notice_board"
+quest_board = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
 position = Vector2(0, -6)

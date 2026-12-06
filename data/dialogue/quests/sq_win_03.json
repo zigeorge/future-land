@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_WIN_03); run tools/quests_from_xlsx.py",
+  "start": "SQ_WIN_03_OFFER_001",
+  "nodes": {
+    "SQ_WIN_03_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new winter side quest on the village notice board: 'Winter Care Packages'. We're assembling winter care packages with food and warm wool for the neighbors.",
+      "next": "SQ_WIN_03_OFFER_002"
+    },
+    "SQ_WIN_03_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 4 Eggs + 3 bottles of Milk + 2 bundles of Wool before the end of Day 345. Complete it and the village will pay 2,400 coins.",
+      "next": "SQ_WIN_03_MENU"
+    },
+    "SQ_WIN_03_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_WIN_03_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_WIN_03_LATER"
+        }
+      ]
+    },
+    "SQ_WIN_03_YES": {
+      "speaker": "{player}",
+      "text": "I'll collect eggs, milk, and wool for the care packages.",
+      "next": "SQ_WIN_03_ACCEPTED"
+    },
+    "SQ_WIN_03_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Feed chickens, cows, and sheep daily; their products begin after adulthood. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_WIN_03"
+    },
+    "SQ_WIN_03_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_WIN_03_POSTPONED"
+    },
+    "SQ_WIN_03_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Winter Care Packages' from the notice board through Day 345.",
+      "next": "END"
+    },
+    "SQ_WIN_03_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 4 Eggs + 3 bottles of Milk + 2 bundles of Wool for 'Winter Care Packages'. The deadline is Day 345.",
+      "next": "END"
+    },
+    "SQ_WIN_03_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "Eggs, milk, and wool—all together! These care packages will mean so much to the village. Here are 2,400 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_WIN_03",
+      "relationship": {
+        "Village Chief": 2
+      }
+    },
+    "SQ_WIN_03_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Winter Care Packages' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_WIN_03"
+    }
+  }
+}

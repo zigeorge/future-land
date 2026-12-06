@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_SPR_04); run tools/quests_from_xlsx.py",
+  "start": "SQ_SPR_04_OFFER_001",
+  "nodes": {
+    "SQ_SPR_04_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new spring side quest on the village notice board: 'Spring Berry Basket'. The children want a basket of sweet berries to mark the end of spring.",
+      "next": "SQ_SPR_04_OFFER_002"
+    },
+    "SQ_SPR_04_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 4 Strawberries before the end of Day 78. Complete it and the village will pay 950 coins.",
+      "next": "SQ_SPR_04_MENU"
+    },
+    "SQ_SPR_04_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_SPR_04_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_SPR_04_LATER"
+        }
+      ]
+    },
+    "SQ_SPR_04_YES": {
+      "speaker": "{player}",
+      "text": "I'll bring the village a basket of strawberries.",
+      "next": "SQ_SPR_04_ACCEPTED"
+    },
+    "SQ_SPR_04_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Strawberry Seeds take 8 days to grow and are sold by the Merchant. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_SPR_04"
+    },
+    "SQ_SPR_04_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_SPR_04_POSTPONED"
+    },
+    "SQ_SPR_04_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Spring Berry Basket' from the notice board through Day 78.",
+      "next": "END"
+    },
+    "SQ_SPR_04_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 4 Strawberries for 'Spring Berry Basket'. The deadline is Day 78.",
+      "next": "END"
+    },
+    "SQ_SPR_04_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "What beautiful strawberries. Spring feels brighter when everyone shares their harvest! Here are 950 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_SPR_04",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_SPR_04_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Spring Berry Basket' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_SPR_04"
+    }
+  }
+}

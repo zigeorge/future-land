@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_AUT_03); run tools/quests_from_xlsx.py",
+  "start": "SQ_AUT_03_OFFER_001",
+  "nodes": {
+    "SQ_AUT_03_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new autumn side quest on the village notice board: 'Warm Blankets for Winter'. We want to prepare warm blankets for villagers before the first snow.",
+      "next": "SQ_AUT_03_OFFER_002"
+    },
+    "SQ_AUT_03_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 3 bundles of Wool before the end of Day 256. Complete it and the village will pay 1,550 coins.",
+      "next": "SQ_AUT_03_MENU"
+    },
+    "SQ_AUT_03_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_AUT_03_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_AUT_03_LATER"
+        }
+      ]
+    },
+    "SQ_AUT_03_YES": {
+      "speaker": "{player}",
+      "text": "I'll raise sheep and bring you three bundles of wool.",
+      "next": "SQ_AUT_03_ACCEPTED"
+    },
+    "SQ_AUT_03_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Sheep mature in 12 days with daily feed and produce wool every 3 days afterward. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_AUT_03"
+    },
+    "SQ_AUT_03_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_AUT_03_POSTPONED"
+    },
+    "SQ_AUT_03_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Warm Blankets for Winter' from the notice board through Day 256.",
+      "next": "END"
+    },
+    "SQ_AUT_03_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 3 bundles of Wool for 'Warm Blankets for Winter'. The deadline is Day 256.",
+      "next": "END"
+    },
+    "SQ_AUT_03_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "This wool will keep our neighbors warm. Thank you for thinking of everyone. Here are 1,550 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_AUT_03",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_AUT_03_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Warm Blankets for Winter' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_AUT_03"
+    }
+  }
+}

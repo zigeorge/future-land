@@ -1,7 +1,7 @@
 class_name Completion
 ## How much of the game a player has done, as a percentage of a weighted
 ## checklist (shown on the profile screen). Parts the game doesn't have yet
-## (side quests) have nothing to count and are left out, so the
+## have nothing to count and are left out, so the
 ## percentage stays meaningful while features are added.
 ##
 ## What's been done lives in GameState.progress: kind -> Array of ids
@@ -59,7 +59,7 @@ static func parts(progress: Dictionary, flags: Dictionary) -> Array:
 		_count("fish", "Fish caught", 15, progress, all_of("fish")),
 		_count("tools", "Tools, drones and upgrades", 15, progress, all_of("tools")),
 		_count("livestock", "Livestock: animals and products", 10, progress, LIVESTOCK),
-		_part("quests", "Side quests", 10, 0, 0),
+		_count("quests", "Side quests for the village", 10, progress, Quests.all().map(func(q: Dictionary) -> String: return q["id"])),
 		_count("areas", "Places visited", 5, progress, AREAS.keys()),
 	]
 	if not DISCOVERIES.is_empty():

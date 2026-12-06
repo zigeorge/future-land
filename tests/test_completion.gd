@@ -12,6 +12,7 @@ func test_everything_done_is_100() -> void:
 	for kind in ["crops", "fish", "tools"]:
 		progress[kind] = Completion.all_of(kind)
 	progress["livestock"] = Completion.LIVESTOCK.duplicate()
+	progress["quests"] = Quests.all().map(func(q: Dictionary) -> String: return q["id"])
 	progress["areas"] = Completion.AREAS.keys()
 	progress["discoveries"] = Completion.DISCOVERIES.duplicate()
 	var flags := {Completion.BUYBACK_FLAG: true}
@@ -20,9 +21,10 @@ func test_everything_done_is_100() -> void:
 	assert_eq(roundi(Completion.percent(progress, flags)), 100)
 
 
-func test_parts_not_built_yet_are_left_out() -> void:
-	var quests: Dictionary = Completion.parts({}, {}).filter(func(p: Dictionary) -> bool: return p["key"] == "quests")[0]
-	assert_eq(quests["total"], 0)
+func test_every_part_has_something_to_count() -> void:
+	for part: Dictionary in Completion.parts({}, {}):
+		assert_true(part["total"] > 0, "%s has things to do" % part["name"])
+	assert_eq(Completion.parts({}, {}).filter(func(p: Dictionary) -> bool: return p["key"] == "quests")[0]["total"], 16)
 
 
 func test_lists_find_the_game_content() -> void:

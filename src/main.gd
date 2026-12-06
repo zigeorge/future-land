@@ -47,6 +47,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("toggle_map") and _can_pause():
 		open_map()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("toggle_journal") and _can_pause():
+		open_journal()
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("toggle_inventory") and _can_pause():
 		open_backpack()
 		get_viewport().set_input_as_handled()
@@ -110,6 +113,7 @@ func _show_pause_menu() -> void:
 	_menu.add_option(&"save", "Save Game")
 	_menu.add_option(&"load", "Load Game", SaveManager.has_save())
 	_menu.add_option(&"profile", "Profile")
+	_menu.add_option(&"quests", "Quests")
 	_menu.add_option(&"settings", "Settings")
 	_menu.add_option(&"leaderboard", "Leaderboard")
 	_menu.add_option(&"feedback", "Send Feedback")
@@ -161,9 +165,9 @@ func _choose() -> StringName:
 	while true:
 		_menu.focus_first()
 		var id: StringName = await _menu.chosen
-		if id not in [&"settings", &"leaderboard", &"feedback", &"profile", &"credits"]:
+		if id not in [&"settings", &"leaderboard", &"feedback", &"profile", &"quests", &"credits"]:
 			return id
-		var screen: Control = {&"settings": SettingsMenu, &"leaderboard": LeaderboardMenu, &"feedback": FeedbackMenu, &"profile": ProfileMenu, &"credits": CreditsScreen}[id].new()
+		var screen: Control = {&"settings": SettingsMenu, &"leaderboard": LeaderboardMenu, &"feedback": FeedbackMenu, &"profile": ProfileMenu, &"quests": QuestJournal, &"credits": CreditsScreen}[id].new()
 		_menu.hide()
 		$UI.add_child(screen)
 		await Signal(screen, &"closed")
@@ -184,6 +188,15 @@ func open_shop(shop_id: StringName) -> void:
 
 ## Opens the backpack and pauses the game until it is closed.
 ## The whole world with the player's position (M); the game waits underneath.
+## The side quest journal (J); the game waits underneath.
+func open_journal() -> QuestJournal:
+	var journal := QuestJournal.new()
+	$UI.add_child(journal)
+	get_tree().paused = true
+	journal.closed.connect(func() -> void: get_tree().paused = false)
+	return journal
+
+
 func open_map() -> MapScreen:
 	var map := MapScreen.new()
 	var player := get_tree().get_first_node_in_group("player") as Node2D

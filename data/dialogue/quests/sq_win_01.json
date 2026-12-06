@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_WIN_01); run tools/quests_from_xlsx.py",
+  "start": "SQ_WIN_01_OFFER_001",
+  "nodes": {
+    "SQ_WIN_01_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new winter side quest on the village notice board: 'Cold-Weather Greens'. Fresh vegetables are hard to come by when the temperature drops.",
+      "next": "SQ_WIN_01_OFFER_002"
+    },
+    "SQ_WIN_01_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 8 portions of Spinach before the end of Day 296. Complete it and the village will pay 740 coins.",
+      "next": "SQ_WIN_01_MENU"
+    },
+    "SQ_WIN_01_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_WIN_01_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_WIN_01_LATER"
+        }
+      ]
+    },
+    "SQ_WIN_01_YES": {
+      "speaker": "{player}",
+      "text": "I'll harvest eight portions of spinach for our neighbors.",
+      "next": "SQ_WIN_01_ACCEPTED"
+    },
+    "SQ_WIN_01_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Spinach Seeds are available in Winter and take 4 days to grow. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_WIN_01"
+    },
+    "SQ_WIN_01_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_WIN_01_POSTPONED"
+    },
+    "SQ_WIN_01_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Cold-Weather Greens' from the notice board through Day 296.",
+      "next": "END"
+    },
+    "SQ_WIN_01_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 8 portions of Spinach for 'Cold-Weather Greens'. The deadline is Day 296.",
+      "next": "END"
+    },
+    "SQ_WIN_01_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "Fresh winter spinach! You've shown that the farm can thrive even in the cold. Here are 740 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_WIN_01",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_WIN_01_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Cold-Weather Greens' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_WIN_01"
+    }
+  }
+}

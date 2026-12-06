@@ -377,6 +377,9 @@ func _build() -> void:
 	for item in rainy:
 		_prop(item[0], item[1])
 	_livestock(old_village)
+	var markers := QuestMarkers.new()
+	markers.name = "QuestMarkers"
+	_add(root, markers)
 
 	var arrival := SaucerArrival.new()
 	arrival.name = "SaucerArrival"

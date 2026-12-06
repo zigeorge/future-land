@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_SUM_01); run tools/quests_from_xlsx.py",
+  "start": "SQ_SUM_01_OFFER_001",
+  "nodes": {
+    "SQ_SUM_01_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new summer side quest on the village notice board: 'Cool Summer Harvest'. The summer heat has everyone asking for crisp, cool vegetables.",
+      "next": "SQ_SUM_01_OFFER_002"
+    },
+    "SQ_SUM_01_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 6 Cucumbers before the end of Day 118. Complete it and the village will pay 570 coins.",
+      "next": "SQ_SUM_01_MENU"
+    },
+    "SQ_SUM_01_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_SUM_01_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_SUM_01_LATER"
+        }
+      ]
+    },
+    "SQ_SUM_01_YES": {
+      "speaker": "{player}",
+      "text": "I'll grow six cucumbers for the summer market.",
+      "next": "SQ_SUM_01_ACCEPTED"
+    },
+    "SQ_SUM_01_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Cucumber Seeds take 5 days to grow during Summer. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_SUM_01"
+    },
+    "SQ_SUM_01_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_SUM_01_POSTPONED"
+    },
+    "SQ_SUM_01_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Cool Summer Harvest' from the notice board through Day 118.",
+      "next": "END"
+    },
+    "SQ_SUM_01_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 6 Cucumbers for 'Cool Summer Harvest'. The deadline is Day 118.",
+      "next": "END"
+    },
+    "SQ_SUM_01_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "Those cucumbers are perfect for the heat. Thank you for keeping our market stocked! Here are 570 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_SUM_01",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_SUM_01_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Cool Summer Harvest' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_SUM_01"
+    }
+  }
+}

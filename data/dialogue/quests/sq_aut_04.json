@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_AUT_04); run tools/quests_from_xlsx.py",
+  "start": "SQ_AUT_04_OFFER_001",
+  "nodes": {
+    "SQ_AUT_04_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new autumn side quest on the village notice board: 'Pumpkin Lantern Night'. The village square needs pumpkins for our autumn lantern night.",
+      "next": "SQ_AUT_04_OFFER_002"
+    },
+    "SQ_AUT_04_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 4 Pumpkins before the end of Day 272. Complete it and the village will pay 1,950 coins.",
+      "next": "SQ_AUT_04_MENU"
+    },
+    "SQ_AUT_04_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_AUT_04_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_AUT_04_LATER"
+        }
+      ]
+    },
+    "SQ_AUT_04_YES": {
+      "speaker": "{player}",
+      "text": "I'll grow four pumpkins for the lantern night.",
+      "next": "SQ_AUT_04_ACCEPTED"
+    },
+    "SQ_AUT_04_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Pumpkin Seeds take 13 days to mature during Autumn. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_AUT_04"
+    },
+    "SQ_AUT_04_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_AUT_04_POSTPONED"
+    },
+    "SQ_AUT_04_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Pumpkin Lantern Night' from the notice board through Day 272.",
+      "next": "END"
+    },
+    "SQ_AUT_04_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 4 Pumpkins for 'Pumpkin Lantern Night'. The deadline is Day 272.",
+      "next": "END"
+    },
+    "SQ_AUT_04_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "Four sturdy pumpkins! Our village square will look wonderful tonight. Here are 1,950 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_AUT_04",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_AUT_04_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Pumpkin Lantern Night' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_AUT_04"
+    }
+  }
+}

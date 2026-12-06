@@ -40,7 +40,7 @@ The web build is single-threaded (`export_presets.cfg`), because GitHub Pages ca
 | Select hotbar slot | 1–8 / mouse wheel |
 | Backpack (8×5; see items and sell prices, move items) | I / Tab |
 | Shops: talk to Marcus (merchant) or Ethan (inventor) after meeting them | E |
-| Tools: sickle clears weeds, axe clears branches and stones (start with both); the mower, chainsaw and cultivator drones work the marked area in front by themselves (2 x 2, up to 4 x 4 with Ethan's kits; G sends all of them with his Drone Link); animals from Oliver (day 14) live in the pen by the barn: E at the trough puts in their feed, E on an animal collects its egg, milk or wool; sprinkler (placed on grass) waters the 4 tiles around it every morning, E picks it up; fishing tools catch fish in water (pond or beach): cast, wait for "!", press C quickly | C (G: all drones) |
+| Tools: sickle clears weeds, axe clears branches and stones (start with both); the mower, chainsaw and cultivator drones work the marked area in front by themselves (2 x 2, up to 4 x 4 with Ethan's kits; G sends all of them with his Drone Link); animals from Oliver (day 14) live in the pen by the barn: E at the trough puts in their feed, E on an animal collects its egg, milk or wool; Arthur's 16 seasonal requests come from the village notice board (J: the journal); sprinkler (placed on grass) waters the 4 tiles around it every morning, E picks it up; fishing tools catch fish in water (pond or beach): cast, wait for "!", press C quickly | C (G: all drones) |
 | Pause menu (save, load, quit to title) | Esc |
 | Quick save / load | F5 / F9 |
 | Jump to the last day of the year (same as F6; then sleep to see an ending) | F7 |

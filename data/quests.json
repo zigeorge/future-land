@@ -1,0 +1,248 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx; run tools/quests_from_xlsx.py",
+  "quests": [
+    {
+      "id": "SQ_SPR_01",
+      "title": "First Spring Supplies",
+      "season": "Spring",
+      "type": "Crops",
+      "day": 5,
+      "deadline": 18,
+      "reward": 260,
+      "relationship": 1,
+      "items": {
+        "radish": 6
+      },
+      "story": "The neighbors are preparing their first spring meal, but the vegetable baskets are empty.",
+      "guidance": "Radish Seeds are sold by the Merchant and take 3 days to grow"
+    },
+    {
+      "id": "SQ_SPR_02",
+      "title": "Fresh Catch for the Shore",
+      "season": "Spring",
+      "type": "Fish",
+      "day": 12,
+      "deadline": 29,
+      "reward": 320,
+      "relationship": 1,
+      "items": {
+        "silver_sardine": 3
+      },
+      "story": "Families near the beach need fresh fish for a shared dinner.",
+      "guidance": "The Fisherman can help you fish at the beach; Silver Sardines need a Level 1 fishing tool"
+    },
+    {
+      "id": "SQ_SPR_03",
+      "title": "Breakfast for the Neighbors",
+      "season": "Spring",
+      "type": "Animals",
+      "day": 24,
+      "deadline": 45,
+      "reward": 520,
+      "relationship": 1,
+      "items": {
+        "egg": 4
+      },
+      "story": "Our neighbors are gathering for breakfast and could use fresh eggs.",
+      "guidance": "Oliver's Livestock Store opens on Day 14; chickens grow for 5 days and then produce eggs daily when fed"
+    },
+    {
+      "id": "SQ_SPR_04",
+      "title": "Spring Berry Basket",
+      "season": "Spring",
+      "type": "Crops",
+      "day": 54,
+      "deadline": 78,
+      "reward": 950,
+      "relationship": 1,
+      "items": {
+        "strawberry": 4
+      },
+      "story": "The children want a basket of sweet berries to mark the end of spring.",
+      "guidance": "Strawberry Seeds take 8 days to grow and are sold by the Merchant"
+    },
+    {
+      "id": "SQ_SUM_01",
+      "title": "Cool Summer Harvest",
+      "season": "Summer",
+      "type": "Crops",
+      "day": 95,
+      "deadline": 118,
+      "reward": 570,
+      "relationship": 1,
+      "items": {
+        "cucumber": 6
+      },
+      "story": "The summer heat has everyone asking for crisp, cool vegetables.",
+      "guidance": "Cucumber Seeds take 5 days to grow during Summer"
+    },
+    {
+      "id": "SQ_SUM_02",
+      "title": "Coastal Cookout",
+      "season": "Summer",
+      "type": "Fish",
+      "day": 111,
+      "deadline": 132,
+      "reward": 680,
+      "relationship": 1,
+      "items": {
+        "coastal_mackerel": 5
+      },
+      "story": "The village wants to share a meal made with the season's local catch.",
+      "guidance": "Coastal Mackerel can be caught at the beach in Summer using a Level 1 fishing tool"
+    },
+    {
+      "id": "SQ_SUM_03",
+      "title": "Milk for the Village",
+      "season": "Summer",
+      "type": "Animals",
+      "day": 128,
+      "deadline": 154,
+      "reward": 1050,
+      "relationship": 1,
+      "items": {
+        "milk": 4
+      },
+      "story": "Several village households need a reliable delivery of fresh milk.",
+      "guidance": "Oliver sells cows; with daily feed they mature after 10 days and produce milk each day"
+    },
+    {
+      "id": "SQ_SUM_04",
+      "title": "Summer Melon Table",
+      "season": "Summer",
+      "type": "Crops",
+      "day": 149,
+      "deadline": 180,
+      "reward": 1700,
+      "relationship": 1,
+      "items": {
+        "watermelon": 3
+      },
+      "story": "We need large watermelons for the late-summer village market.",
+      "guidance": "Watermelon Seeds take 13 days to mature in Summer"
+    },
+    {
+      "id": "SQ_AUT_01",
+      "title": "Harvest Grain Reserve",
+      "season": "Autumn",
+      "type": "Crops",
+      "day": 186,
+      "deadline": 206,
+      "reward": 720,
+      "relationship": 1,
+      "items": {
+        "wheat": 10
+      },
+      "story": "We should put away enough grain before the cold weather arrives.",
+      "guidance": "Wheat Seeds take 4 days to grow during Autumn"
+    },
+    {
+      "id": "SQ_AUT_02",
+      "title": "Autumn Salmon Supper",
+      "season": "Autumn",
+      "type": "Fish",
+      "day": 204,
+      "deadline": 233,
+      "reward": 1050,
+      "relationship": 1,
+      "items": {
+        "crimson_salmon": 2
+      },
+      "story": "The village would like a special autumn fish for our supper.",
+      "guidance": "Crimson Salmon are found at the beach in Autumn and require a Level 2+ fishing tool"
+    },
+    {
+      "id": "SQ_AUT_03",
+      "title": "Warm Blankets for Winter",
+      "season": "Autumn",
+      "type": "Animals",
+      "day": 222,
+      "deadline": 256,
+      "reward": 1550,
+      "relationship": 1,
+      "items": {
+        "wool": 3
+      },
+      "story": "We want to prepare warm blankets for villagers before the first snow.",
+      "guidance": "Sheep mature in 12 days with daily feed and produce wool every 3 days afterward"
+    },
+    {
+      "id": "SQ_AUT_04",
+      "title": "Pumpkin Lantern Night",
+      "season": "Autumn",
+      "type": "Crops",
+      "day": 244,
+      "deadline": 272,
+      "reward": 1950,
+      "relationship": 1,
+      "items": {
+        "pumpkin": 4
+      },
+      "story": "The village square needs pumpkins for our autumn lantern night.",
+      "guidance": "Pumpkin Seeds take 13 days to mature during Autumn"
+    },
+    {
+      "id": "SQ_WIN_01",
+      "title": "Cold-Weather Greens",
+      "season": "Winter",
+      "type": "Crops",
+      "day": 277,
+      "deadline": 296,
+      "reward": 740,
+      "relationship": 1,
+      "items": {
+        "spinach": 8
+      },
+      "story": "Fresh vegetables are hard to come by when the temperature drops.",
+      "guidance": "Spinach Seeds are available in Winter and take 4 days to grow"
+    },
+    {
+      "id": "SQ_WIN_02",
+      "title": "Icewater Delivery",
+      "season": "Winter",
+      "type": "Fish",
+      "day": 292,
+      "deadline": 322,
+      "reward": 1450,
+      "relationship": 1,
+      "items": {
+        "glacier_cod": 3
+      },
+      "story": "We need hearty fish for the village's coldest evenings.",
+      "guidance": "Glacier Cod are found at the beach in Winter and require a Level 2+ fishing tool"
+    },
+    {
+      "id": "SQ_WIN_03",
+      "title": "Winter Care Packages",
+      "season": "Winter",
+      "type": "Animals",
+      "day": 312,
+      "deadline": 345,
+      "reward": 2400,
+      "relationship": 2,
+      "items": {
+        "egg": 4,
+        "milk": 3,
+        "wool": 2
+      },
+      "story": "We're assembling winter care packages with food and warm wool for the neighbors.",
+      "guidance": "Feed chickens, cows, and sheep daily; their products begin after adulthood"
+    },
+    {
+      "id": "SQ_WIN_04",
+      "title": "Year-End Feast Supply",
+      "season": "Winter",
+      "type": "Crops",
+      "day": 337,
+      "deadline": 361,
+      "reward": 2750,
+      "relationship": 2,
+      "items": {
+        "garlic": 5,
+        "brussels_sprout": 3
+      },
+      "story": "The village is planning a final gathering before the government's deadline.",
+      "guidance": "Garlic grows in 9 days and Brussels Sprouts in 12 days during Winter"
+    }
+  ]
+}

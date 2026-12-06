@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_SPR_01); run tools/quests_from_xlsx.py",
+  "start": "SQ_SPR_01_OFFER_001",
+  "nodes": {
+    "SQ_SPR_01_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new spring side quest on the village notice board: 'First Spring Supplies'. The neighbors are preparing their first spring meal, but the vegetable baskets are empty.",
+      "next": "SQ_SPR_01_OFFER_002"
+    },
+    "SQ_SPR_01_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 6 Radishes before the end of Day 18. Complete it and the village will pay 260 coins.",
+      "next": "SQ_SPR_01_MENU"
+    },
+    "SQ_SPR_01_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_SPR_01_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_SPR_01_LATER"
+        }
+      ]
+    },
+    "SQ_SPR_01_YES": {
+      "speaker": "{player}",
+      "text": "I'll grow those radishes for the village.",
+      "next": "SQ_SPR_01_ACCEPTED"
+    },
+    "SQ_SPR_01_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Radish Seeds are sold by the Merchant and take 3 days to grow. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_SPR_01"
+    },
+    "SQ_SPR_01_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_SPR_01_POSTPONED"
+    },
+    "SQ_SPR_01_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'First Spring Supplies' from the notice board through Day 18.",
+      "next": "END"
+    },
+    "SQ_SPR_01_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 6 Radishes for 'First Spring Supplies'. The deadline is Day 18.",
+      "next": "END"
+    },
+    "SQ_SPR_01_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "These fresh radishes are just what we needed. You've given spring a good start! Here are 260 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_SPR_01",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_SPR_01_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'First Spring Supplies' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_SPR_01"
+    }
+  }
+}

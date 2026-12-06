@@ -1,0 +1,71 @@
+{
+  "generated_from": "docs/Future_Land_NPC_Dialogue.xlsx (side quest SQ_AUT_01); run tools/quests_from_xlsx.py",
+  "start": "SQ_AUT_01_OFFER_001",
+  "nodes": {
+    "SQ_AUT_01_OFFER_001": {
+      "speaker": "Village Chief",
+      "text": "I've posted a new autumn side quest on the village notice board: 'Harvest Grain Reserve'. We should put away enough grain before the cold weather arrives.",
+      "next": "SQ_AUT_01_OFFER_002"
+    },
+    "SQ_AUT_01_OFFER_002": {
+      "speaker": "Village Chief",
+      "text": "We need 10 bundles of Wheat before the end of Day 206. Complete it and the village will pay 720 coins.",
+      "next": "SQ_AUT_01_MENU"
+    },
+    "SQ_AUT_01_MENU": {
+      "speaker": "Village Chief",
+      "text": "Can I count on you to help with this village request?",
+      "choices": [
+        {
+          "text": "Accept quest",
+          "next": "SQ_AUT_01_YES"
+        },
+        {
+          "text": "Maybe later",
+          "next": "SQ_AUT_01_LATER"
+        }
+      ]
+    },
+    "SQ_AUT_01_YES": {
+      "speaker": "{player}",
+      "text": "I'll harvest ten bundles of wheat for our reserve.",
+      "next": "SQ_AUT_01_ACCEPTED"
+    },
+    "SQ_AUT_01_ACCEPTED": {
+      "speaker": "Village Chief",
+      "text": "Thank you! Wheat Seeds take 4 days to grow during Autumn. Bring the items back to me before the deadline.",
+      "next": "END",
+      "quest_accept": "SQ_AUT_01"
+    },
+    "SQ_AUT_01_LATER": {
+      "speaker": "{player}",
+      "text": "I have some work to finish first. Maybe later.",
+      "next": "SQ_AUT_01_POSTPONED"
+    },
+    "SQ_AUT_01_POSTPONED": {
+      "speaker": "Village Chief",
+      "text": "Of course. You can still accept 'Harvest Grain Reserve' from the notice board through Day 206.",
+      "next": "END"
+    },
+    "SQ_AUT_01_REMINDER": {
+      "speaker": "Village Chief",
+      "text": "Just a reminder: we still need 10 bundles of Wheat for 'Harvest Grain Reserve'. The deadline is Day 206.",
+      "next": "END"
+    },
+    "SQ_AUT_01_COMPLETE": {
+      "speaker": "Village Chief",
+      "text": "Ten bundles of wheat! That's a strong start to our autumn supplies. Here are 720 coins for your help. Keep working toward saving your farm!",
+      "next": "END",
+      "quest_complete": "SQ_AUT_01",
+      "relationship": {
+        "Village Chief": 1
+      }
+    },
+    "SQ_AUT_01_EXPIRED": {
+      "speaker": "Village Chief",
+      "text": "I'm sorry, but our request for 'Harvest Grain Reserve' has closed. Check the notice board for another way to help.",
+      "next": "END",
+      "quest_expired_seen": "SQ_AUT_01"
+    }
+  }
+}

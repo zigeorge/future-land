@@ -1,9 +1,11 @@
 {
   "lines": [
-    { "speaker": "Village Notice Board", "text": "CITY NOTICE: This village is part of the city's expansion plan. Landowners have one year to leave, or to buy their land back." },
-    { "speaker": "Village Notice Board", "text": "SHOP: Marcus buys crops, fish and goods every day. Fresh seeds for every season are in stock." },
-    { "speaker": "Village Notice Board", "text": "WORKSHOP: Ethan, the inventor, builds better tools and machines for anyone who supports his research." },
-    { "speaker": "Village Notice Board", "text": "BEACH: Jack at the tavern sells fish and teaches fishing. Look for the pier south of the square." },
-    { "speaker": "Village Notice Board", "text": "WEATHER: Rain waters the fields for free. Crops die when their season ends, so plan your last planting. Even winter has its own crops." }
+    {"speaker": "Village Notice Board", "text": "CITY NOTICE: This village is part of the city's expansion plan. Landowners have one year to leave, or to buy their land back."},
+    {"speaker": "Village Notice Board", "text": "SHOP: Marcus buys crops, fish and goods every day. Fresh seeds for every season are in stock."},
+    {"speaker": "Village Notice Board", "text": "WORKSHOP: Ethan, the inventor, builds better tools and machines for anyone who supports his research."},
+    {"speaker": "Village Notice Board", "text": "BEACH: Jack at the tavern sells fish and teaches fishing. Look for the pier south of the square."},
+    {"speaker": "Village Notice Board", "text": "LIVESTOCK: From day 14, Oliver sells chickens, sheep and cows at his store on the road to the farms."},
+    {"speaker": "Village Notice Board", "text": "WEATHER: Rain waters the fields for free. Crops die when their season ends, so plan your last planting. Even winter has its own crops."},
+    {"speaker": "Village Notice Board", "text": "VILLAGE REQUESTS: Arthur posts four requests every season. Check back here often (J shows the ones you've taken)."}
   ]
 }

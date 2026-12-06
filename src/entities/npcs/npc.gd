@@ -250,6 +250,13 @@ func walk_to_point(point: Vector2) -> void:
 
 
 func _on_interacted(player: Node) -> void:
+	# The Village Chief gives and takes the side quests (see Quests).
+	if npc_name == "Village Chief" and GameState.has_story_flag(&"village_introduction_complete"):
+		var quest := Quests.chief_dialogue()
+		if not quest.is_empty():
+			_turn_to(player as Node2D)
+			DialogueManager.start(quest[0], quest[1])
+			return
 	var dialogue := get_current_dialogue()
 	if dialogue != &"":
 		_turn_to(player as Node2D)
