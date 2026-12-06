@@ -16,9 +16,14 @@ const SEEDS := {
 	"tree_oak": &"acorn", "tree_oak_2": &"acorn", "tree_pine": &"pine_cone",
 	"tree_maple": &"maple_seed", "tree_cherry": &"cherry_pit", "tree_palm": &"coconut",
 }
-const STUMP := preload("res://assets/art/environment/world/tree_stumps_and_logs_1.png")
-const SPROUT := preload("res://assets/art/environment/world/tree_stumps_and_logs_3.png")
+## What a cut tree leaves: a stump, then a sapling. Pines get the dark stump
+## and a little pine; the rest the light stump and a leafy sapling.
+const STUMP := preload("res://assets/art/environment/world/stump_leafy.png")
+const STUMP_PINE := preload("res://assets/art/environment/world/stump_pine.png")
+const SAPLING := preload("res://assets/art/environment/world/sapling_leafy.png")
+const SAPLING_PINE := preload("res://assets/art/environment/world/sapling_pine.png")
 const STUMP_WIDTH := 30.0  # world units
+const SAPLING_HEIGHT := 40.0
 
 
 static func is_tree(node: Node) -> bool:
@@ -105,14 +110,21 @@ static func apply(tree: Node2D) -> void:
 			cut.queue_free()
 		return
 	var age := TimeManager.get_day_number() - int(GameState.trees_cut[tree.name])
-	var texture := SPROUT if age >= SPROUT_AFTER else STUMP
+	var pine := tree.scene_file_path.get_file().begins_with("tree_pine")
+	var sapling := age >= SPROUT_AFTER
+	var texture: Texture2D
+	if sapling:
+		texture = SAPLING_PINE if pine else SAPLING
+	else:
+		texture = STUMP_PINE if pine else STUMP
 	if cut == null:
 		cut = Sprite2D.new()
 		cut.name = "Cut"
 		cut.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		tree.add_child(cut)
 	cut.texture = texture
-	var size := STUMP_WIDTH / texture.get_width() / maxf(tree.scale.x, 0.01)
+	var world := SAPLING_HEIGHT / texture.get_height() if sapling else STUMP_WIDTH / texture.get_width()
+	var size := world / maxf(tree.scale.x, 0.01)
 	cut.scale = Vector2.ONE * size
 	cut.offset = Vector2(0, -texture.get_height() / 2.0 + 6.0 / size)
 	sprite.visible = false

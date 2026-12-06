@@ -72,3 +72,16 @@ func test_shipping_bin_sells_overnight_at_full_price() -> void:
 	assert_eq(state.money, 2 * Registry.get_item(&"carrot").sell_price)
 	assert_true(state.shipping.is_empty())
 	state.free()
+
+
+func test_harvests_and_tree_drops_have_their_own_icons() -> void:
+	var ids: Array[StringName] = [&"wood", &"acorn", &"pine_cone", &"maple_seed", &"cherry_pit", &"coconut"]
+	for file in DirAccess.get_files_at("res://data/crops"):
+		if file.ends_with(".tres"):
+			ids.append(StringName(file.get_basename()))
+	assert_eq(ids.size(), 38, "32 crops and 6 tree drops")
+	for id in ids:
+		var item := Registry.get_item(id)
+		assert_true(item != null and item.icon != null, "%s has an icon" % id)
+		if item and item.icon:
+			assert_eq(item.icon.resource_path, "res://assets/art/items/%s.png" % id, "%s uses its own picture" % id)

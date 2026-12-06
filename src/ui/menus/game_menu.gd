@@ -33,11 +33,14 @@ func _ready() -> void:
 		panel.offset_top = -62.0
 		panel.offset_bottom = 62.0
 	if show_backdrop_image:
-		# The backdrop already shows the logo; put the buttons over its
-		# "Loading..." bar at the bottom.
+		# The backdrop already shows the logo; the buttons go in a column
+		# over the field on the right, clear of the logo and the characters.
 		title_label.hide()
-		panel.offset_top = 86.0
-		panel.offset_bottom = 146.0
+		panel.offset_left = 172.0
+		panel.offset_right = 302.0
+		panel.offset_top = -14.0
+		panel.offset_bottom = -14.0
+		panel.grow_vertical = Control.GROW_DIRECTION_END
 
 
 ## Adds a button; disabled buttons are shown greyed out.

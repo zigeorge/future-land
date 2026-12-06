@@ -25,7 +25,7 @@ const PARKED := Vector2(-200, -200)  # off the map, while waiting to visit
 @export var npc: NPC
 ## Due from this hour on its first day (6 = in the morning).
 @export var from_hour := 6
-## Comes by car (a stand-in picture until the car art arrives).
+## Comes by car (Arthur's).
 @export var by_car := false
 ## Starts when this one leaves.
 @export var next: FarmVisit
@@ -143,7 +143,7 @@ func _leave(exit: Vector2) -> void:
 ## Drives along the road to a stop a little way from the player; returns
 ## where the visitor gets out.
 func _drive_in(entry: Vector2, player: Player) -> Vector2:
-	_car = StandInCar.new()
+	_car = LuxuryCar.new()
 	var entities := get_node_or_null("../Entities")
 	(entities if entities else self).add_child(_car)
 	_car.global_position = entry + Vector2(120, 0)
@@ -154,22 +154,16 @@ func _drive_in(entry: Vector2, player: Player) -> Vector2:
 	return stop + Vector2(-20, 6)
 
 
-## The chief's luxury car, drawn until its picture arrives: pearl white with
-## gold trim, a dark canopy and glowing wheels, facing left.
-class StandInCar:
-	extends Node2D
+## Arthur's luxury car, seen from the side and facing left (the way it
+## drives in), with its wheels on the node's position.
+class LuxuryCar:
+	extends Sprite2D
 
-	func _draw() -> void:
-		var outline := Color(0.1, 0.1, 0.14)
-		draw_rect(Rect2(-44, -8, 88, 14), outline)  # under-shadow
-		var body := PackedVector2Array([Vector2(-46, -4), Vector2(-40, -16), Vector2(36, -16), Vector2(46, -6), Vector2(46, 4), Vector2(-46, 4)])
-		draw_colored_polygon(body, Color(0.95, 0.94, 0.9))
-		draw_polyline(body + PackedVector2Array([body[0]]), outline, 2.0)
-		var canopy := PackedVector2Array([Vector2(-26, -16), Vector2(-16, -28), Vector2(18, -28), Vector2(28, -16)])
-		draw_colored_polygon(canopy, Color(0.16, 0.2, 0.3))
-		draw_polyline(canopy, outline, 2.0)
-		draw_line(Vector2(-44, -6), Vector2(44, -6), Color(0.9, 0.72, 0.28), 2.0)  # gold trim
-		draw_line(Vector2(-40, -2), Vector2(40, -2), Color(0.55, 0.9, 1.0, 0.8), 1.0)  # light strip
-		for x in [-28.0, 28.0]:
-			draw_circle(Vector2(x, 4), 7.0, outline)
-			draw_circle(Vector2(x, 4), 3.0, Color(0.55, 0.9, 1.0))
+	const PICTURE := preload("res://assets/art/environment/world/arthur_car.png")
+	const LENGTH := 100.0  # world units
+
+	func _init() -> void:
+		texture = PICTURE
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		scale = Vector2.ONE * LENGTH / PICTURE.get_width()
+		offset = Vector2(0, -PICTURE.get_height() / 2.0 + 8.0 / scale.y)

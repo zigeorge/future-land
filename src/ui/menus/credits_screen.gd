@@ -8,10 +8,11 @@ extends Control
 signal closed
 
 const SPEED := 26.0  # pixels per second
-## The farm and village from the world-map picture (the splash picture has
-## a loading bar painted in).
-const MAP := preload("res://assets/art/map/world_map.png")
-const MAP_REGION := Rect2(40, 20, 820, 461)
+## The splash picture without its logo, and the logo on its own at the top
+## of the roll.
+const BACKDROP := preload("res://assets/branding/splash_no_logo.png")
+const LOGO := preload("res://assets/branding/logo.png")
+const LOGO_WIDTH := 200.0
 const GOLD := Color("ffd23f")
 
 ## "saved", "demolished", or "" (from the title screen: no closing line).
@@ -25,10 +26,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var picture := TextureRect.new()
-	var farm := AtlasTexture.new()
-	farm.atlas = MAP
-	farm.region = MAP_REGION
-	picture.texture = farm
+	picture.texture = BACKDROP
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -43,7 +42,14 @@ func _ready() -> void:
 	_roll.add_theme_constant_override("separation", 3)
 	add_child(_roll)
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/credits.json"))
-	_add(str(data.get("title", "Future Land")), 24, Color.WHITE)
+	var logo := TextureRect.new()
+	logo.texture = LOGO
+	logo.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.custom_minimum_size = Vector2(LOGO_WIDTH, LOGO_WIDTH * LOGO.get_height() / LOGO.get_width())
+	logo.tooltip_text = str(data.get("title", "Future Land"))
+	_roll.add_child(logo)
 	_gap(18)
 	for section: Dictionary in data.get("sections", []):
 		_add(str(section["heading"]), 12, GOLD)

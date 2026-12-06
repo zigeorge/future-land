@@ -11,6 +11,9 @@ const GOLD := Color("ffd23f")
 const GREEN := Color(0.55, 0.95, 0.55)
 const DIM := Color(0.62, 0.68, 0.74)
 const WIDTH := 320.0
+## The notice board's sign, with the heading written on it.
+const BOARD := preload("res://assets/branding/notice_board_header.png")
+const BOARD_WIDTH := 150.0
 
 var _back: Button
 
@@ -32,7 +35,7 @@ func _ready() -> void:
 	box.add_theme_constant_override("separation", 2)
 	panel.add_child(box)
 
-	box.add_child(_label("Village requests", 16, Color.WHITE, true))
+	box.add_child(_header("Village requests"))
 	box.add_child(_label("Today: %s (day %d)" % [TimeManager.get_date_text(), TimeManager.day_of_year], 8, DIM, true))
 
 	var active := Quests.with_status("active")
@@ -87,3 +90,24 @@ func _label(text: String, font_size: int, colour: Color, centred := false) -> La
 	if centred:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return label
+
+
+## The heading on a wooden board, like the notice board in the square.
+func _header(text: String) -> Control:
+	var board := TextureRect.new()
+	board.texture = BOARD
+	board.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	board.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	board.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	board.custom_minimum_size = Vector2(BOARD_WIDTH, BOARD_WIDTH * BOARD.get_height() / BOARD.get_width())
+	board.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var label := _label(text, 13, Color.WHITE, true)
+	label.custom_minimum_size = Vector2.ZERO
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_color_override("font_outline_color", Color(0.3, 0.13, 0.02))
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.offset_top = 6.0  # the planks sit a little below the leaves
+	board.add_child(label)
+	return board
