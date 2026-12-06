@@ -318,6 +318,26 @@ func _build() -> void:
 	_prop("banner_pole", Vector2(120 * T, 32 * T))
 	_prop("banner_pole", Vector2(135 * T, 32 * T))
 	_prop("hover_pad", Vector2(138 * T, 43 * T), "HoverPad")
+	# Alexander's saucer, parked on the pad; on weekdays he stands in front of
+	# it (data/npc_schedules.json).
+	var parked := Sprite2D.new()
+	parked.name = "ParkedSaucer"
+	parked.texture = SaucerArrival.SAUCER
+	parked.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	parked.scale = Vector2.ONE * SaucerArrival.SAUCER_WIDTH / SaucerArrival.SAUCER.get_width()
+	parked.offset = Vector2(0, -SaucerArrival.SAUCER.get_height() / 2.0)
+	parked.position = Vector2(138 * T, 43 * T - 2)
+	_add(entities, parked)
+	var official := _npc(old_farm, "Entities/NPC", Vector2(2180, 705), "AlexanderCampus")
+	official.set("dialogue_id", &"")
+	official.set("done_flag", &"")
+	official.set("repeat_dialogue_id", &"")
+	official.set("auto_talk", false)
+	official.set("appear_from_day", 2)
+	official.set("requires_flag", &"main_quest_started")
+	official.set("hidden_by_flag", &"")
+	official.set("greetings", PackedStringArray(["The deadline hasn't moved, I'm afraid.", "Good day. How is the farm coming along?", "The expansion plans keep my office busy."]))
+	official.scale = Vector2.ONE * SaucerArrival.BUILD
 	for angle in [45, 135, 225, 315]:
 		_prop("street_lamp", plaza + Vector2.from_angle(deg_to_rad(angle)) * 98)
 	for spot in [Vector2(-40, 14), Vector2(40, 14)]:

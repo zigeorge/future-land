@@ -63,6 +63,8 @@ var _target: Variant = null  # where a villager is walking (Vector2)
 var _rest := 0.0             # seconds left standing still
 var _stuck := 0.0
 var _walk_blocked := 0.0
+var _scheduled := false  # has a daily routine (data/npc_schedules.json)
+var _block_key := ""     # the routine's current place ("" = not out)
 ## Walking speed (cutscenes may hurry someone along).
 var walk_speed := WALK_SPEED
 var _bubble: Label
@@ -90,6 +92,14 @@ func _ready() -> void:
 	EventBus.dialogue_finished.connect(func(_id: StringName) -> void: _refresh_presence())
 	EventBus.avatar_changed.connect(func(_id: StringName) -> void: _try_auto_talk())
 	EventBus.game_loaded.connect(_refresh_presence)
+	_scheduled = NpcSchedule.has_schedule(name)
+	if _scheduled:
+		# Villagers with a daily routine (data/npc_schedules.json).
+		EventBus.time_ticked.connect(func(_d: int, _h: int, _m: int) -> void: _follow_schedule())
+		EventBus.day_started.connect(func(_d: int, _s: int, _y: int) -> void: _follow_schedule(true))
+		EventBus.weather_changed.connect(func(_k: int) -> void: _follow_schedule())
+		EventBus.game_loaded.connect(_follow_schedule.bind(true))
+		_follow_schedule.call_deferred(true)
 	_refresh_presence()
 	_try_auto_talk()
 
@@ -103,7 +113,59 @@ func should_be_present() -> bool:
 		return false
 	if requires_flag != &"" and not GameState.has_story_flag(requires_flag):
 		return false
+	if _scheduled and _block_key == "":
+		return false  # not their time to be out
 	return hidden_by_flag == &"" or not GameState.has_story_flag(hidden_by_flag)
+
+
+## Goes where the schedule says for this hour, weekday, season and weather.
+## Arriving, leaving and moving only happen out of the player's sight
+## (`anywhere`: a new day or a loaded game, when nobody is watching).
+func _follow_schedule(anywhere := false) -> void:
+	var block := NpcSchedule.block_for(name, TimeManager.get_hour(), TimeManager.get_weekday(), TimeManager.season, Weather.current)
+	var key: String = block.get("area_name", "")
+	if key == _block_key:
+		return
+	if not anywhere and _present and _on_screen(global_position):
+		return  # they leave once the player looks away
+	if key != "":
+		var area: Rect2 = block["area"]
+		var spot: Variant = area.get_center() if block["mode"] == "stand" else _spot_in(area, anywhere)
+		if spot == null or (not anywhere and _on_screen(spot)):
+			return  # try again when the place is out of sight
+		global_position = spot
+		wander_area = area
+		wanders = block["mode"] == "wander"
+		_target = null
+		_rest = randf_range(0.5, 3.0)
+	_block_key = key
+	_refresh_presence()
+
+
+## A random free point in `area` (not inside a fountain, tree or wall) that
+## the player can't see (any point if `anywhere`).
+func _spot_in(area: Rect2, anywhere: bool) -> Variant:
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(14, 8)
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.collision_mask = 1
+	var space := get_world_2d().direct_space_state
+	for i in 20:
+		var point := Vector2(randf_range(area.position.x, area.end.x), randf_range(area.position.y, area.end.y))
+		query.transform = Transform2D(0.0, point)
+		if (anywhere or not _on_screen(point)) and space.intersect_shape(query, 1).is_empty():
+			return point
+	return null
+
+
+func _on_screen(point: Vector2) -> bool:
+	var view := get_viewport()
+	if view == null:
+		return false
+	var to_world := view.get_canvas_transform().affine_inverse()
+	var rect := Rect2(to_world * Vector2.ZERO, Vector2.ZERO).expand(to_world * view.get_visible_rect().size)
+	return rect.grow(48.0).has_point(point)
 
 
 func get_current_dialogue() -> StringName:

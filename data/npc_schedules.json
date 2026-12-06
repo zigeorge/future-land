@@ -1,0 +1,291 @@
+{
+ "about": "Where and when the villagers are out (the user's design, 5 December). For each NPC node in world.tscn, a list of blocks: from/to (hours, 'to' not included), days ('all', 'weekdays' = days 1-5 of each 7-day week, 'weekends'), optional seasons (0 spring, 1 summer, 2 autumn, 3 winter), optional not_weather (clear, rain, wind, leaves, snow), area (from 'areas', world units) and mode ('wander' or 'stand'). Outside its blocks an NPC isn't out. NPCs only appear, leave or move while off screen.",
+ "areas": {
+  "village_centre": [
+   1136,
+   520,
+   250,
+   176
+  ],
+  "village_houses": [
+   960,
+   868,
+   600,
+   28
+  ],
+  "campus": [
+   1936,
+   600,
+   210,
+   72
+  ],
+  "woods": [
+   640,
+   150,
+   640,
+   90
+  ],
+  "beach": [
+   300,
+   1100,
+   820,
+   140
+  ],
+  "beach_play": [
+   820,
+   1120,
+   180,
+   80
+  ],
+  "river_bank": [
+   1530,
+   280,
+   70,
+   220
+  ],
+  "bank_front": [
+   1432,
+   660,
+   16,
+   8
+  ],
+  "saucer_front": [
+   2170,
+   700,
+   20,
+   10
+  ]
+ },
+ "schedules": {
+  "VillagerBaker": [
+   {
+    "from": 9,
+    "to": 15,
+    "area": "village_centre",
+    "mode": "wander"
+   }
+  ],
+  "VillagerMechanic": [
+   {
+    "from": 13,
+    "to": 17,
+    "area": "village_centre",
+    "mode": "wander"
+   },
+   {
+    "from": 17,
+    "to": 21,
+    "area": "campus",
+    "mode": "wander"
+   }
+  ],
+  "VillagerGranny": [
+   {
+    "from": 7,
+    "to": 10,
+    "area": "woods",
+    "mode": "wander"
+   },
+   {
+    "from": 10,
+    "to": 14,
+    "area": "village_centre",
+    "mode": "wander"
+   },
+   {
+    "from": 14,
+    "to": 17,
+    "area": "beach",
+    "mode": "wander"
+   },
+   {
+    "from": 17,
+    "to": 19,
+    "area": "village_houses",
+    "mode": "wander"
+   }
+  ],
+  "VillagerTeacher": [
+   {
+    "from": 9,
+    "to": 15,
+    "days": "weekdays",
+    "area": "village_centre",
+    "mode": "wander"
+   }
+  ],
+  "Banker": [
+   {
+    "from": 9,
+    "to": 15,
+    "days": "weekdays",
+    "area": "bank_front",
+    "mode": "stand"
+   }
+  ],
+  "AlexanderCampus": [
+   {
+    "from": 9,
+    "to": 15,
+    "days": "weekdays",
+    "area": "saucer_front",
+    "mode": "stand"
+   }
+  ],
+  "VillagerGirlPigtail": [
+   {
+    "from": 7,
+    "to": 11,
+    "area": "woods",
+    "mode": "wander",
+    "not_weather": [
+     "rain",
+     "snow"
+    ]
+   },
+   {
+    "from": 15,
+    "to": 18,
+    "seasons": [
+     0,
+     1,
+     2
+    ],
+    "area": "beach_play",
+    "mode": "wander",
+    "not_weather": [
+     "rain",
+     "snow"
+    ]
+   }
+  ],
+  "VillagerLittleBoy": [
+   {
+    "from": 7,
+    "to": 11,
+    "area": "village_centre",
+    "mode": "wander",
+    "not_weather": [
+     "rain",
+     "snow"
+    ]
+   },
+   {
+    "from": 15,
+    "to": 18,
+    "seasons": [
+     0,
+     1,
+     2
+    ],
+    "area": "beach_play",
+    "mode": "wander",
+    "not_weather": [
+     "rain",
+     "snow"
+    ]
+   }
+  ],
+  "VillagerBoyBackpack": [
+   {
+    "from": 7,
+    "to": 11,
+    "area": "woods",
+    "mode": "wander",
+    "not_weather": [
+     "rain",
+     "snow"
+    ]
+   },
+   {
+    "from": 15,
+    "to": 18,
+    "seasons": [
+     0,
+     1,
+     2
+    ],
+    "area": "beach_play",
+    "mode": "wander",
+    "not_weather": [
+     "rain",
+     "snow"
+    ]
+   }
+  ],
+  "VillagerGardener": [
+   {
+    "from": 7,
+    "to": 12,
+    "seasons": [
+     0,
+     1,
+     2
+    ],
+    "area": "village_centre",
+    "mode": "wander",
+    "not_weather": [
+     "rain",
+     "snow"
+    ]
+   },
+   {
+    "from": 13,
+    "to": 17,
+    "seasons": [
+     0,
+     1,
+     2
+    ],
+    "area": "campus",
+    "mode": "wander",
+    "not_weather": [
+     "rain",
+     "snow"
+    ]
+   }
+  ],
+  "VillagerBotanist": [
+   {
+    "from": 8,
+    "to": 12,
+    "days": "weekdays",
+    "area": "woods",
+    "mode": "wander",
+    "not_weather": [
+     "snow"
+    ]
+   },
+   {
+    "from": 12,
+    "to": 16,
+    "days": "weekdays",
+    "area": "river_bank",
+    "mode": "wander",
+    "not_weather": [
+     "snow"
+    ]
+   },
+   {
+    "from": 16,
+    "to": 18,
+    "days": "weekdays",
+    "area": "village_centre",
+    "mode": "wander",
+    "not_weather": [
+     "snow"
+    ]
+   },
+   {
+    "from": 9,
+    "to": 15,
+    "days": "weekends",
+    "area": "woods",
+    "mode": "wander",
+    "not_weather": [
+     "snow"
+    ]
+   }
+  ]
+ }
+}

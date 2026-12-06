@@ -71,6 +71,18 @@ func get_day_number() -> int:
 	return (year - 1) * DAYS_PER_YEAR + day_of_year
 
 
+const WEEKDAY_NAMES: Array[String] = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+## 0 = Monday ... 6 = Sunday; the game starts on a Monday.
+func get_weekday() -> int:
+	return (get_day_number() - 1) % 7
+
+
+func is_weekend() -> bool:
+	return get_weekday() >= 5
+
+
 func get_season_name() -> String:
 	return SEASON_NAMES[season]
 
