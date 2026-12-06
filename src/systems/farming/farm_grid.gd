@@ -25,6 +25,7 @@ const SPARKLE_SIZE := 3.5
 const SPARKLE_OUTLINE := Color(0.25, 0.12, 0.0, 0.8)
 const PULSE_SECONDS := 1.2
 const CURSOR_COLOR := Color(1, 1, 1, 0.6)
+const CURSOR_IDLE_COLOR := Color(1, 1, 1, 0.22)
 
 ## Cells where farming is allowed, relative to this node's position.
 @export var area := Rect2i(0, 0, 16, 10)
@@ -75,6 +76,7 @@ var _debris_body := StaticBody2D.new()
 var _debris_shapes: Dictionary = {}  # Vector2i -> CollisionShape2D
 
 var _cursor_cell := Vector2i.MAX
+var _cursor_useful := true
 var _has_ripe_crop := false
 var _target_cell := Vector2i.MAX
 ## With a drone selected: the area it would work, and the drone (see Drones).
@@ -130,11 +132,14 @@ func _process(delta: float) -> void:
 	if target == _target_cell:
 		return
 	_target_cell = target
-	# Only highlight cells where the hoe (or seeds, water) would do something.
+	# The faced tile is always marked on the field; faintly where the hoe (or
+	# seeds, water) would do nothing.
 	var farm := GameState.farm
-	var cell := target if farm.is_tilled(target) or farm.has_sprinkler(target) or farm.debris.has(target) or can_till(target) else Vector2i.MAX
-	if cell != _cursor_cell:
+	var cell := target if area.has_point(target) else Vector2i.MAX
+	var useful := farm.is_tilled(target) or farm.has_sprinkler(target) or farm.debris.has(target) or can_till(target)
+	if cell != _cursor_cell or useful != _cursor_useful:
 		_cursor_cell = cell
+		_cursor_useful = useful
 		queue_redraw()
 
 
@@ -473,7 +478,7 @@ func _draw() -> void:
 	if _drone_kind != &"":
 		_draw_drone_area()
 	elif _cursor_cell != Vector2i.MAX:
-		draw_rect(Rect2(_cursor_cell * CELL_SIZE, Vector2.ONE * CELL_SIZE), CURSOR_COLOR, false, 1.0)
+		draw_rect(Rect2(_cursor_cell * CELL_SIZE, Vector2.ONE * CELL_SIZE), CURSOR_COLOR if _cursor_useful else CURSOR_IDLE_COLOR, false, 1.0)
 
 
 ## The drone's area: a frame in its colour, and a dot on each tile it has work on.

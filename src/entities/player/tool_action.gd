@@ -76,6 +76,10 @@ func play(item: ItemData, facing: Vector2, target: Vector2) -> void:
 	_target = target
 	_motion = motion_for(item)
 	z_index = 1
+	# Facing away, the tile worked on is behind the character.
+	show_behind_parent = facing == Vector2.UP
+	if facing == Vector2.UP:
+		z_index = 0
 	_sprite = Sprite2D.new()
 	_sprite.texture = item.icon
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS

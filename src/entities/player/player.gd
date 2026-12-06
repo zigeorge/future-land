@@ -46,6 +46,8 @@ const GIVE_UP_AFTER := 3.0
 ## Elsewhere walking is free.
 const ALIGN_SPEED := 50.0
 const TAP_SECONDS := 0.2
+## Stop lining up after this long (something is in the way).
+const SETTLE_GIVE_UP := 0.8
 ## How far outside the farm's tiles the lining up still applies.
 const FARM_MARGIN := 1
 var _held := 0.0
@@ -144,7 +146,7 @@ func _line_up_on_farm(keys: Vector2, delta: float) -> bool:
 		return false
 	var to: Vector2 = _settle - global_position
 	_settle_time += delta
-	if to.length() < 0.6 or _settle_time > 0.4 or DialogueManager.is_active() or _fishing or _using_tool:
+	if to.length() < 0.6 or _settle_time > SETTLE_GIVE_UP or DialogueManager.is_active() or _fishing or _using_tool:
 		if to.length() < 0.6:
 			global_position = _settle
 		_settle = null
@@ -239,8 +241,16 @@ func set_camera_limits(bounds: Rect2i) -> void:
 	camera.limit_bottom = bounds.end.y
 
 
-## World position of the tile in front of the player (what tools act on).
+## World position of the tile in front of the player (what tools act on). On
+## and around the farm it's the middle of the tile next to the one the
+## player's feet are on, so it's always the very next tile, even while the
+## player is still lining up (GitHub #33).
 func get_target_position() -> Vector2:
+	var farm := _get_farm_grid()
+	if farm:
+		var cell := farm.world_to_cell(global_position)
+		if farm.area.grow(FARM_MARGIN).has_point(cell):
+			return farm.cell_center(cell + Vector2i(facing))
 	return global_position + facing * FarmGrid.CELL_SIZE
 
 
