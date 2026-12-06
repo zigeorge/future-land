@@ -21,7 +21,7 @@ config/icon="res://assets/branding/icon.png"
 
 [audio]
 
-buses/default_bus_layout="res://assets/audio/default_bus_layout.tres"
+buses/default_bus_layout="uid://6uqr5guq0xgn"
 
 [autoload]
 
