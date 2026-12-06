@@ -1,4 +1,4 @@
 {
-  "about": "The web app address of the Google Sheet behind the online leaderboard (tools/leaderboard_sheet.gs). Empty = the leaderboard screen says it isn't set up yet.",
-  "url": ""
+  "about": "The web app address of the Google Sheet behind the online leaderboard, feedback and online saves (tools/leaderboard_sheet.gs). Empty = those screens say they aren't set up yet.",
+  "url": "https://script.google.com/macros/s/AKfycbyx2ilTQTmelf_PLYYm2gW89JAHenHSl9q9GBo27kRsYynhJTKK-YyOOe_J1nfLInc/exec"
 }

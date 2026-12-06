@@ -90,6 +90,7 @@ func _show_title() -> void:
 	_menu = _open_menu("Future Land", true)
 	_menu.add_option(&"continue", "Continue", SaveManager.has_save())
 	_menu.add_option(&"new", "New Game")
+	_menu.add_option(&"online_load", "Load Online")
 	_menu.add_option(&"settings", "Settings")
 	_menu.add_option(&"leaderboard", "Leaderboard")
 	_menu.add_option(&"feedback", "Send Feedback")
@@ -105,12 +106,15 @@ func _show_title() -> void:
 		&"new":
 			_close_menu()
 			_new_game()
+		&"online_load":
+			_load_online()
 
 
 func _show_pause_menu() -> void:
 	_menu = _open_menu("Paused", false)
 	_menu.add_option(&"resume", "Resume")
 	_menu.add_option(&"save", "Save Game")
+	_menu.add_option(&"online_save", "Save Online")
 	_menu.add_option(&"load", "Load Game", SaveManager.has_save())
 	_menu.add_option(&"profile", "Profile")
 	_menu.add_option(&"quests", "Quests")
@@ -134,6 +138,20 @@ func _show_pause_menu() -> void:
 			_show_title()
 		&"exit":
 			_confirm_exit()
+
+
+## Load Online from the title screen: download a farm, then play it.
+func _load_online() -> void:
+	var screen := OnlineSaveMenu.new()
+	screen.loading = true
+	_menu.hide()
+	$UI.add_child(screen)
+	await screen.closed
+	if screen.loaded:
+		_close_menu()
+		_load()
+	else:
+		_show_title()
 
 
 ## Exit from a game in progress: offer to save first.
@@ -165,9 +183,11 @@ func _choose() -> StringName:
 	while true:
 		_menu.focus_first()
 		var id: StringName = await _menu.chosen
-		if id not in [&"settings", &"leaderboard", &"feedback", &"profile", &"quests", &"credits"]:
+		var screens := {&"settings": SettingsMenu, &"leaderboard": LeaderboardMenu, &"feedback": FeedbackMenu,
+			&"profile": ProfileMenu, &"quests": QuestJournal, &"credits": CreditsScreen, &"online_save": OnlineSaveMenu}
+		if id not in screens:
 			return id
-		var screen: Control = {&"settings": SettingsMenu, &"leaderboard": LeaderboardMenu, &"feedback": FeedbackMenu, &"profile": ProfileMenu, &"quests": QuestJournal, &"credits": CreditsScreen}[id].new()
+		var screen: Control = screens[id].new()
 		_menu.hide()
 		$UI.add_child(screen)
 		await Signal(screen, &"closed")

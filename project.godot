@@ -33,6 +33,7 @@ AudioManager="*res://src/autoload/audio_manager.gd"
 Settings="*res://src/autoload/settings.gd"
 SaveManager="*res://src/autoload/save_manager.gd"
 Leaderboard="*res://src/autoload/leaderboard.gd"
+OnlineSaves="*res://src/autoload/online_saves.gd"
 
 [display]
 

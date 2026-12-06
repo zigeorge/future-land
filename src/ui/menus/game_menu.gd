@@ -38,8 +38,8 @@ func _ready() -> void:
 		title_label.hide()
 		panel.offset_left = 172.0
 		panel.offset_right = 302.0
-		panel.offset_top = -14.0
-		panel.offset_bottom = -14.0
+		panel.offset_top = -40.0
+		panel.offset_bottom = -40.0
 		panel.grow_vertical = Control.GROW_DIRECTION_END
 
 

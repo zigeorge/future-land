@@ -44,6 +44,7 @@ func save_game() -> bool:
 		push_error("Could not save game: %s" % error_string(FileAccess.get_open_error()))
 		return false
 	file.store_string(JSON.stringify(data, "\t"))
+	file.close()  # before game_saved: listeners (OnlineSaves) read the file
 	EventBus.game_saved.emit()
 	return true
 

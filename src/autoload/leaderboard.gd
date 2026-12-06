@@ -50,6 +50,16 @@ func is_set_up() -> bool:
 	return _url != ""
 
 
+## The Google script's address (also used by OnlineSaves).
+func server_url() -> String:
+	return _url
+
+
+## False in test builds, so test runs don't write to the real sheet.
+func can_post() -> bool:
+	return _can_post
+
+
 ## Sends the waiting score, if any. Called after each save, on quitting to the
 ## title screen, and at startup; a failed send just waits for the next call.
 func send_pending() -> void:
