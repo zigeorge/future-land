@@ -451,16 +451,15 @@ func _show_tool_action(item: ItemData, farm: FarmGrid, cell: Vector2i) -> ToolAc
 
 func _cast(rod: ItemData) -> void:
 	var level := get_tree().current_scene.get("_level") as Node
-	# Cast two tiles out if that's water, else one. The bobber floats 2 px
-	# above the target, so that's the point that has to be water.
+	# The line lands in open water ahead: past the pier's boards, posts and
+	# rope, never on the ground. The bobber floats 2 px above the target.
 	var bobber := Vector2(0, -2)
-	var target := global_position + facing * FarmGrid.CELL_SIZE * 2.0
-	if not Fishing.is_water(level, target + bobber):
-		target = get_target_position()
-	if not Fishing.is_water(level, target + bobber):
+	var found: Variant = Fishing.cast_target(level, global_position + bobber, facing)
+	if found == null:
 		EventBus.notification_requested.emit("Face the water to fish")
 		AudioManager.play_ui(&"error")
 		return
+	var target: Vector2 = found - bobber
 	if not GameState.spend_energy(rod.energy_cost):
 		EventBus.notification_requested.emit("Too tired...")
 		return

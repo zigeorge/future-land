@@ -15,6 +15,13 @@ const BITE_CHANCE := 0.8
 const ITEMS_DIR := "res://data/items/"
 
 static var _fish: Array[ItemData] = []
+## Pictures of piers and decks, to tell their posts and boards from the water.
+static var _cover_images: Dictionary = {}
+## Where a cast can land: from this far out (world units) to MAX.
+const CAST_MIN := 20.0
+const CAST_MAX := 56.0
+## How far past the edge of the water the bobber lands.
+const CAST_PAST_EDGE := 6.0
 
 
 static func is_water(level: Node, world_position: Vector2) -> bool:
@@ -34,6 +41,61 @@ static func is_water(level: Node, world_position: Vector2) -> bool:
 		var top := ground.map_to_local(cell).y - ground.tile_set.tile_size.y / 2.0
 		return (local.y - top) / ground.tile_set.tile_size.y >= SHORE_WATER_FROM
 	return source in WATER_SOURCES
+
+
+## Water that nothing is built over: not under or behind the pier's or the
+## deck's boards, posts or ropes (they stand on water tiles).
+static func is_open_water(level: Node, world_position: Vector2) -> bool:
+	return is_water(level, world_position) and not _covered(level, world_position)
+
+
+## Where a line cast from `from` towards `facing` lands: just past where the
+## open water starts, or null if there's none within reach.
+static func cast_target(level: Node, from: Vector2, facing: Vector2) -> Variant:
+	var distance := CAST_MIN
+	while distance <= CAST_MAX:
+		var point := from + facing * distance
+		if is_open_water(level, point):
+			var further := point + facing * CAST_PAST_EDGE
+			return further if is_open_water(level, further) else point
+		distance += 2.0
+	return null
+
+
+## Whether a pier or deck (a Prop under the level's GroundDetails) is drawn
+## at `world_position`.
+static func _covered(level: Node, world_position: Vector2) -> bool:
+	var details := level.get_node_or_null("GroundDetails") if level else null
+	if details == null:
+		return false
+	for prop in details.get_children():
+		var sprite := prop.get_node_or_null("Sprite2D") as Sprite2D
+		if sprite == null or sprite.texture == null or not sprite.is_visible_in_tree():
+			continue
+		var at := sprite.to_local(world_position) - sprite.offset
+		var size := sprite.texture.get_size()
+		if sprite.centered:
+			at += size / 2.0
+		if at.x < 0 or at.y < 0 or at.x >= size.x or at.y >= size.y:
+			continue
+		# Covered if the pier is drawn there or above it on screen: the water
+		# between the legs under its end is under the pier too.
+		var image := _cover_image(sprite.texture)
+		if image:
+			for y in range(int(at.y), -1, -4):
+				if image.get_pixel(int(at.x), y).a > 0.5:
+					return true
+	return false
+
+
+static func _cover_image(texture: Texture2D) -> Image:
+	var key := texture.resource_path
+	if not _cover_images.has(key):
+		var image := texture.get_image()
+		if image and image.is_compressed():
+			image.decompress()
+		_cover_images[key] = image
+	return _cover_images[key]
 
 
 ## Fish that can bite now with a tool of `tool_level`.
