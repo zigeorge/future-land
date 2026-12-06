@@ -51,6 +51,30 @@ func test_official_offers_six_questions() -> void:
 	assert_eq(graph.get_choices("GOV_006").size(), 6)
 
 
+## Picking the last question every time still ends the talk (item 16): an
+## answered question is left out when the menu comes back.
+func test_official_questions_end_when_always_picking_the_last() -> void:
+	var flags: Dictionary = GameState.story_flags.duplicate()
+	var counts: Array[int] = []
+	var on_choices := func(texts: Array[String]) -> void: counts.append(texts.size())
+	EventBus.dialogue_choices_shown.connect(on_choices)
+	DialogueManager.start(&"land_requisition_notice")
+	var steps := 0
+	while DialogueManager.is_active() and steps < 200:
+		steps += 1
+		if DialogueManager.is_choosing():
+			DialogueManager.choose(counts[-1] - 1)
+		else:
+			DialogueManager.advance()
+	EventBus.dialogue_choices_shown.disconnect(on_choices)
+	var ended := not DialogueManager.is_active()
+	if not ended:
+		DialogueManager._finish()
+	GameState.story_flags = flags
+	assert_true(ended, "the conversation ends (%d steps)" % steps)
+	assert_eq(counts, [6, 5, 4, 3, 2, 1], "each answered question leaves the menu")
+
+
 func test_merchant_greeting_opens_the_shop() -> void:
 	var graph := DialogueGraph.load_file(DIALOGUE_DIR + "repeatable_shop_greeting_merchant.json")
 	var opens := graph.nodes.values().any(func(node: Dictionary) -> bool: return node.get("open_shop", "") == "merchant")

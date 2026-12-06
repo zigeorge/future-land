@@ -21,6 +21,10 @@ var _ending_after := ""
 var _graph: DialogueGraph
 var _node_id := ""
 var _current_id: StringName = &""
+## Choices already taken in this conversation: node id -> [their "next"].
+## A question menu that comes back after an answer leaves out what was
+## already asked, so it ends (Alexander's notice looped forever).
+var _picked: Dictionary = {}
 
 
 func is_active() -> bool:
@@ -42,6 +46,7 @@ func start(dialogue_id: StringName, at := "") -> void:
 		return
 	_graph = graph
 	_current_id = dialogue_id
+	_picked.clear()
 	EventBus.dialogue_started.emit(dialogue_id)
 	_show(at if at != "" else graph.start)
 
@@ -55,9 +60,22 @@ func advance() -> void:
 func choose(index: int) -> void:
 	if not is_choosing():
 		return
-	var choices := _graph.get_choices(_node_id)
+	var choices := _open_choices(_node_id)
 	if index >= 0 and index < choices.size():
-		_show(str(choices[index].get("next", DialogueGraph.END)))
+		var next := str(choices[index].get("next", DialogueGraph.END))
+		if not _picked.has(_node_id):
+			_picked[_node_id] = []
+		(_picked[_node_id] as Array).append(next)
+		_show(next)
+
+
+## The node's choices, less those already taken in this conversation (all of
+## them again if every one was).
+func _open_choices(node_id: String) -> Array:
+	var all := _graph.get_choices(node_id)
+	var taken: Array = _picked.get(node_id, [])
+	var open := all.filter(func(choice: Dictionary) -> bool: return str(choice.get("next", DialogueGraph.END)) not in taken)
+	return open if not open.is_empty() else all
 
 
 func _show(node_id: String) -> void:
@@ -76,7 +94,7 @@ func _show(node_id: String) -> void:
 	current_speaker_role = "" if current_speaker_is_player else speaker
 	var shown_name := _player_name() if current_speaker_is_player else Registry.get_npc_name(speaker)
 	EventBus.dialogue_line_shown.emit(shown_name, _fill(str(node.get("text", ""))))
-	var choices := _graph.get_choices(node_id)
+	var choices := _open_choices(node_id)
 	if not choices.is_empty():
 		var texts: Array[String] = []
 		for choice: Dictionary in choices:
@@ -127,6 +145,7 @@ func _finish() -> void:
 	_current_id = &""
 	_graph = null
 	_node_id = ""
+	_picked.clear()
 	EventBus.dialogue_finished.emit(finished_id)
 	if _shop_after != &"":
 		var shop := _shop_after

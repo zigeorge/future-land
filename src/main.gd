@@ -41,7 +41,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") and _can_pause():
+	if event.is_action_pressed("pause") and _can_open_pause_menu():
 		_show_pause_menu()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("toggle_map") and _can_pause():
@@ -255,6 +255,11 @@ func _close_menu() -> void:
 		_menu.queue_free()
 	_menu = null
 	get_tree().paused = false
+
+
+## Esc works during conversations and cutscenes too (they wait while paused).
+func _can_open_pause_menu() -> bool:
+	return _menu == null and not get_tree().paused and not _transitioning
 
 
 func _can_pause() -> bool:
