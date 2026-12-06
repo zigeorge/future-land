@@ -1,0 +1,72 @@
+{
+ "about": "The credits that roll after the year-end ending and from the title screen (CreditsScreen). Each section has a heading and lines; 'saved' and 'demolished' are the last line for each ending.",
+ "title": "Future Land",
+ "sections": [
+  {
+   "heading": "Group 2",
+   "lines": [
+    "Zheng Pang - Requirements and Story Lead",
+    "Nir Haramati - Aesthetic Manager: art, seasons, interface, sound",
+    "Hongzhi Yu (Tom) - QA and Testing Lead",
+    "Zahidul Islam (George) - Lead Programmer"
+   ]
+  },
+  {
+   "heading": "Course",
+   "lines": [
+    "CPSC-5207EL-04 Advanced Game Design",
+    "Laurentian University, Fall 2026",
+    "Instructor: Dr. Ratvinder Grewal"
+   ]
+  },
+  {
+   "heading": "Built with",
+   "lines": [
+    "Godot 4.7.2 and GDScript, exported for the web (WebGL 2)",
+    "GitHub and GitHub Pages",
+    "Python tools for the art and the audio",
+    "An automated test bot that plays the game",
+    "Google Apps Script and Sheets for the leaderboard"
+   ]
+  },
+  {
+   "heading": "Art",
+   "lines": [
+    "Made with ChatGPT image generation",
+    "Directed and edited by the team"
+   ]
+  },
+  {
+   "heading": "Music",
+   "lines": [
+    "Antonio Vivaldi - The Four Seasons",
+    "performed by John Harrison with the",
+    "Wichita State University Chamber Players (Musopen, CC BY-SA 3.0)",
+    "\"Spring On The Horizon\" - HoliznaCC0 (CC0)"
+   ]
+  },
+  {
+   "heading": "Sound effects",
+   "lines": [
+    "Cozy Farm Free Sampler (CC0)",
+    "Pixabay: freesound_community, yodguard, lordsonny, magiaz",
+    "Tool recordings by Nir Haramati"
+   ]
+  },
+  {
+   "heading": "Font",
+   "lines": [
+    "Pixelify Sans and Silkscreen (SIL Open Font License)"
+   ]
+  },
+  {
+   "heading": "Thanks",
+   "lines": [
+    "Our playtesters and classmates",
+    "and Dr. Grewal"
+   ]
+  }
+ ],
+ "saved": "Thank you for saving Future Land.",
+ "demolished": "The farm is gone. Maybe next year, things will be different."
+}

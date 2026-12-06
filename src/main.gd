@@ -90,6 +90,7 @@ func _show_title() -> void:
 	_menu.add_option(&"settings", "Settings")
 	_menu.add_option(&"leaderboard", "Leaderboard")
 	_menu.add_option(&"feedback", "Send Feedback")
+	_menu.add_option(&"credits", "Credits")
 	if can_exit():
 		_menu.add_option(&"exit", "Exit Game")
 	match await _choose():
@@ -160,12 +161,14 @@ func _choose() -> StringName:
 	while true:
 		_menu.focus_first()
 		var id: StringName = await _menu.chosen
-		if id not in [&"settings", &"leaderboard", &"feedback", &"profile"]:
+		if id not in [&"settings", &"leaderboard", &"feedback", &"profile", &"credits"]:
 			return id
-		var screen: Control = {&"settings": SettingsMenu, &"leaderboard": LeaderboardMenu, &"feedback": FeedbackMenu, &"profile": ProfileMenu}[id].new()
+		var screen: Control = {&"settings": SettingsMenu, &"leaderboard": LeaderboardMenu, &"feedback": FeedbackMenu, &"profile": ProfileMenu, &"credits": CreditsScreen}[id].new()
 		_menu.hide()
 		$UI.add_child(screen)
 		await Signal(screen, &"closed")
+		if id == &"credits":
+			AudioManager.play_title()
 		_menu.show()
 	return &""
 
@@ -283,6 +286,11 @@ func _show_ending(kind: String) -> void:
 	_close_menu()
 	fade.modulate.a = 0.0
 	fade.color = Color.BLACK
+	# The credits roll first (Esc skips them).
+	var credits := CreditsScreen.new()
+	credits.ending = "saved" if saved else "demolished"
+	$UI.add_child(credits)
+	await credits.closed
 	_menu = _open_menu("The Farm Endures" if saved else "The Farm Is Demolished", false,
 		"You raised the money and bought back your land. A year ago this was just a place to live; now it's home." if saved
 		else "You couldn't raise %s g in time. The city cleared the land, and your family's farm is gone. You'll have to start over from the first day." % GameState.format_money(GameState.buyback_price()))
@@ -299,6 +307,7 @@ func _show_ending(kind: String) -> void:
 		SaveManager.save_game()
 	if choice == &"continue":
 		_close_menu()
+		AudioManager.play_season()
 	elif choice == &"start_over":
 		_close_menu()
 		_new_game()
