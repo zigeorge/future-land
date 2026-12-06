@@ -19,6 +19,7 @@ const WALK_SPEED := 35.0
 const BUBBLE_SECONDS := 3.0
 ## Names show when the player is this close (world units, 16 per tile).
 const NAME_DISTANCE := 96.0
+const WALK_GIVE_UP := 3.0  # a blocked cutscene walk stops after this long
 ## auto_talk waits until the player is this close (the world is one big map).
 const AUTO_TALK_DISTANCE := 200.0
 
@@ -62,6 +63,7 @@ var _present := true
 var _target: Variant = null  # where a villager is walking (Vector2)
 var _rest := 0.0             # seconds left standing still
 var _stuck := 0.0
+var _walk_blocked := 0.0
 var _bubble: Label
 var _auto_talk_waiting := false
 var _walk_target: Variant = null  # Vector2 while a cutscene walks this NPC
@@ -122,20 +124,30 @@ func _physics_process(delta: float) -> void:
 	var move := Vector2.ZERO
 	if _walk_target != null:
 		var to: Vector2 = _walk_target - global_position
-		if to.length() < 1.5:
+		if to.length() < 1.5 or _walk_blocked > WALK_GIVE_UP:
+			# There, or blocked for good: stop so a waiting cutscene carries on.
 			_walk_target = null
+			_walk_blocked = 0.0
 			arrived.emit()
 		else:
 			move = to.normalized()
 	elif wanders and not DialogueManager.is_active():
 		move = _wander(delta)
+	if move == Vector2.ZERO:
+		# Standing still: no move_and_slide, whose overlap recovery would let
+		# the player shove a standing person along.
+		velocity = Vector2.ZERO
+		_animate(false)
+		return
 	velocity = move * WALK_SPEED
 	move_and_slide()
-	if move != Vector2.ZERO:
-		facing = Player._to_cardinal(move)
-		if get_real_velocity().length() < WALK_SPEED * 0.3:
-			_stuck += delta
-	_animate(move != Vector2.ZERO)
+	facing = Player._to_cardinal(move)
+	var moving := get_real_velocity().length() >= WALK_SPEED * 0.3
+	if not moving:
+		_stuck += delta
+		if _walk_target != null:
+			_walk_blocked += delta
+	_animate(moving)
 
 
 ## Which way to walk now (zero = standing).
@@ -171,6 +183,7 @@ func play_walk(direction: Vector2) -> void:
 ## Cutscenes: walk to `point`, then emit `arrived`.
 func walk_to_point(point: Vector2) -> void:
 	_walk_target = point
+	_walk_blocked = 0.0
 
 
 func _on_interacted(player: Node) -> void:

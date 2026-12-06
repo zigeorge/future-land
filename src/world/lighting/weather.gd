@@ -56,6 +56,7 @@ var _debug := false
 var _rain_ground: Node2D
 var _splash_timer := 0.0
 var _retry := 0.0
+var _day_shown := -1  # the game day whose weather is showing
 var _puddle_art: Array[Texture2D] = []
 var _ripple_art: Array[Texture2D] = []
 var _splash_art: Array[Texture2D] = []
@@ -83,6 +84,10 @@ func _ready() -> void:
 		_splash_art.append(load(RAIN_ART + "rain_splash_%d.png" % i))
 	EventBus.day_started.connect(func(_d: int, _s: int, _y: int) -> void: _start_day(true))
 	EventBus.game_loaded.connect(func() -> void: _start_day(false))
+	# A new game rewinds the date with only a clock tick (no day_started): follow it.
+	EventBus.time_ticked.connect(func(_d: int, _h: int, _m: int) -> void:
+		if _day_shown != TimeManager.get_day_number():
+			_start_day(false))
 	_start_day(false)
 
 
@@ -93,6 +98,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _start_day(morning: bool) -> void:
+	_day_shown = TimeManager.get_day_number()
 	_set_kind(kind_for(TimeManager.day_of_year, TimeManager.year, TimeManager.season))
 	if morning and kind != Kind.CLEAR:
 		if kind == Kind.RAIN:

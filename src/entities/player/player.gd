@@ -22,6 +22,15 @@ var facing := Vector2.DOWN
 ## A cutscene moves the player: the keys do nothing (see walk_to_point).
 var scripted := false
 var _walk_target: Variant = null  # Vector2 while a cutscene walks the player
+## A blocked cutscene walk first steps sideways, then gives up (so the
+## cutscene always goes on and the keys come back).
+var _blocked := 0.0
+var _sidestep := 0.0
+var _sidestep_side := 1.0
+var _stalled := 0.0
+var _best_distance := INF
+const SIDESTEP_AFTER := 0.35
+const GIVE_UP_AFTER := 3.0
 
 var _avatar: AvatarData
 var _accessories: Accessories
@@ -44,7 +53,7 @@ func _ready() -> void:
 	_on_avatar_changed(GameState.avatar_id)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var direction := Vector2.ZERO
 	if scripted:
 		direction = _scripted_direction()
@@ -55,7 +64,11 @@ func _physics_process(_delta: float) -> void:
 	if direction != Vector2.ZERO:
 		facing = _to_cardinal(direction)
 		interact_area.position = facing * INTERACT_REACH
-	_update_animation(direction != Vector2.ZERO)
+	# Walking into a wall or a person: stand facing it instead of walking on the spot.
+	var moving := direction != Vector2.ZERO and get_real_velocity().length() > speed * 0.2
+	if scripted and _walk_target != null:
+		_track_blocked(moving, delta)
+	_update_animation(moving)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -77,6 +90,33 @@ func _unhandled_input(event: InputEvent) -> void:
 ## first so the keys don't interfere.
 func walk_to_point(point: Vector2) -> void:
 	_walk_target = point
+	_blocked = 0.0
+	_sidestep = 0.0
+	_stalled = 0.0
+	_best_distance = INF
+
+
+func _track_blocked(moving: bool, delta: float) -> void:
+	# Give up when the walk stops getting closer (stepping aside back and
+	# forth doesn't count as progress).
+	var distance := global_position.distance_to(_walk_target)
+	if distance < _best_distance - 1.0:
+		_best_distance = distance
+		_stalled = 0.0
+	else:
+		_stalled += delta
+	if _stalled >= GIVE_UP_AFTER:
+		# Can't get there: stop here, so whoever waits for `arrived` carries on.
+		_walk_target = null
+		_blocked = 0.0
+		_sidestep = 0.0
+		arrived.emit()
+		return
+	_blocked = 0.0 if moving else _blocked + delta
+	if _sidestep <= 0.0 and _blocked >= SIDESTEP_AFTER:
+		_sidestep = 0.6
+		_sidestep_side = -_sidestep_side
+		_blocked = 0.0
 
 
 func _scripted_direction() -> Vector2:
@@ -87,7 +127,12 @@ func _scripted_direction() -> Vector2:
 		_walk_target = null
 		arrived.emit()
 		return Vector2.ZERO
-	return to.normalized() * minf(1.0, to.length() / 4.0 + 0.3)
+	var step := to.normalized() * minf(1.0, to.length() / 4.0 + 0.3)
+	if _sidestep > 0.0:
+		_sidestep -= get_physics_process_delta_time()
+		# Mostly sideways, a little forward: slides around a fountain or a tree.
+		return (step.orthogonal() * _sidestep_side + step * 0.35).normalized()
+	return step
 
 
 ## Places the player without camera smoothing lag (used on level load).

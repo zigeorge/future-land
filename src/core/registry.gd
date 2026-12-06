@@ -18,7 +18,13 @@ const AVATAR_IDS: Array[StringName] = [&"avatar_1", &"avatar_3", &"avatar_4"]
 
 
 static func get_item(id: StringName) -> ItemData:
-	return _load(ITEMS_DIR, id) as ItemData
+	var item := _load(ITEMS_DIR, id) as ItemData
+	if item and item.icon == null and ResourceLoader.exists(CROPS_DIR + String(id) + ".tres"):
+		# Harvested crops have no icon of their own yet: show the ripe plant.
+		var crop := get_crop(id)
+		if crop and crop.get_stage_count() > 0:
+			item.icon = crop.get_stage_texture(crop.get_stage_count() - 1)
+	return item
 
 
 static func get_crop(id: StringName) -> CropData:

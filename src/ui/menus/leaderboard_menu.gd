@@ -76,6 +76,12 @@ func _show_board(board: Dictionary) -> void:
 				else "Can't reach the leaderboard. Try again later."
 		_:
 			_status.text = "Most gold" if not rows.is_empty() else "No scores yet. Be the first!"
+	# A board requested by an earlier, closed copy of this screen can arrive
+	# too: always show only the latest one.
+	for cell in _table.get_children():
+		_table.remove_child(cell)
+		cell.queue_free()
+	_own_rank.hide()
 	for row: Dictionary in rows:
 		_add_row(row)
 	var own: Variant = board.get("me")

@@ -58,6 +58,8 @@ func _init() -> void:
 
 
 func show_item(item: ItemData, count: int) -> void:
+	if item and item.icon == null:
+		Registry.get_item(item.id)  # fills in a stand-in icon (harvested crops)
 	_icon.texture = item.icon if item else null
 	_icon.texture_filter = Art.filter_for(_icon.texture, 16)
 	if item == null:

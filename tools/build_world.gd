@@ -40,11 +40,12 @@ var _blocked := {}  # cells with something placed (no trees, no decor)
 
 func _ready() -> void:
 	rng.seed = 2070
-	# The walkway, from the shore (only where it's water) to the platform.
-	for y in range(78, 89):
-		for x in range(76, 80):
+	# The walkway, from the deck steps (only where it's water) to the
+	# platform; the cells match the planks so nobody stands on the water.
+	for y in range(78, 87):
+		for x in range(77, 80):
 			PIER_CELLS.append(Vector2i(x, y))
-	for y in range(89, 92):
+	for y in range(86, 88):
 		for x in range(75, 81):
 			PIER_CELLS.append(Vector2i(x, y))
 	_paint()
@@ -101,7 +102,7 @@ func _paint() -> void:
 	for cell: Vector2i in ground.keys():  # it starts at the waterfall
 		if cell.y < RIVER_TOP and ground[cell] == G.WATER:
 			ground[cell] = G.ROCK
-	for y in range(36, 39):
+	for y in range(37, 40):  # the same rows as the road and the drawn deck
 		for x in range(96, 116):
 			if ground.get(Vector2i(x, y)) == G.WATER:
 				ground[Vector2i(x, y)] = G.BRIDGE
@@ -274,6 +275,7 @@ func _build() -> void:
 		_prop("flower_pot", home.position + Vector2(-34, 6))
 		_prop("flower_pot", home.position + Vector2(34, 6))
 	_prop("flower_bed_long", Vector2(78 * T + 8, 28 * T + 26))
+	_prop("notice_board", Vector2(86 * T + 8, 36 * T), "NoticeBoard")  # village news (Arthur mentions it)
 	for item in [["barrel", Vector2(93 * T + 8, 31 * T + 4)], ["crate", Vector2(95 * T, 31 * T + 6)], ["crate_stack", Vector2(63 * T, 31 * T + 4)]]:
 		_prop(item[0], item[1])
 	_npc(old_village, "Entities/NPC", Vector2(78 * T + 8, 31 * T + 14), "Arthur")
@@ -313,9 +315,10 @@ func _build() -> void:
 	_prop("sign", Vector2(82 * T, 69 * T), "SignBeach")
 	_prop("cafe_set", PUB + Vector2(150, 40), "CafeSet")
 	_prop("cafe_set", PUB + Vector2(-150, 40), "CafeSet")
-	var pier := _flat("wooden_pier", Vector2(78 * T, PIER_TOP + 162), "Pier")
+	# Its top meets the tavern deck's steps (no sand gap between them).
+	var pier := _flat("wooden_pier", Vector2(78 * T + 6, PIER_TOP + 126), "Pier")
 	pier.scale = Vector2.ONE * 1.4
-	_npc(old_beach, "Entities/NPC", Vector2(77 * T + 8, 91 * T + 6), "Jack")
+	_npc(old_beach, "Entities/NPC", Vector2(78 * T + 6, 87 * T + 4), "Jack")
 	_beach_details()
 	var kid := _npc(old_beach, "Entities/VillagerBoyBackpack", Vector2(40 * T, 75 * T), "VillagerBoyBackpack")
 	kid.set("wander_area", Rect2(20 * T, 70 * T, 50 * T, 10 * T))
