@@ -18,7 +18,6 @@ const AUTO_TALK_DELAY := 0.6
 const WALK_SPEED := 35.0
 const BUBBLE_SECONDS := 3.0
 ## Names show when the player is this close (world units, 16 per tile).
-const NAME_DISTANCE := 96.0
 const WALK_GIVE_UP := 3.0  # a blocked cutscene walk stops after this long
 ## auto_talk waits until the player is this close (the world is one big map).
 const AUTO_TALK_DISTANCE := 200.0
@@ -64,6 +63,8 @@ var _target: Variant = null  # where a villager is walking (Vector2)
 var _rest := 0.0             # seconds left standing still
 var _stuck := 0.0
 var _walk_blocked := 0.0
+## Walking speed (cutscenes may hurry someone along).
+var walk_speed := WALK_SPEED
 var _bubble: Label
 var _auto_talk_waiting := false
 var _walk_target: Variant = null  # Vector2 while a cutscene walks this NPC
@@ -117,7 +118,7 @@ func _physics_process(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player:
 		var distance := global_position.distance_to(player.global_position)
-		name_label.visible = distance < NAME_DISTANCE and _bubble == null
+		name_label.visible = false  # no floating names: they say it when you talk to them
 		if _auto_talk_waiting and distance < AUTO_TALK_DISTANCE:
 			_auto_talk_waiting = false
 			_try_auto_talk()
@@ -139,10 +140,10 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 		_animate(false)
 		return
-	velocity = move * WALK_SPEED
+	velocity = move * walk_speed
 	move_and_slide()
 	facing = Player._to_cardinal(move)
-	var moving := get_real_velocity().length() >= WALK_SPEED * 0.3
+	var moving := get_real_velocity().length() >= walk_speed * 0.3
 	if not moving:
 		_stuck += delta
 		if _walk_target != null:
@@ -202,13 +203,13 @@ func _greet(player: Node2D) -> void:
 	if _bubble:
 		_bubble.queue_free()
 	_bubble = Label.new()
-	_bubble.text = greetings[randi() % greetings.size()]
+	_bubble.text = "%s: %s" % [name_label.text, greetings[randi() % greetings.size()]]
 	_bubble.add_theme_font_size_override("font_size", 8)
 	_bubble.add_theme_constant_override("outline_size", 3)
 	_bubble.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	_bubble.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_bubble.size = Vector2(160, 11)
-	_bubble.position = Vector2(-80, -62)
+	_bubble.size = Vector2(200, 11)
+	_bubble.position = Vector2(-100, -62)
 	_bubble.z_index = 10
 	add_child(_bubble)
 	name_label.visible = false

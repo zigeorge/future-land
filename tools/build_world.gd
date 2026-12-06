@@ -247,6 +247,19 @@ func _build() -> void:
 	_field_fence(Rect2i(15, 33, 26, 23), 21, 24)
 	_npc(old_farm, "Entities/NPC", house.position + Vector2(44, 34), "Alexander")
 	_npc(old_farm, "Entities/NPC2", house.position + Vector2(140, 60), "EthanVisiting")
+	# Arthur and Marcus visit the farm on day 2 (see the FarmVisit nodes below).
+	var chief_visit := _npc(old_village, "Entities/NPC", house.position + Vector2(160, 60), "ArthurVisiting")
+	chief_visit.set("dialogue_id", &"chief_farm_visit")
+	chief_visit.set("repeat_dialogue_id", &"")
+	chief_visit.set("appear_from_day", 2)
+	chief_visit.set("requires_flag", &"main_quest_started")
+	chief_visit.set("hidden_by_flag", &"village_introduction_complete")
+	var merchant_visit := _npc(old_village, "Entities/NPC2", house.position + Vector2(180, 60), "MarcusVisiting")
+	merchant_visit.set("dialogue_id", &"merchant_farm_visit")
+	merchant_visit.set("repeat_dialogue_id", &"")
+	merchant_visit.set("appear_from_day", 2)
+	merchant_visit.set("requires_flag", &"village_introduction_complete")
+	merchant_visit.set("hidden_by_flag", &"merchant_introduction_complete")
 
 	# Village.
 	_prop("house_chief", Vector2(78 * T + 8, 28 * T), "HouseChief", 1.5)
@@ -278,8 +291,9 @@ func _build() -> void:
 	_prop("notice_board", Vector2(86 * T + 8, 36 * T), "NoticeBoard")  # village news (Arthur mentions it)
 	for item in [["barrel", Vector2(93 * T + 8, 31 * T + 4)], ["crate", Vector2(95 * T, 31 * T + 6)], ["crate_stack", Vector2(63 * T, 31 * T + 4)]]:
 		_prop(item[0], item[1])
-	_npc(old_village, "Entities/NPC", Vector2(78 * T + 8, 31 * T + 14), "Arthur")
-	_npc(old_village, "Entities/NPC2", Vector2(87 * T, 33 * T), "Marcus")
+	# In the village only after they've visited the farm (day 2).
+	_npc(old_village, "Entities/NPC", Vector2(78 * T + 8, 31 * T + 14), "Arthur").set("requires_flag", &"village_introduction_complete")
+	_npc(old_village, "Entities/NPC2", Vector2(87 * T, 33 * T), "Marcus").set("requires_flag", &"merchant_introduction_complete")
 	_npc(old_village, "Entities/NPC3", Vector2(69 * T + 8, 33 * T), "Ethan")
 	_npc(old_village, "Entities/Banker", Vector2(90 * T, 41 * T + 8), "Banker")
 	var wander := {
@@ -318,7 +332,7 @@ func _build() -> void:
 	# Its top meets the tavern deck's steps (no sand gap between them).
 	var pier := _flat("wooden_pier", Vector2(78 * T + 6, PIER_TOP + 126), "Pier")
 	pier.scale = Vector2.ONE * 1.4
-	_npc(old_beach, "Entities/NPC", Vector2(78 * T + 6, 87 * T + 4), "Jack")
+	_npc(old_beach, "Entities/NPC", Vector2(76 * T + 6, 87 * T + 4), "Jack")  # the platform's left side: the walkway stays clear
 	_beach_details()
 	var kid := _npc(old_beach, "Entities/VillagerBoyBackpack", Vector2(40 * T, 75 * T), "VillagerBoyBackpack")
 	kid.set("wander_area", Rect2(20 * T, 70 * T, 50 * T, 10 * T))
@@ -342,6 +356,19 @@ func _build() -> void:
 	arrival.name = "SaucerArrival"
 	_add(root, arrival)
 	arrival.npc = entities.get_node("Alexander")
+
+	# Story visits to the farm: Ethan on day 4; Arthur by car on the evening
+	# of day 2, and Marcus walking in as she drives off.
+	var visits := {}
+	for item in [["EthanVisit", "EthanVisiting", 6, false], ["ArthurVisit", "ArthurVisiting", 17, true], ["MarcusVisit", "MarcusVisiting", 17, false]]:
+		var visit := FarmVisit.new()
+		visit.name = item[0]
+		_add(root, visit)
+		visit.npc = entities.get_node(item[1])
+		visit.from_hour = item[2]
+		visit.by_car = item[3]
+		visits[item[0]] = visit
+	visits["ArthurVisit"].next = visits["MarcusVisit"]
 
 	var spawns := Node2D.new()
 	spawns.name = "SpawnPoints"
