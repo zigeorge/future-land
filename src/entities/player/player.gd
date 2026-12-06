@@ -95,6 +95,8 @@ func _physics_process(delta: float) -> void:
 		_held = 0.0
 		_settle = null
 	move_and_slide()
+	if not scripted and not settling:
+		_round_corner(keys, delta)
 	if keys != Vector2.ZERO or (scripted and direction != Vector2.ZERO):
 		facing = _to_cardinal(direction)
 		interact_area.position = facing * INTERACT_REACH
@@ -112,6 +114,24 @@ func _physics_process(delta: float) -> void:
 		var area := Completion.area_at(global_position)
 		if area != "":
 			GameState.note_progress("areas", area)
+
+
+## Walking straight at the edge of a post or a corner: slip round it if
+## the way is clear a few units to the side (else the player sticks on a
+## fence post's corner they are only just touching).
+const CORNER_SLIP := 6
+func _round_corner(keys: Vector2, delta: float) -> void:
+	if keys == Vector2.ZERO or not (is_zero_approx(keys.x) or is_zero_approx(keys.y)):
+		return
+	if get_slide_collision_count() == 0 or get_real_velocity().length() > speed * 0.2:
+		return
+	var ahead := keys.normalized() * 2.0
+	var side := Vector2(-ahead.y, ahead.x).normalized()
+	for amount in range(1, CORNER_SLIP + 1):
+		for way in [side, -side]:
+			if not test_move(global_transform.translated(way * amount), ahead):
+				move_and_collide(way * minf(amount, speed * delta))
+				return
 
 
 ## Lines the player up with the farm's tiles (see ALIGN_SPEED). Adjusts

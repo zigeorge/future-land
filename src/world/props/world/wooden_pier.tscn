@@ -3,6 +3,21 @@
 [ext_resource type="Script" path="res://src/world/props/prop.gd" id="1_prop"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/world/wooden_pier.png" id="tex_0"]
 
+[sub_resource type="RectangleShape2D" id="wall_0"]
+size = Vector2(11.33, 51.05)
+
+[sub_resource type="RectangleShape2D" id="wall_1"]
+size = Vector2(11.33, 51.05)
+
+[sub_resource type="RectangleShape2D" id="wall_2"]
+size = Vector2(76.60, 25.38)
+
+[sub_resource type="RectangleShape2D" id="wall_3"]
+size = Vector2(11.33, 12.08)
+
+[sub_resource type="RectangleShape2D" id="wall_4"]
+size = Vector2(10.88, 12.08)
+
 [node name="WoodenPier" type="StaticBody2D"]
 collision_mask = 0
 script = ExtResource("1_prop")
@@ -10,3 +25,23 @@ world_size = Vector2(76.6, 116)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("tex_0")
+
+[node name="LeftLamp" type="CollisionShape2D" parent="."]
+position = Vector2(-32.63, -25.53)
+shape = SubResource("wall_0")
+
+[node name="RightLamp" type="CollisionShape2D" parent="."]
+position = Vector2(32.63, -25.53)
+shape = SubResource("wall_1")
+
+[node name="FrontRail" type="CollisionShape2D" parent="."]
+position = Vector2(0.00, -12.69)
+shape = SubResource("wall_2")
+
+[node name="LeftCorner" type="CollisionShape2D" parent="."]
+position = Vector2(-21.30, -43.50)
+shape = SubResource("wall_3")
+
+[node name="RightCorner" type="CollisionShape2D" parent="."]
+position = Vector2(21.53, -43.50)
+shape = SubResource("wall_4")

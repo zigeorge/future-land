@@ -3,6 +3,12 @@
 [ext_resource type="Script" path="res://src/world/props/prop.gd" id="1_prop"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/world/stone_bridge.png" id="tex_0"]
 
+[sub_resource type="RectangleShape2D" id="wall_0"]
+size = Vector2(97.85, 21.53)
+
+[sub_resource type="RectangleShape2D" id="wall_1"]
+size = Vector2(97.85, 21.88)
+
 [node name="StoneBridge" type="StaticBody2D"]
 collision_mask = 0
 script = ExtResource("1_prop")
@@ -10,3 +16,11 @@ world_size = Vector2(132.3, 72)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("tex_0")
+
+[node name="BackRail" type="CollisionShape2D" parent="."]
+position = Vector2(0.00, -61.23)
+shape = SubResource("wall_0")
+
+[node name="FrontRail" type="CollisionShape2D" parent="."]
+position = Vector2(0.00, -26.10)
+shape = SubResource("wall_1")

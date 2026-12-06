@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/environment/world/flower_beds_1.png" id="season_0"]
 [ext_resource type="Texture2D" path="res://assets/art/environment/seasons/winter_flower_beds_1.png" id="season_3"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
-size = Vector2(54.3, 14)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ring"]
+points = PackedVector2Array(30.0, -20.0, 28.5, -14.7, 24.3, -10.0, 17.6, -6.2, 9.3, -3.8, 0.0, -3.0, -9.3, -3.8, -17.6, -6.2, -24.3, -10.0, -28.5, -14.7, -30.0, -20.0, -28.5, -25.3, -24.3, -30.0, -17.6, -33.8, -9.3, -36.2, -0.0, -37.0, 9.3, -36.2, 17.6, -33.8, 24.3, -30.0, 28.5, -25.3)
 
 [node name="FlowerBedRound" type="StaticBody2D"]
 collision_mask = 0
@@ -18,5 +18,4 @@ seasonal_textures = Array[Texture2D]([ExtResource("season_0"), ExtResource("seas
 texture = ExtResource("tex_0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -8.0)
-shape = SubResource("RectangleShape2D_base")
+shape = SubResource("ConvexPolygonShape2D_ring")
