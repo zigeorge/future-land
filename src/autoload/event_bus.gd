@@ -30,6 +30,8 @@ signal hotbar_selection_changed(index: int)
 # --- Farming ------------------------------------------------------------
 signal farm_changed(cell: Vector2i)
 signal crop_harvested(cell: Vector2i, crop_id: StringName)
+## The animals in the pen changed (bought, fed, grew, product collected).
+signal animals_changed
 
 # --- Dialogue / story ---------------------------------------------------
 signal dialogue_started(dialogue_id: StringName)

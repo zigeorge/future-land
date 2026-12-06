@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/props/prop.gd" id="1_prop"]
+[ext_resource type="Texture2D" path="res://assets/art/environment/world/feeding_trough.png" id="tex_0"]
+[ext_resource type="Script" path="res://src/systems/livestock/feed_trough.gd" id="2_trough"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(32, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_use"]
+size = Vector2(44, 26)
+
+[node name="FeedingTrough" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_prop")
+world_size = Vector2(36, 17)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("tex_0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_base")
+
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("2_trough")
+prompt = "Fill"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_use")

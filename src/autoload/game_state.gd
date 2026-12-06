@@ -78,6 +78,9 @@ var trees_cut: Dictionary = {}
 var saucer_debt := 0
 ## Upgrades bought from Ethan (ids from data/upgrades.json).
 var upgrades: Array = []
+## Animals in the pen (see Livestock) and the feed in their trough (id -> count).
+var animals: Array = []
+var trough: Dictionary = {}
 
 
 func _ready() -> void:
@@ -98,6 +101,8 @@ func new_game() -> void:
 	trees_cut = {}
 	saucer_debt = 0
 	upgrades = []
+	animals = []
+	trough = {}
 	shipping.clear()
 	last_shipping_income = 0
 	player_name = ""
@@ -230,6 +235,11 @@ func _on_day_started(_day: int, season: int, _year: int) -> void:
 	_sell_shipping()
 	forage_taken.clear()
 	energy = MAX_ENERGY
+	if not animals.is_empty():
+		var hungry := Livestock.new_day(animals, trough)
+		EventBus.animals_changed.emit()
+		if hungry > 0:
+			EventBus.notification_requested.emit("%d of your animals had nothing to eat: fill the trough" % hungry)
 	var withered := farm.advance_day(season)
 	last_withered_message = ""
 	if not withered.is_empty():
@@ -255,6 +265,8 @@ func get_save_data() -> Dictionary:
 		"trees_cut": trees_cut,
 		"saucer_debt": saucer_debt,
 		"upgrades": upgrades,
+		"animals": animals,
+		"trough": trough,
 		"shipping": shipping,
 		"forage_taken": forage_taken,
 		"avatar_id": String(avatar_id),
@@ -276,6 +288,9 @@ func load_save_data(data: Dictionary) -> void:
 	trees_cut = data.get("trees_cut", {})
 	saucer_debt = int(data.get("saucer_debt", 0))
 	upgrades = data.get("upgrades", [])
+	animals = data.get("animals", [])
+	trough = data.get("trough", {})
+	EventBus.animals_changed.emit()
 	_note_tools()  # saves from before progress was kept: count the tools they have
 	shipping = data.get("shipping", [])
 	forage_taken = data.get("forage_taken", [])
@@ -318,6 +333,52 @@ func buy_upgrade(id: StringName, price: int) -> bool:
 	money -= price
 	upgrades.append(String(id))
 	note_progress("tools", id)
+	return true
+
+
+## Buys an animal from Oliver; it goes straight into the pen.
+func buy_animal(kind: String) -> bool:
+	var info := Livestock.info(kind)
+	if info.is_empty():
+		return false
+	if animals.size() >= Livestock.capacity():
+		EventBus.notification_requested.emit("The pen is full (%d animals)" % Livestock.capacity())
+		return false
+	if money < int(info["price"]):
+		EventBus.notification_requested.emit("Not enough money")
+		return false
+	money -= int(info["price"])
+	animals.append(Livestock.make(kind))
+	note_progress("livestock", kind)
+	EventBus.animals_changed.emit()
+	return true
+
+
+## Puts every feed the player carries into the trough; returns how many.
+func fill_trough() -> int:
+	var added := 0
+	for feed: String in Livestock.feeds():
+		var count := inventory.count_item(StringName(feed))
+		if count > 0 and inventory.remove_item(StringName(feed), count):
+			trough[feed] = int(trough.get(feed, 0)) + count
+			added += count
+	return added
+
+
+## Takes an animal's waiting product into the backpack. False if there is
+## none, or no room.
+func collect_product(index: int) -> bool:
+	if index < 0 or index >= animals.size() or not animals[index]["ready"]:
+		return false
+	var product := str(Livestock.info(animals[index]["kind"])["product"])
+	var item := Registry.get_item(StringName(product))
+	if inventory.room_for(item) < 1:
+		EventBus.notification_requested.emit("Backpack full!")
+		return false
+	inventory.add_item(item, 1)
+	animals[index]["ready"] = false
+	note_progress("livestock", product)
+	EventBus.animals_changed.emit()
 	return true
 
 

@@ -1,0 +1,45 @@
+{
+  "generated_from": "written for the livestock update (not in docs/Future_Land_NPC_Dialogue.xlsx yet)",
+  "start": "LIVE_001",
+  "nodes": {
+    "LIVE_001": {
+      "speaker": "Livestock Keeper",
+      "text": "Hello there! You must be the farmer Arthur told me about. I'm Oliver. I just got back from the city with a truck full of animals.",
+      "next": "PLAYER_LIVE_001"
+    },
+    "PLAYER_LIVE_001": {
+      "speaker": "{player}",
+      "text": "Nice to meet you, Oliver. Animals? For my farm?",
+      "next": "LIVE_002"
+    },
+    "LIVE_002": {
+      "speaker": "Livestock Keeper",
+      "text": "If you'd like them! Chickens, sheep and cows. I set up a barn and a pen next to your field, east of it, by the pond.",
+      "next": "LIVE_003"
+    },
+    "LIVE_003": {
+      "speaker": "Livestock Keeper",
+      "text": "Animals need feed every day. Buy it here and put it in the trough by the pen. Each animal eats one a day, and only grows on days it eats.",
+      "next": "LIVE_004"
+    },
+    "LIVE_004": {
+      "speaker": "Livestock Keeper",
+      "text": "Grown hens lay an egg a day, cows give milk every day, and sheep give wool every three days. Press E on an animal to collect. Ship them, or bring them to me.",
+      "next": "PLAYER_LIVE_002"
+    },
+    "PLAYER_LIVE_002": {
+      "speaker": "{player}",
+      "text": "Every coin helps me buy back the land. Let's see what you have.",
+      "next": "LIVE_005"
+    },
+    "LIVE_005": {
+      "speaker": "Livestock Keeper",
+      "text": "That's the spirit. The city won't take this valley while we're all working together. Come in!",
+      "next": "END",
+      "set_flags": [
+        "livestock_introduction_complete"
+      ],
+      "open_shop": "livestock"
+    }
+  }
+}

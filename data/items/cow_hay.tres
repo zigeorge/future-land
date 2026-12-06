@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/art/items/cow_hay.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+icon = ExtResource("2_icon")
+id = &"cow_hay"
+display_name = "Cow Hay"
+description = "A bale of hay for cows. Put it in the feeding trough by your barn: each cow eats one a day."
+category = 0
+level = 1
+buy_price = 30
+shop = &"livestock"
+sell_price = 15

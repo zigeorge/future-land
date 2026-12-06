@@ -46,6 +46,11 @@
       "brussels_sprout_seeds",
       "onion_seeds",
       "snow_pea_seeds"
+    ],
+    "livestock": [
+      "chicken_feed",
+      "sheep_grass",
+      "cow_hay"
     ]
   }
 }

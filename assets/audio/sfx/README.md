@@ -32,7 +32,8 @@ Files:
   `cultivator` (the mower slowed down).
 - `effects/`: `coin` (selling), `coins` (the bin's overnight income),
   `splash` (the bobber lands), `reel` (a catch), `door` (going to bed),
-  `knock` (reading the notice board), `lock` (for the saucer),
+  `knock` (reading the notice board), `lock` (for the saucer), `chicken`
+  and `sheep` (the animals, when you collect or check on them),
   `step_grass`, `step_dirt`, `step_sand`, `step_stone`, `step_wood`.
 - `ambience/`: `wind` (windy, snowy and leafy days), `crickets` (clear
   summer days), `frogs` (now and then on spring and summer nights).

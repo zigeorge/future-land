@@ -1,0 +1,12 @@
+{
+  "generated_from": "written for the livestock update (not in docs/Future_Land_NPC_Dialogue.xlsx yet)",
+  "start": "LIVE_SHOP_REPEAT_001",
+  "nodes": {
+    "LIVE_SHOP_REPEAT_001": {
+      "speaker": "Livestock Keeper",
+      "text": "Welcome back! Animals, feed, and I buy eggs, milk and wool.",
+      "next": "END",
+      "open_shop": "livestock"
+    }
+  }
+}

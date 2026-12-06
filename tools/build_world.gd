@@ -376,6 +376,7 @@ func _build() -> void:
 	_decorate(decor)
 	for item in rainy:
 		_prop(item[0], item[1])
+	_livestock(old_village)
 
 	var arrival := SaucerArrival.new()
 	arrival.name = "SaucerArrival"
@@ -709,6 +710,36 @@ func _field_fence(r: Rect2i, gap_from: int, gap_to: int) -> void:
 		y += 44
 	for corner in [Vector2(left, top + 2), Vector2(right, top + 2), Vector2(left, bottom + 2), Vector2(right, bottom + 2)]:
 		_prop("fence_post", corner)
+
+
+## Oliver's livestock store north of the road between the farm and the
+## village, and on the farm a barn with a fenced pen and a feeding trough
+## (see Livestock). Placed after the trees so the rest of the map stays the
+## same; the trees where the store stands are taken away.
+func _livestock(old_village: Node) -> void:
+	var store_at := Vector2(780, 472)
+	var footprint := Rect2(store_at - Vector2(76, 116), Vector2(152, 124))
+	for child in entities.get_children():
+		if String(child.name).begins_with("Tree") and footprint.has_point((child as Node2D).position):
+			entities.remove_child(child)
+			child.free()
+	_prop("livestock_store", store_at, "LivestockStore", 1.5)
+	var oliver := _npc(old_village, "Entities/NPC2", store_at + Vector2(34, 16), "Oliver")
+	oliver.set("npc_name", "Livestock Keeper")
+	oliver.set("dialogue_id", &"livestock_introduction")
+	oliver.set("done_flag", &"livestock_introduction_complete")
+	oliver.set("repeat_dialogue_id", &"repeatable_shop_greeting_livestock_keeper")
+	oliver.set("walk_sheet", load("res://assets/art/characters/livestock_keeper.png"))
+	oliver.set("appear_from_day", 14)  # back from the city with the animals
+
+	_prop("animal_barn", Vector2(706, 604), "AnimalBarn")
+	var pen := Rect2i(47, 34, 9, 6)
+	_field_fence(pen, 48, 48)  # the gate (top left) faces the road
+	_prop("feeding_trough", Vector2(858, 574), "FeedingTrough")
+	var animals := LivestockPen.new()
+	animals.name = "LivestockPen"
+	animals.area = Rect2(pen.position.x * T + 22, pen.position.y * T + 30, pen.size.x * T - 44, pen.size.y * T - 38)
+	_add(entities, animals)
 
 
 ## Packing copies each placed object's script and size into the map, which

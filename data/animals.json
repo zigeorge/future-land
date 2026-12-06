@@ -1,0 +1,53 @@
+{
+  "capacity": 8,
+  "animals": {
+    "chicken": {
+      "name": "Chicken",
+      "price": 400,
+      "feed": "chicken_feed",
+      "product": "egg",
+      "every": 1,
+      "young_from": 3,
+      "adult_from": 5,
+      "heights": [
+        7,
+        10,
+        14
+      ],
+      "sound": "chicken",
+      "icon": "res://assets/art/animals/chicken_adult.png"
+    },
+    "sheep": {
+      "name": "Sheep",
+      "price": 1000,
+      "feed": "sheep_grass",
+      "product": "wool",
+      "every": 3,
+      "young_from": 5,
+      "adult_from": 12,
+      "heights": [
+        10,
+        15,
+        20
+      ],
+      "sound": "sheep",
+      "icon": "res://assets/art/animals/sheep_adult.png"
+    },
+    "cow": {
+      "name": "Cow",
+      "price": 1500,
+      "feed": "cow_hay",
+      "product": "milk",
+      "every": 1,
+      "young_from": 5,
+      "adult_from": 10,
+      "heights": [
+        13,
+        19,
+        26
+      ],
+      "sound": "",
+      "icon": "res://assets/art/animals/cow_adult.png"
+    }
+  }
+}

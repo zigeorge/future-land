@@ -10,7 +10,7 @@ const SHOPS_PATH := "res://data/shops.json"
 ## Upgrades a shop sells once each (Ethan's drone kits).
 const UPGRADES_PATH := "res://data/upgrades.json"
 ## Shop id -> the role of its owner (for the name above the list).
-const OWNERS := {&"merchant": "Merchant", &"inventor": "Technological Inventor", &"fisherman": "Fisherman"}
+const OWNERS := {&"merchant": "Merchant", &"inventor": "Technological Inventor", &"fisherman": "Fisherman", &"livestock": "Livestock Keeper"}
 
 var shop_id: StringName = &"merchant"
 var _rows: Array[Dictionary] = []
@@ -105,6 +105,9 @@ static func buy(item: ItemData, amount: int) -> bool:
 
 
 func _build_list() -> void:
+	if shop_id == &"livestock":
+		for kind: String in Livestock.kinds():
+			_add_animal_row(kind)
 	for item in items_for(shop_id):
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
@@ -148,13 +151,47 @@ func _build_list() -> void:
 
 ## An upgrade: shown like an item (picture, name, what it does, price), bought once.
 func _add_upgrade_row(upgrade: Dictionary) -> void:
+	var shown := _shown(upgrade["id"], upgrade["name"], upgrade["description"], upgrade["price"], upgrade["icon"])
+	_add_special_row(shown, "upgrade", func() -> bool:
+		if not GameState.buy_upgrade(shown.id, shown.buy_price):
+			return false
+		EventBus.notification_requested.emit("%s installed on your drones" % shown.display_name)
+		_rebuild.call_deferred()
+		return true)
+
+
+## An animal: it goes straight into the pen by the barn.
+func _add_animal_row(kind: String) -> void:
+	var info := Livestock.info(kind)
+	var feed := Registry.get_item(StringName(info["feed"]))
+	var product := Registry.get_item(StringName(info["product"]))
+	var every := int(info["every"])
+	var description := "Eats %s. Grown up after %d fed days, then %s %s." % [
+		feed.display_name.to_lower(), int(info["adult_from"]) - 1, product.display_name.to_lower(),
+		"every day" if every == 1 else "every %d days" % every]
+	var shown := _shown(kind, info["name"], description, info["price"], info["icon"])
+	_add_special_row(shown, "animal", func() -> bool:
+		if not GameState.buy_animal(kind):
+			return false
+		EventBus.notification_requested.emit("Your %s is in the pen by the barn (%d / %d animals)" % [
+			str(info["name"]).to_lower(), GameState.animals.size(), Livestock.capacity()])
+		return true)
+
+
+func _shown(id: Variant, title: Variant, description: Variant, price: Variant, icon: Variant) -> ItemData:
 	var shown := ItemData.new()
-	shown.id = StringName(upgrade["id"])
-	shown.display_name = str(upgrade["name"])
-	shown.description = str(upgrade["description"])
-	shown.buy_price = int(upgrade["price"])
+	shown.id = StringName(str(id))
+	shown.display_name = str(title)
+	shown.description = str(description)
+	shown.buy_price = int(price)
 	shown.max_stack = 1
-	shown.icon = load(str(upgrade["icon"]))
+	shown.icon = load(str(icon))
+	return shown
+
+
+## A row for something that isn't an item (an upgrade, an animal): `buy`
+## returns whether it was bought.
+func _add_special_row(shown: ItemData, kind: String, buy: Callable) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	var slot := ItemSlot.new()
@@ -164,7 +201,7 @@ func _add_upgrade_row(upgrade: Dictionary) -> void:
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.add_theme_constant_override("separation", 0)
 	var name_label := Label.new()
-	name_label.text = shown.display_name + "  (upgrade)"
+	name_label.text = shown.display_name + "  (%s)" % kind
 	var info := Label.new()
 	info.text = shown.description
 	info.add_theme_font_size_override("font_size", 7)
@@ -180,13 +217,7 @@ func _add_upgrade_row(upgrade: Dictionary) -> void:
 	var button := Button.new()
 	button.text = "Buy"
 	button.custom_minimum_size = Vector2(32, 0)
-	button.pressed.connect(func() -> void:
-		if GameState.buy_upgrade(shown.id, shown.buy_price):
-			AudioManager.play_ui(&"confirm")
-			EventBus.notification_requested.emit("%s installed on your drones" % shown.display_name)
-			_rebuild.call_deferred()
-		else:
-			AudioManager.play_ui(&"error"))
+	button.pressed.connect(func() -> void: AudioManager.play_ui(&"confirm" if buy.call() else &"error"))
 	row.add_child(button)
 	list.add_child(row)
 	_rows.append({"item": shown, "buttons": [button] as Array[Button], "price": price})

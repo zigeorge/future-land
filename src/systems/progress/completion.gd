@@ -1,11 +1,11 @@
 class_name Completion
 ## How much of the game a player has done, as a percentage of a weighted
 ## checklist (shown on the profile screen). Parts the game doesn't have yet
-## (livestock, side quests...) have nothing to count and are left out, so the
+## (side quests) have nothing to count and are left out, so the
 ## percentage stays meaningful while features are added.
 ##
 ## What's been done lives in GameState.progress: kind -> Array of ids
-## ("crops", "fish", "tools", "areas", "discoveries"); story steps are story
+## ("crops", "fish", "tools", "livestock", "areas", "discoveries"); story steps are story
 ## flags.
 
 ## Story steps: meeting each story character and their first conversation.
@@ -15,7 +15,10 @@ const STORY_FLAGS: Array[StringName] = [
 	&"main_quest_started",              # Alexander's notice
 	&"inventor_deal_accepted",          # Ethan
 	&"fisherman_introduction_complete", # Jack
+	&"livestock_introduction_complete", # Oliver (from day 14)
 ]
+## Livestock: owning each animal and collecting each product.
+const LIVESTOCK: Array[String] = ["chicken", "sheep", "cow", "egg", "wool", "milk"]
 const BUYBACK_FLAG := &"land_repurchase_paid"
 
 ## Map areas (world units) that count as visited when the player stands in them.
@@ -55,7 +58,7 @@ static func parts(progress: Dictionary, flags: Dictionary) -> Array:
 		_count("crops", "Crops harvested", 20, progress, all_of("crops")),
 		_count("fish", "Fish caught", 15, progress, all_of("fish")),
 		_count("tools", "Tools, drones and upgrades", 15, progress, all_of("tools")),
-		_part("livestock", "Livestock", 10, 0, 0),
+		_count("livestock", "Livestock: animals and products", 10, progress, LIVESTOCK),
 		_part("quests", "Side quests", 10, 0, 0),
 		_count("areas", "Places visited", 5, progress, AREAS.keys()),
 	]

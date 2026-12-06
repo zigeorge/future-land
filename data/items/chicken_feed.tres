@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/art/items/chicken_feed.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+icon = ExtResource("2_icon")
+id = &"chicken_feed"
+display_name = "Chicken Feed"
+description = "Grain for chickens. Put it in the feeding trough by your barn: each chicken eats one a day."
+category = 0
+level = 1
+buy_price = 10
+shop = &"livestock"
+sell_price = 5

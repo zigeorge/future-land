@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/core/resources/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/art/items/egg.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+icon = ExtResource("2_icon")
+id = &"egg"
+display_name = "Egg"
+description = "A fresh egg from your chickens. Ship it or sell it to Oliver."
+category = 4
+level = 1
+sell_price = 45

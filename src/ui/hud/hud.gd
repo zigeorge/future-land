@@ -10,6 +10,8 @@ const NUMBER_FONT := preload("res://assets/fonts/Silkscreen-Regular.ttf")
 
 var _slots: Array[ItemSlot] = []
 var _message_tween: Tween
+var _message_msec := -100000
+const STACK_MSEC := 400
 
 @onready var date_label: Label = %DateLabel
 @onready var clock_label: Label = %ClockLabel
@@ -59,8 +61,17 @@ func _change_hotbar_slot(event: InputEvent) -> void:
 			GameState.selected_hotbar_slot = key - KEY_1
 
 
+## Messages that come together (the morning's rain, withered crops, hungry
+## animals...) are shown together, one per line.
 func show_message(text: String) -> void:
-	message_label.text = text
+	var now := Time.get_ticks_msec()
+	var lines := message_label.text.split("\n")
+	var together := now - _message_msec < STACK_MSEC and message_label.text != ""
+	if not together:
+		message_label.text = text
+	elif text not in lines and lines.size() < 3:
+		message_label.text += "\n" + text
+	_message_msec = now
 	if _message_tween:
 		_message_tween.kill()
 	_message_tween = create_tween()
