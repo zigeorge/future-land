@@ -38,6 +38,23 @@ var _best_distance := INF
 const SIDESTEP_AFTER := 0.35
 const GIVE_UP_AFTER := 3.0
 
+## On the farm the player lines up with the tiles, so the marked tile is the
+## one straight ahead (GitHub #29): walking along a row pulls gently onto its
+## middle, and letting go finishes the step in the middle of a tile. A quick
+## tap the way the player already faces moves exactly one tile; a quick tap
+## another way only turns (to face a weed without stepping onto it).
+## Elsewhere walking is free.
+const ALIGN_SPEED := 50.0
+const TAP_SECONDS := 0.2
+## How far outside the farm's tiles the lining up still applies.
+const FARM_MARGIN := 1
+var _held := 0.0
+var _held_facing := Vector2.ZERO
+var _facing_before := Vector2.ZERO
+var _tap_from := Vector2i.MAX
+var _settle: Variant = null  # Vector2: the middle of the tile to stop on
+var _settle_time := 0.0
+
 var _avatar: AvatarData
 var _accessories: Accessories
 ## True while waiting for a bite; the player can't move.
@@ -61,15 +78,25 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var direction := Vector2.ZERO
+	var keys := Vector2.ZERO
 	if scripted:
 		direction = _scripted_direction()
 	elif not DialogueManager.is_active() and not _fishing and not _using_tool:
-		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		keys = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		direction = keys
 	velocity = direction * speed
+	var settling := false
+	if not scripted:
+		settling = _line_up_on_farm(keys, delta)
+	else:
+		_held = 0.0
+		_settle = null
 	move_and_slide()
-	if direction != Vector2.ZERO:
+	if keys != Vector2.ZERO or (scripted and direction != Vector2.ZERO):
 		facing = _to_cardinal(direction)
 		interact_area.position = facing * INTERACT_REACH
+	if settling:
+		direction = velocity / speed
 	# Walking into a wall or a person: stand facing it instead of walking on the spot.
 	var moving := direction != Vector2.ZERO and get_real_velocity().length() > speed * 0.2
 	if scripted and _walk_target != null:
@@ -82,6 +109,49 @@ func _physics_process(delta: float) -> void:
 		var area := Completion.area_at(global_position)
 		if area != "":
 			GameState.note_progress("areas", area)
+
+
+## Lines the player up with the farm's tiles (see ALIGN_SPEED). Adjusts
+## `velocity`; returns whether the player is finishing a step on its own.
+func _line_up_on_farm(keys: Vector2, delta: float) -> bool:
+	var farm := _get_farm_grid()
+	var cell := farm.world_to_cell(global_position) if farm else Vector2i.ZERO
+	var on_farm := farm != null and farm.area.grow(FARM_MARGIN).has_point(cell)
+	if keys != Vector2.ZERO:
+		_settle = null
+		if _held == 0.0:
+			_tap_from = cell if on_farm else Vector2i.MAX
+			_facing_before = facing
+		_held += delta
+		_held_facing = _to_cardinal(keys)
+		if on_farm and (is_zero_approx(keys.x) or is_zero_approx(keys.y)):
+			# Walking along a row or column: drift onto its middle.
+			var off := farm.cell_center(cell) - global_position
+			if is_zero_approx(keys.y):
+				velocity.y = clampf(off.y * 10.0, -ALIGN_SPEED, ALIGN_SPEED)
+			else:
+				velocity.x = clampf(off.x * 10.0, -ALIGN_SPEED, ALIGN_SPEED)
+		return false
+	if _held > 0.0:
+		if on_farm and _tap_from != Vector2i.MAX and not DialogueManager.is_active() and not _fishing and not _using_tool:
+			if _held < TAP_SECONDS:
+				# A tap: one tile on, or just a turn (back to where it started).
+				cell = _tap_from + (Vector2i(_held_facing) if _held_facing == _facing_before else Vector2i.ZERO)
+			_settle = farm.cell_center(cell)
+			_settle_time = 0.0
+		_held = 0.0
+	if _settle == null:
+		return false
+	var to: Vector2 = _settle - global_position
+	_settle_time += delta
+	if to.length() < 0.6 or _settle_time > 0.4 or DialogueManager.is_active() or _fishing or _using_tool:
+		if to.length() < 0.6:
+			global_position = _settle
+		_settle = null
+		velocity = Vector2.ZERO
+		return false
+	velocity = to.normalized() * minf(speed, to.length() / delta)
+	return true
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -192,11 +262,13 @@ func _on_avatar_changed(avatar_id: StringName) -> void:
 
 
 func _interact_with_nearest() -> bool:
+	# Nearest to the spot in front of the player, so the thing faced wins (the
+	# trough, not a calf standing beside it).
 	var nearest: Interactable = null
 	var nearest_distance := INF
 	for area in interact_area.get_overlapping_areas():
 		if area is Interactable:
-			var distance := global_position.distance_squared_to(area.global_position)
+			var distance := interact_area.global_position.distance_squared_to(area.global_position)
 			if distance < nearest_distance:
 				nearest = area
 				nearest_distance = distance

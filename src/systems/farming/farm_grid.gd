@@ -137,6 +137,11 @@ func world_to_cell(world_position: Vector2) -> Vector2i:
 	return Vector2i((to_local(world_position) / CELL_SIZE).floor())
 
 
+## The middle of a cell, in world units.
+func cell_center(cell: Vector2i) -> Vector2:
+	return to_global((Vector2(cell) + Vector2(0.5, 0.5)) * CELL_SIZE)
+
+
 ## `ignore_debris`: whether it could be tilled once its weed or branch is cleared.
 func can_till(cell: Vector2i, ignore_debris := false) -> bool:
 	var farm := GameState.farm
