@@ -58,6 +58,7 @@ var _settle: Variant = null  # Vector2: the middle of the tile to stop on
 var _settle_time := 0.0
 
 var _avatar: AvatarData
+var _sprite_scale := Vector2.ONE  # the sprite's scale facing down
 var _accessories: Accessories
 ## True while waiting for a bite; the player can't move.
 var _fishing := false
@@ -260,6 +261,7 @@ func apply_avatar(avatar: AvatarData) -> void:
 	placeholder.visible = sprite.sprite_frames == null
 	if avatar:
 		Art.fit_sprite(sprite, Vector2(avatar.get_frame_size()), AvatarData.WORLD_FRAME_SIZE)
+		_sprite_scale = sprite.scale
 	sprite.material = AvatarLook.material(avatar.id, GameState.avatar_colors) if avatar else null
 	if _accessories == null:
 		_accessories = Accessories.new(sprite)
@@ -479,6 +481,8 @@ func _update_animation(moving: bool) -> void:
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(animation):
 		sprite.play(animation)
 		sprite.flip_h = _avatar != null and _avatar.is_mirrored(direction)
+		if _avatar:
+			sprite.scale = _sprite_scale * _avatar.get_height_scale(direction)
 
 
 static func _to_cardinal(direction: Vector2) -> Vector2:

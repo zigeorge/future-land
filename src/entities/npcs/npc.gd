@@ -74,6 +74,7 @@ var _block_key := ""     # the routine's current place ("" = not out)
 ## Walking speed (cutscenes may hurry someone along).
 var walk_speed := WALK_SPEED
 var _bubble: Label
+var _sprite_scale := Vector2.ONE  # the sprite's scale facing down
 var _auto_talk_waiting := false
 var _walk_target: Variant = null  # Vector2 while a cutscene walks this NPC
 
@@ -340,9 +341,12 @@ func _try_auto_talk() -> void:
 func _animate(moving: bool) -> void:
 	if sprite.sprite_frames == null or walk_sheet == null:
 		return
-	var animation := StringName(("walk_" if moving else "idle_") + Player._direction_name(facing))
+	var direction := Player._direction_name(facing)
+	var animation := StringName(("walk_" if moving else "idle_") + direction)
 	if sprite.sprite_frames.has_animation(animation) and sprite.animation != animation:
 		sprite.play(animation)
+		# Side views drawn shorter on the sheet: as tall as facing down.
+		sprite.scale = _sprite_scale * AvatarData.height_scale(walk_sheet, AvatarData.DIRECTIONS.find(direction))
 
 
 func _setup_sprite() -> void:
@@ -354,6 +358,7 @@ func _setup_sprite() -> void:
 	var first := frames.get_frame_texture(frames.get_animation_names()[0], 0)
 	if first:
 		Art.fit_sprite(sprite, first.get_size(), WORLD_FRAME_SIZE)
+	_sprite_scale = sprite.scale
 	var names := frames.get_animation_names()
 	if not names.is_empty():
 		sprite.play(&"idle_down" if frames.has_animation(&"idle_down") else StringName(names[0]))

@@ -12,6 +12,9 @@ extends RefCounted
 const DATA_PATH := "res://data/avatars/accessories.json"
 const ART := "res://assets/art/characters/accessories/%s.png"
 const SLOTS: Array[String] = ["hat", "glasses", "back"]
+## Where a hat's bottom edge sits, below the top of the hair (share of the
+## frame's height): low enough that it sits on the head, not on the hair.
+const HAT_BROW := 0.11
 
 static var _data: Dictionary = {}
 ## Sheet region -> where the head and back are in that frame (frame pixels).
@@ -83,7 +86,7 @@ func update() -> void:
 		match slot:
 			"hat":
 				width = anchor["head_width"] * float(item["width"])
-				at = Vector2(anchor["head_x"], anchor["top"] + size.y * 0.075)
+				at = Vector2(anchor["head_x"], anchor["top"] + size.y * HAT_BROW)
 				picture.offset = Vector2(0, -tex.y / 2.0)   # its bottom on the brow
 				picture.show_behind_parent = false
 			"glasses":

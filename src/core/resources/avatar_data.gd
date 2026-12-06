@@ -57,6 +57,41 @@ func get_portrait() -> Texture2D:
 	return Registry.get_portrait(sheet.resource_path.get_file().get_basename()) if sheet else null
 
 
+## Drawn height of the standing frame of each row, per sheet (cached).
+static var _row_heights: Dictionary = {}
+
+
+## How much to enlarge the frames facing `direction` so the character is as
+## tall as facing down: some sheets draw the side views shorter (Jack's by a
+## tenth), so turning made them shrink.
+static func height_scale(sheet: Texture2D, row: int, front_row := 0) -> float:
+	if sheet == null:
+		return 1.0
+	var heights := _heights_of(sheet)
+	if row >= heights.size() or heights[row] <= 0 or heights[front_row] <= 0:
+		return 1.0
+	return clampf(float(heights[front_row]) / heights[row], 1.0, 1.2)
+
+
+static func _heights_of(sheet: Texture2D) -> Array:
+	var key := sheet.resource_path if sheet.resource_path != "" else str(sheet.get_instance_id())
+	if not _row_heights.has(key):
+		var heights := []
+		var image := sheet.get_image()
+		if image and image.is_compressed():
+			image.decompress()
+		var size := Vector2i(sheet.get_size()) / Vector2i(COLUMNS, ROWS)
+		for row in ROWS:
+			var used := image.get_region(Rect2i(Vector2i(0, row * size.y), size)).get_used_rect() if image else Rect2i()
+			heights.append(used.size.y)
+		_row_heights[key] = heights
+	return _row_heights[key]
+
+
+func get_height_scale(direction: String) -> float:
+	return height_scale(sheet, get_row(direction), row_down)
+
+
 ## Pixel size of one frame on the sheet.
 func get_frame_size() -> Vector2i:
 	if sheet == null:
