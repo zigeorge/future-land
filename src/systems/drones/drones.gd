@@ -71,7 +71,7 @@ static func jobs(kind: StringName, area: Rect2i, farm: FarmGrid, facing: Vector2
 				if debris == "weed":
 					result.append(cell)
 			&"chainsaw":
-				if debris in ["branch", "stone"]:
+				if debris in ["branch", "stone", "tree"]:
 					result.append(cell)
 			&"cultivator":
 				if farm.can_till(cell):
@@ -86,7 +86,7 @@ static func _cleared_by(debris: String) -> StringName:
 	match debris:
 		"weed":
 			return &"lawn_mower"
-		"branch", "stone":
+		"branch", "stone", "tree":
 			return &"chainsaw"
 	return &""
 
@@ -108,12 +108,15 @@ static func _snake(area: Rect2i, facing: Vector2) -> Array[Vector2i]:
 
 
 ## What the drone does to a cell when it gets there; true if it changed it.
+## What it clears goes in the backpack, as with a hand tool.
 static func work(kind: StringName, cell: Vector2i, farm: FarmGrid) -> bool:
 	match kind:
-		&"lawn_mower":
-			return GameState.farm.clear_debris(cell, ItemData.ToolType.SCYTHE) != ""
-		&"chainsaw":
-			return GameState.farm.clear_debris(cell, ItemData.ToolType.AXE) != ""
+		&"lawn_mower", &"chainsaw":
+			var tool := ItemData.ToolType.SCYTHE if kind == &"lawn_mower" else ItemData.ToolType.AXE
+			var cleared := GameState.farm.clear_debris(cell, tool)
+			if cleared != "":
+				FarmGrid.give_drops(cleared)
+			return cleared != ""
 		&"cultivator":
 			return farm.can_till(cell) and GameState.farm.till(cell)
 	return false

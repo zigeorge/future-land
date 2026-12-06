@@ -38,18 +38,36 @@ const DEBRIS_ART := {
 	"branch": preload("res://assets/art/environment/hd/branch.png"),
 	"stone": preload("res://assets/art/environment/hd/stone.png"),
 }
+## Young trees, per season (Spring, Summer, Autumn, Winter); oaks and pines mixed.
+const YOUNG_TREES := [
+	[preload("res://assets/art/environment/seasons/four_season_oak_1.png"), preload("res://assets/art/environment/seasons/four_season_oak_2.png"),
+		preload("res://assets/art/environment/seasons/four_season_oak_3.png"), preload("res://assets/art/environment/seasons/four_season_oak_4.png")],
+	[preload("res://assets/art/environment/seasons/four_season_pine_1.png"), preload("res://assets/art/environment/seasons/four_season_pine_2.png"),
+		preload("res://assets/art/environment/seasons/four_season_pine_3.png"), preload("res://assets/art/environment/seasons/four_season_pine_4.png")],
+]
+## How much of a tile each kind fills (bushes spill over a little).
+const SHADOW_COLOR := Color(0.05, 0.12, 0.02, 0.3)
+const DEBRIS_FILL := {"weed": 1.2, "stone": 0.95, "branch": 1.0}
+## A young tree's height in world units (it reaches into the tile above).
+const YOUNG_TREE_HEIGHT := 30.0
+## What each kind is called in messages.
+const DEBRIS_NAMES := {"weed": "bush", "stone": "stone", "branch": "branch", "tree": "young tree"}
 ## Soil textures repeat every this many cells (they're seamless).
 const SOIL_CELLS := 3
-## How much debris a new farm starts with (Zheng: scattered randomly).
-const DEBRIS_COUNTS := {"weed": 70, "stone": 35, "branch": 35}
-const DEBRIS_FIELD_CELLS := 2000.0
-## No debris this close (in tiles) to the farmhouse door.
+## A new farm is overgrown: this share of the open field is covered, in this
+## mix (Zheng: scattered randomly). Clearing it all is the first big job, and
+## everything cleared can be shipped.
+const DEBRIS_COVER := 0.8
+const DEBRIS_MIX := {"weed": 0.4, "stone": 0.22, "branch": 0.18, "tree": 0.2}
+## No debris this close (in tiles) to the farmhouse door, or to where the
+## path from the door meets the field.
 const CLEAR_AROUND_DOOR := 5
+const STARTER_CLEARING := 3.2
 ## No tilling where buildings, fences and other objects are within this box
 ## round the tile (world units): the tile and most of its neighbours.
 const KEEP_CLEAR := Vector2(52, 34)
-## Debris the player can't walk through (weeds stay passable).
-const SOLID_DEBRIS := ["stone", "branch"]
+## Debris the player can't walk through (bushes stay passable).
+const SOLID_DEBRIS := ["stone", "branch", "tree"]
 const SOLID_DEBRIS_SIZE := 12.0
 
 ## Colliders for solid debris, on the "world" layer.
@@ -66,6 +84,9 @@ var _drone_jobs: Array[Vector2i] = []
 ## crop id -> CropData, loaded outside _draw(): a texture loaded for the first
 ## time inside _draw() renders as a white box.
 var _crops: Dictionary = {}
+## Young trees shaking after a chop: cell -> seconds left.
+var _shake: Dictionary = {}
+const SHAKE_SECONDS := 0.25
 ## The soil textures cut into SOIL_CELLS x SOIL_CELLS pieces, row by row (Art.cut).
 var _dry_soil: Array[Texture2D] = []
 var _wet_soil: Array[Texture2D] = []
@@ -94,9 +115,15 @@ func _ready() -> void:
 			_scatter_debris()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _has_ripe_crop:
 		queue_redraw()  # animate the sparkles
+	if not _shake.is_empty():
+		for cell: Vector2i in _shake.keys():
+			_shake[cell] -= delta
+			if _shake[cell] <= 0.0:
+				_shake.erase(cell)
+		queue_redraw()
 	var player := get_tree().get_first_node_in_group("player") as Player
 	var target := world_to_cell(player.get_target_position()) if player else Vector2i.MAX
 	_update_drone_area(player, target)
@@ -153,6 +180,18 @@ func can_till(cell: Vector2i, ignore_debris := false) -> bool:
 	if _ground(cell) not in [-1, Terrain.Ground.GRASS, Terrain.Ground.FOREST]:
 		return false
 	return not _near_obstacle(cell)
+
+
+## Open field where debris may lie: like can_till, but right next to a fence
+## or building is fine (it can be cleared there, just not tilled).
+func _can_hold_debris(cell: Vector2i) -> bool:
+	var farm := GameState.farm
+	if not area.has_point(cell) or farm.is_tilled(cell) or farm.has_sprinkler(cell) or farm.debris.has(cell):
+		return false
+	for layer in _blocking_layers:
+		if layer.get_cell_source_id(cell) != -1:
+			return false
+	return _ground(cell) in [-1, Terrain.Ground.GRASS, Terrain.Ground.FOREST] and not _touches_obstacle(cell)
 
 
 ## Something built (a house, fence, tree...) on or right next to the tile.
@@ -263,14 +302,35 @@ func _use_tool(item: ItemData, cell: Vector2i) -> bool:
 
 ## Clears debris with the sickle or the axe.
 func _clear(item: ItemData, cell: Vector2i) -> bool:
-	var cleared := 1 if GameState.farm.clear_debris(cell, item.tool_type) != "" else 0
-	if cleared == 0 and GameState.farm.debris.has(cell):
-		var kind: String = GameState.farm.debris[cell]
+	var kind: String = GameState.farm.debris.get(cell, "")
+	var result := GameState.farm.hit_debris(cell, item.tool_type)
+	if result == "hit":
+		_shake[cell] = SHAKE_SECONDS
+		var left: int = FarmState.HITS[kind] - GameState.farm.chops.get(cell, 0)
+		EventBus.notification_requested.emit("Chop! %d more" % left)
+		return true
+	if result != "":
+		var got := give_drops(result)
+		EventBus.notification_requested.emit("You got %s" % got if got != "" else "Your backpack is full")
+		return true
+	if kind != "":
 		var tool_name := "sickle" if kind == "weed" else "axe"
-		EventBus.notification_requested.emit("Use the %s on this %s" % [tool_name, kind])
-	elif cleared == 0:
+		EventBus.notification_requested.emit("Use the %s on this %s" % [tool_name, DEBRIS_NAMES.get(kind, kind)])
+	else:
 		EventBus.notification_requested.emit("Nothing to clear here")
-	return cleared > 0
+	return false
+
+
+## Puts what clearing `kind` gives in the backpack. Returns "2 wood and 1 stone"
+## (what fitted), or "" if nothing did.
+static func give_drops(kind: String) -> String:
+	var got: Array[String] = []
+	var drops := FarmState.drops_for(kind)
+	for item_id: StringName in drops:
+		var item := Registry.get_item(item_id)
+		if item and GameState.inventory.add_item(item, drops[item_id]) == 0:
+			got.append("%d %s" % [drops[item_id], item.display_name.to_lower()])
+	return " and ".join(got)
 
 
 ## The painted ground type under `cell` (-1 = the map has no ground map).
@@ -284,16 +344,18 @@ func _scatter_debris() -> void:
 	rng.randomize()
 	var door := get_node_or_null("../Entities/FarmhouseDoor") as Node2D
 	var door_cell := world_to_cell(door.global_position) if door else Vector2i(-99, -99)
+	# A small clearing where the path from the door meets the field, to plant the first crop.
+	var gate := door_cell.clamp(area.position, area.end - Vector2i.ONE) if door else Vector2i(-99, -99)
 	var free_cells: Array[Vector2i] = []
 	for x in range(area.position.x, area.end.x):
 		for y in range(area.position.y, area.end.y):
 			var cell := Vector2i(x, y)
-			if (cell - door_cell).length() > CLEAR_AROUND_DOOR and can_till(cell) and not _touches_obstacle(cell):
+			if (cell - door_cell).length() > CLEAR_AROUND_DOOR and (cell - gate).length() > STARTER_CLEARING \
+					and _can_hold_debris(cell):
 				free_cells.append(cell)
-	# The counts are for a field of DEBRIS_FIELD_CELLS; smaller fields get fewer.
-	var share := minf(1.0, float(area.get_area()) / DEBRIS_FIELD_CELLS)
-	for kind: String in DEBRIS_COUNTS:
-		for i in maxi(3, roundi(DEBRIS_COUNTS[kind] * share)):
+	var total := roundi(free_cells.size() * DEBRIS_COVER)
+	for kind: String in DEBRIS_MIX:
+		for i in roundi(total * DEBRIS_MIX[kind]):
 			if free_cells.is_empty():
 				break
 			var cell: Vector2i = free_cells.pop_at(rng.randi() % free_cells.size())
@@ -393,11 +455,19 @@ func _draw() -> void:
 			draw_rect(rect, WET_SOIL_COLOR if tile.watered else SOIL_COLOR)
 		if tile.has_crop():
 			_draw_crop(tile, rect)
+	var trees: Array[Vector2i] = []
 	for cell: Vector2i in GameState.farm.debris:
 		var kind: String = GameState.farm.debris[cell]
+		if kind == "tree":
+			trees.append(cell)
+			continue
 		var texture: Texture2D = DEBRIS_ART.get(kind)
 		if texture:
 			_draw_debris(texture, cell, kind)
+	# Young trees reach into the tile above: draw them last, top row first.
+	trees.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.y < b.y or (a.y == b.y and a.x < b.x))
+	for cell in trees:
+		_draw_young_tree(cell)
 	for cell: Vector2i in GameState.farm.sprinklers:
 		draw_texture_rect(SPRINKLER_ICON, Rect2(cell * CELL_SIZE, Vector2.ONE * CELL_SIZE), false)
 	if _drone_kind != &"":
@@ -442,16 +512,38 @@ func _soil_pieces(texture: Texture2D) -> Array[Texture2D]:
 	return pieces
 
 
+## A young tree standing on the bottom of its cell; oaks and pines mixed, in
+## the season's look; it shakes for a moment after a chop.
+func _draw_young_tree(cell: Vector2i) -> void:
+	var kinds: Array = YOUNG_TREES[posmod(cell.x * 5 + cell.y * 3, YOUNG_TREES.size())]
+	var texture: Texture2D = kinds[clampi(TimeManager.season, 0, kinds.size() - 1)]
+	var size := texture.get_size() * (YOUNG_TREE_HEIGHT / texture.get_height())
+	var bottom := Vector2(cell * CELL_SIZE) + Vector2(CELL_SIZE / 2.0, CELL_SIZE)
+	var shake: float = _shake.get(cell, 0.0)
+	if shake > 0.0:
+		bottom.x += sin(shake * 60.0) * 1.5
+	_draw_shadow(bottom + Vector2(0, -1.5), size.x * 0.32)
+	draw_texture_rect(texture, Rect2(bottom - Vector2(size.x / 2.0, size.y), size), false)
+
+
+## A soft oval shadow on the ground, so debris stands out from the grass.
+func _draw_shadow(center: Vector2, half_width: float) -> void:
+	draw_set_transform(center, 0.0, Vector2(1.0, 0.4))
+	draw_circle(Vector2.ZERO, half_width, SHADOW_COLOR)
+	draw_set_transform(Vector2.ZERO)
+
+
 ## One piece of debris, sitting on the bottom of its cell; every other cell
 ## is mirrored so a field of weeds doesn't look stamped.
 func _draw_debris(texture: Texture2D, cell: Vector2i, kind: String) -> void:
-	var fill := 0.8 if kind == "stone" else 0.95
+	var fill: float = DEBRIS_FILL.get(kind, 0.95)
 	var size := texture.get_size() * (CELL_SIZE * fill / maxf(texture.get_width(), texture.get_height()))
 	var bottom := Vector2(cell * CELL_SIZE) + Vector2(CELL_SIZE / 2.0, CELL_SIZE - 1.0)
 	var rect := Rect2(bottom - Vector2(size.x / 2.0, size.y), size)
 	if posmod(cell.x * 7 + cell.y * 3, 2) == 1:
 		rect.position.x += rect.size.x
 		rect.size.x = -rect.size.x
+	_draw_shadow(bottom + Vector2(0, -1.0), absf(size.x) * 0.42)
 	draw_texture_rect(texture, rect, false)
 
 

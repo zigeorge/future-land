@@ -10,17 +10,33 @@ signal cell_changed(cell: Vector2i)
 var tiles: Dictionary = {}
 ## Placed sprinklers: Vector2i -> how many tiles they water (effective range).
 var sprinklers: Dictionary = {}
-## Weeds, stones and branches on the farm: Vector2i -> "weed" / "stone" / "branch".
+## Bushes, stones, branches and young trees on the farm:
+## Vector2i -> "weed" (a bush) / "stone" / "branch" / "tree".
 var debris: Dictionary = {}
 ## Set once the farm has been scattered with debris (new game).
 var debris_generated := false
+## Chops so far on young trees (not saved: a half-chopped tree heals overnight).
+var chops: Dictionary = {}
 
 ## Which tool clears which debris.
 const CLEARED_BY := {
 	"weed": [ItemData.ToolType.SCYTHE],
 	"branch": [ItemData.ToolType.AXE],
 	"stone": [ItemData.ToolType.AXE, ItemData.ToolType.PICKAXE],  # axe until a pickaxe exists
+	"tree": [ItemData.ToolType.AXE],
 }
+## How many hits each kind takes with a hand tool (drones clear in one go).
+const HITS := {"tree": 3}
+## What clearing gives, to keep or ship: item id -> [least, most].
+const DROPS := {
+	"weed": {"fiber": [1, 1]},
+	"stone": {"stone": [1, 2]},
+	"branch": {"wood": [1, 1]},
+	"tree": {"wood": [2, 3]},
+}
+## A young tree sometimes drops its seed too.
+const TREE_SEEDS: Array[StringName] = [&"acorn", &"pine_cone"]
+const TREE_SEED_CHANCE := 0.2
 
 
 class FarmTile:
@@ -36,6 +52,7 @@ func clear() -> void:
 	tiles.clear()
 	sprinklers.clear()
 	debris.clear()
+	chops.clear()
 	debris_generated = false
 
 
@@ -83,8 +100,33 @@ func clear_debris(cell: Vector2i, tool_type: int) -> String:
 	if kind == "" or not tool_type in CLEARED_BY[kind]:
 		return ""
 	debris.erase(cell)
+	chops.erase(cell)
 	cell_changed.emit(cell)
 	return kind
+
+
+## One hit with a hand tool: "" if the tool can't clear it, "hit" if it takes
+## more hits (a young tree), else the kind cleared.
+func hit_debris(cell: Vector2i, tool_type: int) -> String:
+	var kind: String = debris.get(cell, "")
+	if kind == "" or not tool_type in CLEARED_BY[kind]:
+		return ""
+	var hits: int = chops.get(cell, 0) + 1
+	if hits < HITS.get(kind, 1):
+		chops[cell] = hits
+		return "hit"
+	return clear_debris(cell, tool_type)
+
+
+## What clearing `kind` gives: item id -> how many (random within DROPS).
+static func drops_for(kind: String) -> Dictionary:
+	var got := {}
+	var table: Dictionary = DROPS.get(kind, {})
+	for item_id: String in table:
+		got[StringName(item_id)] = randi_range(table[item_id][0], table[item_id][1])
+	if kind == "tree" and randf() < TREE_SEED_CHANCE:
+		got[TREE_SEEDS.pick_random()] = 1
+	return got
 
 
 func has_sprinkler(cell: Vector2i) -> bool:
@@ -150,6 +192,7 @@ func harvest(cell: Vector2i) -> CropData:
 ## Grows watered crops one day. Crops that can't grow in `season` wither;
 ## returns their names (one entry per tile).
 func advance_day(season: int) -> Array[String]:
+	chops.clear()
 	var withered: Array[String] = []
 	for cell: Vector2i in tiles:
 		var tile: FarmTile = tiles[cell]

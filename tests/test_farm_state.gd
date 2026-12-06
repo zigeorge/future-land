@@ -99,6 +99,34 @@ func test_debris_needs_the_right_tool() -> void:
 	assert_eq(farm.clear_debris(Vector2i(9, 9), ItemData.ToolType.AXE), "branch")
 
 
+func test_young_tree_takes_three_chops() -> void:
+	var farm := FarmState.new()
+	farm.debris[CELL] = "tree"
+	assert_eq(farm.hit_debris(CELL, ItemData.ToolType.SCYTHE), "", "the sickle can't cut a tree")
+	assert_eq(farm.hit_debris(CELL, ItemData.ToolType.AXE), "hit")
+	assert_eq(farm.hit_debris(CELL, ItemData.ToolType.AXE), "hit")
+	assert_eq(farm.hit_debris(CELL, ItemData.ToolType.AXE), "tree", "the 3rd chop fells it")
+	assert_false(farm.debris.has(CELL))
+	farm.debris[CELL] = "tree"
+	farm.hit_debris(CELL, ItemData.ToolType.AXE)
+	farm.advance_day(0)
+	assert_eq(farm.hit_debris(CELL, ItemData.ToolType.AXE), "hit", "a half-chopped tree starts over the next day")
+	assert_eq(farm.hit_debris(Vector2i(9, 9), ItemData.ToolType.AXE), "", "nothing there")
+
+
+func test_clearing_gives_items_to_ship() -> void:
+	assert_eq(FarmState.drops_for("weed"), {&"fiber": 1}, "a bush gives fiber")
+	var stone := FarmState.drops_for("stone")
+	assert_true(stone[&"stone"] >= 1 and stone[&"stone"] <= 2, "a stone gives 1-2 stone")
+	assert_eq(FarmState.drops_for("branch"), {&"wood": 1}, "a branch gives wood")
+	var tree := FarmState.drops_for("tree")
+	assert_true(tree[&"wood"] >= 2 and tree[&"wood"] <= 3, "a young tree gives 2-3 wood")
+	for kind: String in FarmState.DROPS:
+		for item_id: String in FarmState.DROPS[kind]:
+			var item := Registry.get_item(StringName(item_id))
+			assert_true(item != null and item.sell_price > 0, "%s can be shipped" % item_id)
+
+
 func test_debris_is_saved() -> void:
 	var farm := FarmState.new()
 	farm.debris[Vector2i(4, 4)] = "stone"
