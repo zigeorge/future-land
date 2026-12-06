@@ -20,3 +20,30 @@ func test_each_season_has_its_own_event() -> void:
 	assert_eq(Weather.kind_for(day, 1, 2), Weather.Kind.LEAVES)
 	assert_eq(Weather.kind_for(day, 1, 3), Weather.Kind.SNOW)
 	assert_eq(Weather.kind_for(1, 1, 0), Weather.Kind.CLEAR)
+
+
+## Puddles form after 30 minutes of rain and dry 30 minutes after it stops.
+func test_puddles_follow_the_rain() -> void:
+	var saved_day := TimeManager.day_of_year
+	var saved_minutes := TimeManager.minutes
+	var weather := Weather.new()
+	TimeManager.minutes = 8 * 60
+	weather._set_kind(Weather.Kind.RAIN)
+	assert_eq(weather._puddle_level(), 0.0, "no puddles as the rain starts")
+	TimeManager.minutes = 8 * 60 + 20
+	assert_eq(weather._puddle_level(), 0.0, "none after 20 minutes")
+	TimeManager.minutes = 8 * 60 + 50
+	assert_eq(weather._puddle_level(), 1.0, "full puddles once it has rained for a while")
+	weather._set_kind(Weather.Kind.CLEAR)
+	TimeManager.minutes = 9 * 60 + 10
+	assert_eq(weather._puddle_level(), 1.0, "they stay 20 minutes after the rain stops")
+	TimeManager.minutes = 9 * 60 + 40
+	assert_eq(weather._puddle_level(), 0.0, "and are gone 40 minutes after")
+	TimeManager.minutes = 10 * 60
+	weather._set_kind(Weather.Kind.RAIN)
+	TimeManager.minutes = 10 * 60 + 10
+	weather._set_kind(Weather.Kind.CLEAR)
+	assert_eq(weather._puddle_level(), 0.0, "a short shower leaves no puddles")
+	weather.free()
+	TimeManager.day_of_year = saved_day
+	TimeManager.minutes = saved_minutes

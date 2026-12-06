@@ -10,6 +10,8 @@ signal chosen(id: StringName)
 @export var show_backdrop_image := false
 ## Optional text under the title (ending screens).
 @export_multiline var message := ""
+## Chosen when Esc is pressed ("" = Esc does nothing here, e.g. the title).
+var cancel_id: StringName = &""
 
 @onready var title_label: Label = %TitleLabel
 @onready var buttons_box: VBoxContainer = %Buttons
@@ -61,6 +63,10 @@ func focus_first() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if cancel_id != &"" and is_visible_in_tree() and event.is_action_pressed("pause"):
+		get_viewport().set_input_as_handled()
+		chosen.emit(cancel_id)
+		return
 	var focused := get_viewport().gui_get_focus_owner() as Button
 	if focused == null or not is_visible_in_tree() or not buttons_box.is_ancestor_of(focused):
 		return

@@ -10,7 +10,9 @@ extends CanvasLayer
 ## rain waters the farm in the morning.
 ##
 ## On rainy days the level also gets puddles on its paths (some rippling)
-## and splashes around the player.
+## and splashes around the player. Puddles form once it has rained for
+## PUDDLE_AFTER game minutes and dry up PUDDLE_STAY minutes after it stops
+## (the next morning, as rain lasts all day).
 ##
 ## Debug builds: F8 cycles through the weathers to look at them.
 
@@ -39,6 +41,10 @@ const GUSTS := 14
 const RAIN_ART := "res://assets/art/environment/rain/"
 const PUDDLES := 70
 const PUDDLE_WIDTH := Vector2(18, 38)
+const PUDDLE_AFTER := 30.0
+const PUDDLE_STAY := 30.0
+## Game minutes puddles take to fill in or dry up.
+const PUDDLE_FADE := 10.0
 const SPLASHES_PER_SECOND := 26.0
 const SPLASH_WIDTH := 9.0
 const LEAF_COLORS: Array[Color] = [Color(0.86, 0.38, 0.12), Color(0.93, 0.62, 0.16), Color(0.7, 0.22, 0.12), Color(0.62, 0.42, 0.18)]
@@ -55,6 +61,9 @@ var _debug := false
 ## Puddles and splashes in the level (world space) on rainy days.
 var _rain_ground: Node2D
 var _splash_timer := 0.0
+## When the rain started and stopped (game minutes since the game began; -1 = not).
+var _rain_from := -1.0
+var _rain_until := -1.0
 var _retry := 0.0
 ## Today's weather, for anything that isn't the Weather node (music, sounds).
 static var current := Kind.CLEAR
@@ -76,7 +85,7 @@ static func kind_for(day_of_year: int, year: int, season: int) -> Kind:
 
 
 func _ready() -> void:
-	layer = 5
+	layer = 5  # over the world and its lights; under the UI (layer 6): menus, dialogue, the hotbar
 	_canvas.draw.connect(_draw_particles)
 	add_child(_canvas)
 	_debug = OS.is_debug_build()
@@ -102,6 +111,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _start_day(morning: bool) -> void:
 	_day_shown = TimeManager.get_day_number()
 	_set_kind(kind_for(TimeManager.day_of_year, TimeManager.year, TimeManager.season))
+	if kind != Kind.RAIN and _rain_until < 0.0 and _rained_yesterday():
+		_rain_until = _now()  # e.g. loaded the morning after a rainy day
+		_update_rain_ground()
 	if morning and kind != Kind.CLEAR:
 		if kind == Kind.RAIN:
 			for cell: Vector2i in GameState.farm.tiles:
@@ -110,6 +122,12 @@ func _start_day(morning: bool) -> void:
 
 
 func _set_kind(new_kind: Kind) -> void:
+	if new_kind == Kind.RAIN and kind != Kind.RAIN:
+		_rain_from = _now()
+		_rain_until = -1.0
+	elif new_kind != Kind.RAIN:
+		# Rain stopping leaves its puddles for a while, if they had formed.
+		_rain_until = _now() if kind == Kind.RAIN and _puddle_level() > 0.0 else -1.0
 	kind = new_kind
 	current = new_kind
 	EventBus.weather_changed.emit(new_kind)
@@ -131,13 +149,14 @@ func _update_rain_ground() -> void:
 	if _rain_ground and is_instance_valid(_rain_ground):
 		_rain_ground.queue_free()
 	_rain_ground = null
-	var level := get_parent().get("_level") as Node
+	var level := get_parent().get("_level") as Node if get_parent() else null
 	var ground := level.get_node_or_null("GroundDetails") as Node2D if level else null
 	var map := level.get_node_or_null("GroundMap") as TileMapLayer if level else null
-	if kind != Kind.RAIN or ground == null or map == null:
+	if (kind != Kind.RAIN and _rain_until < 0.0) or ground == null or map == null:
 		return
 	_rain_ground = Node2D.new()
 	_rain_ground.name = "RainPuddles"
+	_rain_ground.modulate.a = _puddle_level()
 	_rain_ground.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	ground.add_child(_rain_ground)
 	var spots: Array[Vector2i] = []
@@ -155,7 +174,7 @@ func _update_rain_ground() -> void:
 		puddle.flip_h = rng.randf() < 0.5
 		puddle.modulate.a = 0.85
 		_rain_ground.add_child(puddle)
-		if i % 3 == 0:
+		if i % 3 == 0 and kind == Kind.RAIN:
 			var ripple := AnimatedSprite2D.new()
 			var frames := SpriteFrames.new()
 			for art in _ripple_art:
@@ -211,7 +230,47 @@ func _new_gust(anywhere: bool) -> Array:
 	return [Vector2(x, randf_range(10, SCREEN.y - 10)), randf_range(200, 280), randf_range(50, 110), randf_range(0.35, 0.6)]
 
 
+## Game minutes since the game began (to time the puddles).
+static func _now() -> float:
+	return TimeManager.get_day_number() * 24 * 60.0 + TimeManager.get_exact_minutes()
+
+
+## How full the puddles are, 0 (none) to 1.
+func _puddle_level() -> float:
+	if kind == Kind.RAIN and _rain_from >= 0.0:
+		return clampf((_now() - _rain_from - PUDDLE_AFTER) / PUDDLE_FADE, 0.0, 1.0)
+	if _rain_until >= 0.0:
+		return clampf(1.0 - (_now() - _rain_until - PUDDLE_STAY) / PUDDLE_FADE, 0.0, 1.0)
+	return 0.0
+
+
+func _rained_yesterday() -> bool:
+	var day := TimeManager.day_of_year - 1
+	var year := TimeManager.year
+	if day < 1:
+		day = TimeManager.DAYS_PER_YEAR
+		year -= 1
+	if year < 1:
+		return false
+	return kind_for(day, year, _season_of(day)) == Kind.RAIN
+
+
+static func _season_of(day_of_year: int) -> int:
+	var month := 0
+	var left := day_of_year
+	while month < TimeManager.MONTH_DAYS.size() - 1 and left > TimeManager.MONTH_DAYS[month]:
+		left -= TimeManager.MONTH_DAYS[month]
+		month += 1
+	return month / TimeManager.MONTHS_PER_SEASON
+
+
 func _process(delta: float) -> void:
+	if _rain_ground and is_instance_valid(_rain_ground):
+		_rain_ground.modulate.a = _puddle_level()
+		if kind != Kind.RAIN and _rain_ground.modulate.a <= 0.0 and _now() > _rain_until + PUDDLE_STAY:
+			_rain_until = -1.0
+			_rain_ground.queue_free()
+			_rain_ground = null
 	if kind == Kind.CLEAR:
 		return
 	var speed := 0.0 if get_tree().paused else delta

@@ -112,6 +112,7 @@ func _show_title() -> void:
 
 func _show_pause_menu() -> void:
 	_menu = _open_menu("Paused", false)
+	_menu.cancel_id = &"resume"  # Esc closes it again
 	_menu.add_option(&"resume", "Resume")
 	_menu.add_option(&"save", "Save Game")
 	_menu.add_option(&"online_save", "Save Online")
@@ -161,6 +162,7 @@ func _confirm_exit() -> void:
 	_menu.add_option(&"save_exit", "Save and Exit")
 	_menu.add_option(&"exit", "Exit without saving")
 	_menu.add_option(&"cancel", "Cancel")
+	_menu.cancel_id = &"cancel"
 	match await _choose():
 		&"save_exit":
 			SaveManager.save_game()
