@@ -11,10 +11,15 @@ const DEBT_PER_HOUR := 1000
 const BOARD_DISTANCE := 44.0  # from the saucer's foot
 const LAND_DISTANCE := 40.0   # from the pad
 const SPEED := 170.0
-const HOVER := 34.0           # flying height above its shadow
+const HOVER := 26.0           # flying height above its shadow
+## The pad without the saucer drawn on it, while the saucer is away.
+const EMPTY_PAD := preload("res://assets/art/environment/world/hover_landing_pad_empty.png")
 
-## The parked saucer picture on the pad.
+## The saucer that flies. While parked it's hidden: the pad's own picture
+## shows the saucer standing on it.
 @export var saucer: Sprite2D
+## The campus pad (a prop whose picture has the saucer on it).
+@export var pad: Node2D
 ## Alexander at the campus (no joyrides while he's there).
 @export var owner_npc: NPC
 
@@ -25,11 +30,16 @@ var _charged := 0      # debt already added for this flight
 var _shadow: Node2D
 var _bob := 0.0
 var _mask := 0         # the player's collision mask while on foot
+var _parked_pad: Texture2D  # the pad's picture with the saucer on it
 
 
 func _ready() -> void:
 	if saucer:
 		_pad = saucer.global_position
+		saucer.scale = Vector2.ONE * SaucerArrival.SAUCER_WIDTH / saucer.texture.get_width()
+		saucer.visible = false
+	if pad:
+		_parked_pad = _pad_sprite().texture
 	EventBus.time_ticked.connect(func(_d: int, _h: int, _m: int) -> void:
 		if flying:
 			_minutes += TimeManager.MINUTES_PER_TICK
@@ -75,7 +85,11 @@ func _take_off(player: Player) -> void:
 	player.visible = false
 	_mask = player.collision_mask
 	player.collision_mask = 0  # over walls, water, trees and people
+	player.global_position = _pad  # it lifts off from the pad
 	saucer.z_index = 20
+	saucer.visible = true
+	if pad:
+		_pad_sprite().texture = EMPTY_PAD
 	_shadow = Node2D.new()
 	_shadow.draw.connect(func() -> void:
 		_shadow.draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.32))
@@ -103,6 +117,10 @@ func _physics_process(delta: float) -> void:
 	_shadow.global_position = target
 
 
+func _pad_sprite() -> Sprite2D:
+	return pad.get_node("Sprite2D") as Sprite2D
+
+
 ## Adds the debt for each started hour in the air.
 func _charge() -> void:
 	var owed := ceili(_minutes / 60.0) * DEBT_PER_HOUR
@@ -120,6 +138,9 @@ func _land() -> void:
 	flying = false
 	saucer.global_position = _pad
 	saucer.z_index = 0
+	saucer.visible = false
+	if pad:
+		_pad_sprite().texture = _parked_pad
 	if _shadow:
 		_shadow.queue_free()
 		_shadow = null

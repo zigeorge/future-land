@@ -922,17 +922,17 @@ position = Vector2(1920, 512)
 position = Vector2(2160, 512)
 
 [node name="HoverPad" type="StaticBody2D" parent="Entities" unique_id=935546222 instance=ExtResource("98_2o5od")]
-position = Vector2(2178, 688)
+position = Vector2(1876, 449)
 
 [node name="ParkedSaucer" type="Sprite2D" parent="Entities" unique_id=114838609]
 texture_filter = 4
-position = Vector2(2178, 686)
+position = Vector2(1876, 447)
 scale = Vector2(0.13541667, 0.13541667)
 texture = ExtResource("99_6bhr4")
 offset = Vector2(0, -269)
 
 [node name="AlexanderCampus" type="CharacterBody2D" parent="Entities" unique_id=1761440229 instance=ExtResource("48_70ktv")]
-position = Vector2(2180, 705)
+position = Vector2(1878, 466)
 scale = Vector2(1.15, 1.15)
 collision_layer = 4
 collision_mask = 3
@@ -2963,9 +2963,10 @@ position = Vector2(858, 574)
 script = ExtResource("147_2mv2m")
 area = Rect2(774, 574, 100, 58)
 
-[node name="SaucerFlight" type="Node2D" parent="." unique_id=1567163895 node_paths=PackedStringArray("saucer", "owner_npc")]
+[node name="SaucerFlight" type="Node2D" parent="." unique_id=1567163895 node_paths=PackedStringArray("saucer", "pad", "owner_npc")]
 script = ExtResource("148_x26xb")
 saucer = NodePath("../Entities/ParkedSaucer")
+pad = NodePath("../Entities/HoverPad")
 owner_npc = NodePath("../Entities/AlexanderCampus")
 
 [node name="QuestMarkers" type="Node2D" parent="." unique_id=1812400014]

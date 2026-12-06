@@ -10,7 +10,9 @@ extends Node2D
 ## auto_talk is switched off (this scene starts the conversation instead).
 
 const SAUCER := preload("res://assets/art/environment/world/flying_saucer.png")
-const SAUCER_WIDTH := 104.0
+## Alexander's saucer, as wide as the one parked on the campus pad (the
+## pad's picture: hover_vehicle_on_its_landing_pad.png), wherever it is seen.
+const SAUCER_WIDTH := 66.0
 const FLY_IN := Vector2(260, -300)   # where the saucer comes from, from the landing spot
 const FLY_SECONDS := 2.4
 const BUILD := 1.15                  # Alexander is a bit bigger than other people
