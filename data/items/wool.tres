@@ -11,4 +11,4 @@ display_name = "Wool"
 description = "Soft wool from your sheep. Ship it or sell it to Oliver."
 category = 5
 level = 1
-sell_price = 330
+sell_price = 250

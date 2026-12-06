@@ -108,6 +108,9 @@ func _build_list() -> void:
 	if shop_id == &"livestock":
 		for kind: String in Livestock.kinds():
 			_add_animal_row(kind)
+		for kind: String in Livestock.kinds():
+			if GameState.animals.any(func(a: Dictionary) -> bool: return a["kind"] == kind and Livestock.stage(a) == Livestock.Stage.ADULT):
+				_add_sell_animal_row(kind)
 	for item in items_for(shop_id):
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
@@ -166,8 +169,9 @@ func _add_animal_row(kind: String) -> void:
 	var feed := Registry.get_item(StringName(info["feed"]))
 	var product := Registry.get_item(StringName(info["product"]))
 	var every := int(info["every"])
+	var product_name := product.display_name.to_lower()
 	var description := "Eats %s. Grown up after %d fed days, then %s %s." % [
-		feed.display_name.to_lower(), int(info["adult_from"]) - 1, product.display_name.to_lower(),
+		feed.display_name.to_lower(), int(info["adult_from"]) - 1, ("an " if product_name[0] in "aeiou" else "") + product_name,
 		"every day" if every == 1 else "every %d days" % every]
 	var shown := _shown(kind, info["name"], description, info["price"], info["icon"])
 	_add_special_row(shown, "animal", func() -> bool:
@@ -176,6 +180,19 @@ func _add_animal_row(kind: String) -> void:
 		EventBus.notification_requested.emit("Your %s is in the pen by the barn (%d / %d animals)" % [
 			str(info["name"]).to_lower(), GameState.animals.size(), Livestock.capacity()])
 		return true)
+
+
+## Oliver buys grown animals back for more than they cost.
+func _add_sell_animal_row(kind: String) -> void:
+	var info := Livestock.info(kind)
+	var grown := GameState.animals.filter(func(a: Dictionary) -> bool: return a["kind"] == kind and Livestock.stage(a) == Livestock.Stage.ADULT).size()
+	var shown := _shown(kind, "Grown " + str(info["name"]).to_lower(), "You have %d grown %s. Oliver pays more than they cost." % [grown, str(info["name"]).to_lower() + ("" if grown == 1 or kind == "sheep" else "s")], info["sell"], info["icon"])
+	_add_special_row(shown, "sell", func() -> bool:
+		if not GameState.sell_animal(kind):
+			return false
+		EventBus.notification_requested.emit("Sold a grown %s for %d g" % [str(info["name"]).to_lower(), int(info["sell"])])
+		_rebuild.call_deferred()
+		return true, "Sell")
 
 
 func _shown(id: Variant, title: Variant, description: Variant, price: Variant, icon: Variant) -> ItemData:
@@ -191,7 +208,7 @@ func _shown(id: Variant, title: Variant, description: Variant, price: Variant, i
 
 ## A row for something that isn't an item (an upgrade, an animal): `buy`
 ## returns whether it was bought.
-func _add_special_row(shown: ItemData, kind: String, buy: Callable) -> void:
+func _add_special_row(shown: ItemData, kind: String, buy: Callable, button_text := "Buy") -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	var slot := ItemSlot.new()
@@ -215,12 +232,12 @@ func _add_special_row(shown: ItemData, kind: String, buy: Callable) -> void:
 	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(price)
 	var button := Button.new()
-	button.text = "Buy"
+	button.text = button_text
 	button.custom_minimum_size = Vector2(32, 0)
 	button.pressed.connect(func() -> void: AudioManager.play_ui(&"confirm" if buy.call() else &"error"))
 	row.add_child(button)
 	list.add_child(row)
-	_rows.append({"item": shown, "buttons": [button] as Array[Button], "price": price})
+	_rows.append({"item": shown, "buttons": [button] as Array[Button], "price": price, "sell": button_text == "Sell"})
 
 
 func _rebuild() -> void:
@@ -246,6 +263,8 @@ func _refresh() -> void:
 	money_label.text = "%s g" % GameState.format_money(GameState.money)
 	for row in _rows:
 		var item: ItemData = row["item"]
+		if row.get("sell", false):
+			continue
 		for button: Button in row["buttons"]:
 			var amount := 1 if button.text == "Buy" else 5
 			button.disabled = GameState.money < item.buy_price * amount

@@ -59,7 +59,7 @@ func test_buying_filling_and_collecting() -> void:
 	var saved := GameState.get_save_data()
 	GameState.animals = []
 	GameState.trough = {}
-	GameState.money = 450
+	GameState.money = 350
 	assert_true(GameState.buy_animal("chicken"))
 	assert_eq(GameState.money, 50)
 	assert_false(GameState.buy_animal("cow"), "not enough money")
@@ -77,4 +77,11 @@ func test_buying_filling_and_collecting() -> void:
 	assert_eq(GameState.inventory.count_item(&"egg"), eggs + 1)
 	assert_false(GameState.collect_product(0), "only once")
 	assert_true("egg" in GameState.progress.get("livestock", []))
+	# Oliver buys grown animals back.
+	assert_false(GameState.sell_animal("chicken"), "no grown chicken yet")
+	GameState.animals[2]["age"] = 10
+	var money := GameState.money
+	assert_true(GameState.sell_animal("chicken"))
+	assert_eq(GameState.money, money + 450)
+	assert_eq(GameState.animals.size(), Livestock.capacity() - 1)
 	GameState.load_save_data(saved)

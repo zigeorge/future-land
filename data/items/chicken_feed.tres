@@ -11,6 +11,6 @@ display_name = "Chicken Feed"
 description = "Grain for chickens. Put it in the feeding trough by your barn: each chicken eats one a day."
 category = 0
 level = 1
-buy_price = 10
+buy_price = 15
 shop = &"livestock"
 sell_price = 5

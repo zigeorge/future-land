@@ -1,9 +1,10 @@
 {
+  "generated_from": "docs/Future_Land_Animal_List.xlsx (prices, growth, products)",
   "capacity": 8,
   "animals": {
     "chicken": {
       "name": "Chicken",
-      "price": 400,
+      "price": 300,
       "feed": "chicken_feed",
       "product": "egg",
       "every": 1,
@@ -15,11 +16,12 @@
         14
       ],
       "sound": "chicken",
-      "icon": "res://assets/art/animals/chicken_adult.png"
+      "icon": "res://assets/art/animals/chicken_adult.png",
+      "sell": 450
     },
     "sheep": {
       "name": "Sheep",
-      "price": 1000,
+      "price": 1500,
       "feed": "sheep_grass",
       "product": "wool",
       "every": 3,
@@ -31,11 +33,12 @@
         20
       ],
       "sound": "sheep",
-      "icon": "res://assets/art/animals/sheep_adult.png"
+      "icon": "res://assets/art/animals/sheep_adult.png",
+      "sell": 2200
     },
     "cow": {
       "name": "Cow",
-      "price": 1500,
+      "price": 1000,
       "feed": "cow_hay",
       "product": "milk",
       "every": 1,
@@ -47,7 +50,8 @@
         26
       ],
       "sound": "",
-      "icon": "res://assets/art/animals/cow_adult.png"
+      "icon": "res://assets/art/animals/cow_adult.png",
+      "sell": 1500
     }
   }
 }

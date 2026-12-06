@@ -354,6 +354,18 @@ func buy_animal(kind: String) -> bool:
 	return true
 
 
+## Sells a grown animal of `kind` back to Oliver (the one that's been in
+## the pen longest). False if there's none.
+func sell_animal(kind: String) -> bool:
+	for i in animals.size():
+		if animals[i]["kind"] == kind and Livestock.stage(animals[i]) == Livestock.Stage.ADULT:
+			money += int(Livestock.info(kind)["sell"])
+			animals.remove_at(i)
+			EventBus.animals_changed.emit()
+			return true
+	return false
+
+
 ## Puts every feed the player carries into the trough; returns how many.
 func fill_trough() -> int:
 	var added := 0
