@@ -33,6 +33,7 @@ var _time := 0.0
 
 
 func _ready() -> void:
+	(func() -> void: PopupClose.add_button(self, _close)).call_deferred()  # the X (#32)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	position = Vector2.ZERO
 	size = SCREEN
@@ -71,7 +72,7 @@ func _ready() -> void:
 	_marker.draw.connect(_draw_marker)
 	add_child(_marker)  # over the picture and the names
 	var hint := Label.new()
-	hint.text = "M or Esc to close"
+	hint.text = "M, Q or Esc to close"
 	hint.add_theme_font_size_override("font_size", 8)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.size = Vector2(SCREEN.x, 10)
@@ -102,7 +103,11 @@ func _draw_marker() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_map") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("toggle_map") or PopupClose.is_close(event):
 		get_viewport().set_input_as_handled()
-		closed.emit()
-		queue_free()
+		_close()
+
+
+func _close() -> void:
+	closed.emit()
+	queue_free()

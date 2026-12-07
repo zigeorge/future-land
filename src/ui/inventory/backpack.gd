@@ -30,6 +30,7 @@ var bin_open := false:
 
 
 func _ready() -> void:
+	(func() -> void: PopupClose.add_button(self, close)).call_deferred()  # the X (#32)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	grid.slot_pressed.connect(_on_slot_pressed)
 	grid.cursor_moved.connect(func(_index: int) -> void: _show_details())
@@ -44,7 +45,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_inventory") or event.is_action_pressed("pause"):
+	if event.is_action_pressed("toggle_inventory") or PopupClose.is_close(event):
 		close()
 	elif not grid.handle_cursor_input(event):
 		return
@@ -94,11 +95,11 @@ func _show_details() -> void:
 	sell_one_button.disabled = not can_sell
 	sell_all_button.disabled = not can_sell or count < 2
 	if bin_open:
-		hint_label.text = "In the bin: %s g, sold overnight  -  choose an item, then Ship  -  Esc to close" % GameState.format_money(GameState.shipping_value())
+		hint_label.text = "In the bin: %s g, sold overnight  -  choose an item, then Ship  -  Q / Esc to close" % GameState.format_money(GameState.shipping_value())
 	elif grid.selected != -1:
 		hint_label.text = "Choose where to move it  -  same slot to cancel"
 	else:
-		hint_label.text = "Click an item (or arrows + E) to see it and move it  -  I / Esc to close"
+		hint_label.text = "Click an item (or arrows + E) to see it and move it  -  I, Q or Esc to close"
 
 
 func _sell(all: bool) -> void:

@@ -27,6 +27,8 @@ var cancel_id: StringName = &""
 
 
 func _ready() -> void:
+	# The X, where Esc does something (the pause menu, not the title; #32).
+	_add_close.call_deferred()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	title_label.text = title
 	backdrop.visible = show_backdrop_image
@@ -87,6 +89,11 @@ func _float_logo(logo: TextureRect, rest_y: float) -> void:
 	sway.tween_property(logo, "rotation", -0.015, 2.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
+func _add_close() -> void:
+	if cancel_id != &"":
+		PopupClose.add_button(self, func() -> void: chosen.emit(cancel_id))
+
+
 ## Adds a button; disabled buttons are shown greyed out.
 func add_option(id: StringName, label: String, enabled := true) -> void:
 	var button := Button.new()
@@ -105,7 +112,7 @@ func focus_first() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if cancel_id != &"" and is_visible_in_tree() and event.is_action_pressed("pause"):
+	if cancel_id != &"" and is_visible_in_tree() and PopupClose.is_close(event):
 		get_viewport().set_input_as_handled()
 		chosen.emit(cancel_id)
 		return

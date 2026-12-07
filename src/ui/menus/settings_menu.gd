@@ -21,6 +21,7 @@ var _rows: Array[Control] = []
 
 
 func _ready() -> void:
+	(func() -> void: PopupClose.add_button(self, _close)).call_deferred()  # the X (#32)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var dim := ColorRect.new()
@@ -113,7 +114,7 @@ func _close() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var focused := get_viewport().gui_get_focus_owner()
-	if event.is_action_pressed("pause"):
+	if PopupClose.is_close(event):
 		_close()
 	elif event.is_action_pressed("move_down") or event.is_action_pressed("move_up"):
 		var step := 1 if event.is_action_pressed("move_down") else -1

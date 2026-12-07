@@ -74,7 +74,7 @@ modulate = Color(1, 1, 1, 0.7)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 7
-text = "Arrows / W S and E, or click  -  Esc to leave"
+text = "Arrows / W S and E, or click  -  Q / Esc to leave"
 
 [node name="SellButton" type="Button" parent="Panel/VBox/Footer"]
 unique_name_in_owner = true

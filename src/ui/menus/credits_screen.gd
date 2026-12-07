@@ -23,6 +23,7 @@ var _done := false
 
 
 func _ready() -> void:
+	(func() -> void: PopupClose.add_button(self, _finish)).call_deferred()  # the X (#32)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var picture := TextureRect.new()
@@ -64,7 +65,7 @@ func _ready() -> void:
 	_roll.size.x = view.x
 	_roll.position = Vector2(0, view.y)
 	var hint := Label.new()
-	hint.text = "Esc to skip"
+	hint.text = "Q / Esc to skip"
 	hint.add_theme_font_size_override("font_size", 7)
 	hint.modulate = Color(1, 1, 1, 0.6)
 	hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -83,7 +84,7 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("interact") \
+	if PopupClose.is_close(event) or event.is_action_pressed("interact") \
 			or (event is InputEventMouseButton and event.pressed):
 		get_viewport().set_input_as_handled()
 		_finish()

@@ -23,6 +23,7 @@ var _rows: Array[Dictionary] = []
 
 
 func _ready() -> void:
+	(func() -> void: PopupClose.add_button(self, close)).call_deferred()  # the X (#32)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	title_label.text = "%s's shop" % Registry.get_npc_name(OWNERS.get(shop_id, String(shop_id).capitalize()))
 	sell_button.pressed.connect(_open_backpack)
@@ -37,7 +38,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if get_node_or_null("Backpack"):
 		return  # The backpack on top handles its own keys.
-	if event.is_action_pressed("pause") or event.is_action_pressed("toggle_inventory"):
+	if PopupClose.is_close(event) or event.is_action_pressed("toggle_inventory"):
 		close()
 	elif event.is_action_pressed("move_down") or event.is_action_pressed("move_up"):
 		_move_focus(1 if event.is_action_pressed("move_down") else -1)

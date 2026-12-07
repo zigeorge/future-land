@@ -15,6 +15,7 @@ var _back: Button
 
 
 func _ready() -> void:
+	(func() -> void: PopupClose.add_button(self, _close)).call_deferred()  # the X (#32)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var dim := ColorRect.new()
@@ -112,6 +113,6 @@ func _close() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") or event.is_action_pressed("advance_dialogue"):
+	if PopupClose.is_close(event) or event.is_action_pressed("advance_dialogue"):
 		_close()
 		get_viewport().set_input_as_handled()
