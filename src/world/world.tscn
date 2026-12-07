@@ -986,6 +986,7 @@ repeat_dialogue_id = &"repeatable_shop_greeting_fisherman"
 greetings = PackedStringArray()
 appear_from_day = 7
 walk_sheet = ExtResource("102_f4m0b")
+build = Vector2(1.25, 1.15)
 
 [node name="TreePalm" type="StaticBody2D" parent="Entities" unique_id=1691335755 instance=ExtResource("103_337s3")]
 position = Vector2(2024, 1164)

@@ -13,7 +13,7 @@ static func has_schedule(node_name: String) -> bool:
 
 
 ## The block that applies now for `node_name`, or {} when they aren't out.
-## The result has "area" (a Rect2) and "mode" ("wander" or "stand").
+## The result has "area" (a Rect2) and "mode" ("wander", "stand" or "fish").
 static func block_for(node_name: String, hour: int, weekday: int, season: int, weather: int) -> Dictionary:
 	for block: Dictionary in _schedules().get(node_name, []):
 		if hour < int(block["from"]) or hour >= int(block["to"]):

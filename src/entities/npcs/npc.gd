@@ -57,6 +57,10 @@ const AUTO_TALK_DISTANCE := 200.0
 ## ...or a horizontal strip of idle frames, each twice as tall as wide.
 @export var sprite_texture: Texture2D
 @export var idle_fps := 2.0
+## The character's build next to the player: x = width (bulk), y = height.
+## The art is drawn to fill its frame, so everyone comes out the player's
+## size; this makes Jack big and broad, someone short shorter, and so on.
+@export var build := Vector2.ONE
 
 @export_group("Walking")
 @export var wanders := false
@@ -137,7 +141,7 @@ func _follow_schedule(anywhere := false) -> void:
 		return  # they leave once the player looks away
 	if key != "":
 		var area: Rect2 = block["area"]
-		var spot: Variant = area.get_center() if block["mode"] == "stand" else _spot_in(area, anywhere)
+		var spot: Variant = area.get_center() if block["mode"] in ["stand", "fish"] else _spot_in(area, anywhere)
 		if spot == null or (not anywhere and _on_screen(spot)):
 			return  # try again when the place is out of sight
 		global_position = spot
@@ -145,8 +149,24 @@ func _follow_schedule(anywhere := false) -> void:
 		wanders = block["mode"] == "wander"
 		_target = null
 		_rest = randf_range(0.5, 3.0)
+		if block["mode"] == "fish":
+			facing = Vector2.DOWN
+			_animate(false)
+	_set_fishing(key != "" and block["mode"] == "fish")
 	_block_key = key
 	_refresh_presence()
+
+
+## Fishing (a schedule block with mode "fish"): a rod and a line out over
+## the water (NpcFishing).
+func _set_fishing(on: bool) -> void:
+	var rod := get_node_or_null("Fishing")
+	if on and rod == null:
+		rod = NpcFishing.new()
+		rod.name = "Fishing"
+		add_child(rod)
+	elif not on and rod:
+		rod.queue_free()
 
 
 ## A random free point in `area` (not inside a fountain, tree or wall) that
@@ -358,7 +378,12 @@ func _setup_sprite() -> void:
 	var first := frames.get_frame_texture(frames.get_animation_names()[0], 0)
 	if first:
 		Art.fit_sprite(sprite, first.get_size(), WORLD_FRAME_SIZE)
+	sprite.scale *= build
 	_sprite_scale = sprite.scale
+	# The name stays just above the head.
+	var lift := (build.y - 1.0) * WORLD_FRAME_SIZE.y
+	name_label.offset_top -= lift
+	name_label.offset_bottom -= lift
 	var names := frames.get_animation_names()
 	if not names.is_empty():
 		sprite.play(&"idle_down" if frames.has_animation(&"idle_down") else StringName(names[0]))

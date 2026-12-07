@@ -1,5 +1,5 @@
 {
- "about": "Where and when the villagers are out (the user's design, 5 December). For each NPC node in world.tscn, a list of blocks: from/to (hours, 'to' not included), days ('all', 'weekdays' = days 1-5 of each 7-day week, 'weekends'), optional seasons (0 spring, 1 summer, 2 autumn, 3 winter), optional not_weather (clear, rain, wind, leaves, snow), area (from 'areas', world units) and mode ('wander' or 'stand'). Outside its blocks an NPC isn't out. NPCs only appear, leave or move while off screen.",
+ "about": "Where and when the villagers are out (the user's design, 5 December). For each NPC node in world.tscn, a list of blocks: from/to (hours, 'to' not included), days ('all', 'weekdays' = days 1-5 of each 7-day week, 'weekends'), optional seasons (0 spring, 1 summer, 2 autumn, 3 winter), optional not_weather (clear, rain, wind, leaves, snow), area (from 'areas', world units) and mode ('wander', 'stand', or 'fish': stand facing the water with a rod). Outside its blocks an NPC isn't out. NPCs only appear, leave or move while off screen.",
  "areas": {
   "village_centre": [
    1136,
@@ -54,6 +54,24 @@
    700,
    20,
    10
+  ],
+  "tavern_deck": [
+   1205,
+   1226,
+   110,
+   12
+  ],
+  "pier_walk": [
+   1250,
+   1280,
+   8,
+   95
+  ],
+  "pier_end": [
+   1250,
+   1386,
+   8,
+   6
   ]
  },
  "schedules": {
@@ -285,6 +303,52 @@
     "not_weather": [
      "snow"
     ]
+   }
+  ],
+  "Jack": [
+   {
+    "from": 6,
+    "to": 9,
+    "not_weather": [
+     "rain",
+     "snow"
+    ],
+    "area": "pier_end",
+    "mode": "fish"
+   },
+   {
+    "from": 6,
+    "to": 9,
+    "area": "tavern_deck",
+    "mode": "wander"
+   },
+   {
+    "from": 9,
+    "to": 12,
+    "area": "tavern_deck",
+    "mode": "wander"
+   },
+   {
+    "from": 12,
+    "to": 14,
+    "area": "pier_walk",
+    "mode": "wander"
+   },
+   {
+    "from": 14,
+    "to": 17,
+    "not_weather": [
+     "rain",
+     "snow"
+    ],
+    "area": "pier_end",
+    "mode": "fish"
+   },
+   {
+    "from": 14,
+    "to": 21,
+    "area": "tavern_deck",
+    "mode": "wander"
    }
   ]
  }
