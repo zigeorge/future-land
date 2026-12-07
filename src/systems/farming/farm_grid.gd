@@ -49,11 +49,11 @@ const YOUNG_TREES := [
 const SHADOW_COLOR := Color(0.05, 0.12, 0.02, 0.3)
 ## How much of a tile each kind fills: each stays on its own tile.
 const DEBRIS_FILL := {"weed": 1.0, "stone": 0.95, "branch": 1.0}
-## A young tree's height in world units. Its top reaches into the two rows
+## A young tree's height in world units. Its top reaches into the three rows
 ## above, a tile to each side, so nothing else is scattered there; it stands
 ## among the characters (in Entities) so someone walking behind it is hidden.
-const YOUNG_TREE_HEIGHT := 38.0
-const TREE_REACH := 2
+const YOUNG_TREE_HEIGHT := 48.0  # a bit taller than the player (about 43)
+const TREE_REACH := 3
 ## What each kind is called in messages.
 const DEBRIS_NAMES := {"weed": "bush", "stone": "stone", "branch": "branch", "tree": "young tree"}
 ## Soil textures repeat every this many cells (they're seamless).
@@ -115,7 +115,9 @@ func _ready() -> void:
 	_debris_body.collision_mask = 0
 	add_child(_debris_body)
 	EventBus.farm_changed.connect(func(_cell: Vector2i) -> void: _refresh())
-	EventBus.game_loaded.connect(_refresh)
+	EventBus.game_loaded.connect(func() -> void:
+		_clear_under_trees()
+		_refresh())
 	_refresh()
 	if not GameState.farm.debris_generated:
 		# Wait a physics frame so buildings and trees can be detected.
@@ -373,8 +375,14 @@ func _scatter_debris() -> void:
 	# Young trees first: the tiles their tops reach into stay clear.
 	var under_trees := roundi(free_cells.size() * TREE_SHARE)
 	var used := 0
-	while used < under_trees and not free_cells.is_empty():
-		var cell: Vector2i = free_cells.pop_at(rng.randi() % free_cells.size())
+	var no_tree := {}  # a tree here would cover one already standing
+	var tries := 0
+	while used < under_trees and not free_cells.is_empty() and tries < 4000:
+		tries += 1
+		var cell: Vector2i = free_cells[rng.randi() % free_cells.size()]
+		if no_tree.has(cell):
+			continue
+		free_cells.erase(cell)
 		farm.debris[cell] = "tree"
 		used += 1
 		for up in range(1, TREE_REACH + 1):
@@ -382,6 +390,7 @@ func _scatter_debris() -> void:
 				if free_cells.has(cell + Vector2i(side, -up)):
 					free_cells.erase(cell + Vector2i(side, -up))
 					used += 1
+				no_tree[cell + Vector2i(side, up)] = true
 	var total := roundi(free_cells.size() * DEBRIS_COVER)
 	for kind: String in DEBRIS_MIX:
 		for i in roundi(total * DEBRIS_MIX[kind]):
@@ -391,6 +400,20 @@ func _scatter_debris() -> void:
 	farm.debris_generated = true
 	_sync_debris_shapes()
 	queue_redraw()
+
+
+## One thing per tile: nothing lies under a young tree's top (saves from
+## before the trees grew taller may have something there).
+func _clear_under_trees() -> void:
+	var debris := GameState.farm.debris
+	for cell: Vector2i in debris.keys():
+		if debris.get(cell) != "tree":
+			continue
+		for up in range(1, TREE_REACH + 1):
+			for side in [-1, 0, 1]:
+				var under: Vector2i = cell + Vector2i(side, -up)
+				if debris.has(under) and debris[under] != "tree":
+					debris.erase(under)
 
 
 ## Adds or removes colliders so they match the solid debris on the farm.
