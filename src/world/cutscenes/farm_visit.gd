@@ -129,15 +129,46 @@ func _leave(exit: Vector2) -> void:
 	npc.visible = true
 	await _stroll(Vector2(npc.global_position.x, ROAD_Y))
 	await _stroll(exit)
+	if not by_car:
+		await _walk_out_of_sight()
 	npc.visible = false
 	npc.global_position = PARKED
 	npc.walk_speed = NPC.WALK_SPEED
 	if _car:
+		(_car as Sprite2D).flip_h = true  # it turns round and drives off forwards
 		var away := create_tween()
 		away.tween_property(_car, "global_position:x", _car.global_position.x + OFF_SCREEN + 120, (OFF_SCREEN + 120) / CAR_SPEED)
 		await away.finished
 		_car.queue_free()
 		_car = null
+
+
+## On along the road towards the village while the player can see them
+## (they vanished in plain sight in front of the livestock store if the
+## player walked along); if the player follows all the way, up to their own
+## place in the village, where their village self takes over.
+func _walk_out_of_sight() -> void:
+	var home := _village_self()
+	for step in 60:
+		if not _in_view(npc.global_position):
+			return
+		if home and absf(home.global_position.x - npc.global_position.x) < 70.0:
+			await _stroll(home.global_position)
+			return
+		await _stroll(Vector2(npc.global_position.x + 48.0, ROAD_Y))
+
+
+## The same character living in the village (Marcus at his shop...), if any.
+func _village_self() -> Node2D:
+	for other in npc.get_parent().get_children():
+		if other != npc and other is NPC and (other as NPC).npc_name == npc.npc_name and (other as NPC).should_be_present():
+			return other
+	return null
+
+
+func _in_view(point: Vector2) -> bool:
+	var screen := get_viewport().get_canvas_transform() * point
+	return get_viewport().get_visible_rect().grow(24.0).has_point(screen)
 
 
 ## Drives along the road to a stop a little way from the player; returns
