@@ -1,0 +1,287 @@
+{
+	"demo": true,
+	"state": {
+		"animals": [
+			{
+				"age": 7,
+				"hungry": false,
+				"kind": "chicken",
+				"ready": true,
+				"since": 0
+			},
+			{
+				"age": 7,
+				"hungry": false,
+				"kind": "chicken",
+				"ready": true,
+				"since": 0
+			}
+		],
+		"avatar_accessories": {},
+		"avatar_colors": {},
+		"avatar_id": "avatar_4",
+		"energy": 270,
+		"farm": {
+			"22,35": {
+				"crop_id": "potato",
+				"days_grown": 5,
+				"watered": true
+			},
+			"22,36": {
+				"crop_id": "potato",
+				"days_grown": 5,
+				"watered": true
+			},
+			"22,37": {
+				"crop_id": "potato",
+				"days_grown": 5,
+				"watered": true
+			},
+			"22,38": {
+				"crop_id": "potato",
+				"days_grown": 5,
+				"watered": true
+			},
+			"23,35": {
+				"crop_id": "potato",
+				"days_grown": 4,
+				"watered": true
+			},
+			"23,36": {
+				"crop_id": "potato",
+				"days_grown": 4,
+				"watered": true
+			},
+			"23,37": {
+				"crop_id": "potato",
+				"days_grown": 4,
+				"watered": true
+			},
+			"23,38": {
+				"crop_id": "potato",
+				"days_grown": 4,
+				"watered": true
+			},
+			"24,35": {
+				"crop_id": "potato",
+				"days_grown": 3,
+				"watered": true
+			},
+			"24,36": {
+				"crop_id": "potato",
+				"days_grown": 3,
+				"watered": true
+			},
+			"24,37": {
+				"crop_id": "potato",
+				"days_grown": 3,
+				"watered": true
+			},
+			"24,38": {
+				"crop_id": "potato",
+				"days_grown": 3,
+				"watered": true
+			},
+			"25,35": {
+				"crop_id": "potato",
+				"days_grown": 5,
+				"watered": true
+			},
+			"25,36": {
+				"crop_id": "potato",
+				"days_grown": 5,
+				"watered": true
+			},
+			"25,37": {
+				"crop_id": "potato",
+				"days_grown": 5,
+				"watered": true
+			},
+			"25,38": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"26,35": {
+				"crop_id": "potato",
+				"days_grown": 4,
+				"watered": true
+			},
+			"26,36": {
+				"crop_id": "potato",
+				"days_grown": 4,
+				"watered": true
+			},
+			"26,37": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"26,38": {
+				"crop_id": "potato",
+				"days_grown": 4,
+				"watered": true
+			},
+			"27,35": {
+				"crop_id": "potato",
+				"days_grown": 3,
+				"watered": true
+			},
+			"27,36": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"27,37": {
+				"crop_id": "potato",
+				"days_grown": 3,
+				"watered": true
+			},
+			"27,38": {
+				"crop_id": "potato",
+				"days_grown": 3,
+				"watered": true
+			},
+			"_debris": {},
+			"_debris_generated": true
+		},
+		"forage_taken": [],
+		"inventory": [
+			{
+				"count": 1,
+				"id": "hoe"
+			},
+			{
+				"count": 1,
+				"id": "watering_can"
+			},
+			{
+				"count": 15,
+				"id": "carrot_seeds"
+			},
+			{
+				"count": 1,
+				"id": "sickle"
+			},
+			{
+				"count": 1,
+				"id": "axe"
+			},
+			{
+				"count": 1,
+				"id": "fishing_rod"
+			},
+			{
+				"count": 20,
+				"id": "parsnip_seeds"
+			},
+			{
+				"count": 2,
+				"id": "silver_sardine"
+			},
+			{
+				"count": 24,
+				"id": "wood"
+			},
+			{
+				"count": 24,
+				"id": "stone"
+			},
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null
+		],
+		"money": 9200,
+		"player_name": "Robin",
+		"progress": {
+			"areas": [
+				"farm",
+				"village",
+				"beach"
+			],
+			"crops": [
+				"cabbage",
+				"carrot"
+			],
+			"fish": [
+				"silver_sardine"
+			],
+			"livestock": [
+				"chicken"
+			],
+			"tools": [
+				"hoe",
+				"watering_can",
+				"sickle",
+				"axe",
+				"fishing_rod"
+			]
+		},
+		"quest_expiry_seen": [],
+		"quests": {
+			"SQ_SPR_01": "active",
+			"SQ_SPR_02": "active",
+			"SQ_SPR_03": "active"
+		},
+		"relationships": {},
+		"saucer_debt": 0,
+		"selected_hotbar_slot": 0,
+		"shipping": [],
+		"story_flags": {
+			"first_crop_planted": true,
+			"first_shipment": true,
+			"first_sleep": true,
+			"fisherman_introduction_complete": true,
+			"inventor_deal_accepted": true,
+			"livestock_introduction_complete": true,
+			"main_quest_started": true,
+			"merchant_introduction_complete": true,
+			"village_introduction_complete": true
+		},
+		"trees_cut": {},
+		"trough": {
+			"chicken_feed": 6,
+			"cow_hay": 6,
+			"sheep_grass": 6
+		},
+		"upgrades": []
+	},
+	"time": {
+		"day_of_year": 40,
+		"minutes": 540,
+		"year": 1
+	},
+	"version": 1,
+	"world": {
+		"level": "res://src/world/world.tscn",
+		"x": 360.0,
+		"y": 480.0
+	}
+}

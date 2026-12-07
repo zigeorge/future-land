@@ -8,6 +8,7 @@ const AVATAR_SELECT_SCENE := preload("res://src/ui/avatar_select/avatar_select.t
 const MENU_SCENE := preload("res://src/ui/menus/game_menu.tscn")
 const BACKPACK_SCENE := preload("res://src/ui/inventory/backpack.tscn")
 const SHOP_SCENE := preload("res://src/ui/shop/shop.tscn")
+const DEMO_DIR := "res://data/demo_saves/"
 
 @export_file("*.tscn") var start_level := "res://src/world/world.tscn"
 
@@ -95,11 +96,15 @@ func _show_title() -> void:
 	_menu.add_option(&"leaderboard", "Leaderboard")
 	_menu.add_option(&"feedback", "Send Feedback")
 	_menu.add_option(&"credits", "Credits")
+	if _debug_keys and not demo_profiles().is_empty():
+		_menu.add_option(&"demo", "Demo Profiles")
 	if can_exit():
 		_menu.add_option(&"exit", "Exit Game")
 	match await _choose():
 		&"exit":
 			get_tree().quit()
+		&"demo":
+			_choose_demo()
 		&"continue":
 			_close_menu()
 			_load()
@@ -153,6 +158,37 @@ func _load_online() -> void:
 		_load()
 	else:
 		_show_title()
+
+
+## The demo saves (tools/make_demo_saves.gd), by completion: 25, 50, 80, 95.
+static func demo_profiles() -> Array[String]:
+	var found: Array[String] = []
+	for percent in [25, 50, 80, 95]:
+		var path := DEMO_DIR + "demo_%d.json" % percent
+		if FileAccess.file_exists(path):
+			found.append(path)
+	return found
+
+
+## Title screen, test mode: play one of the demo profiles (never saved).
+func _choose_demo() -> void:
+	_close_menu()
+	_menu = _open_menu("Demo Profiles", false, "Saved games at 25, 50, 80 and 95%. Playing one never saves.")
+	_menu.cancel_id = &"back"
+	var labels := {"25": "25%  Spring", "50": "50%  Summer", "80": "80%  Autumn", "95": "95%  Winter"}
+	for path in demo_profiles():
+		var percent := path.get_file().get_basename().trim_prefix("demo_")
+		_menu.add_option(StringName(path), labels.get(percent, percent + "%"))
+	_menu.add_option(&"back", "Back")
+	var choice := await _choose()
+	if choice == &"back" or choice == &"":
+		_show_title()
+		return
+	_close_menu()
+	SaveManager.demo = true
+	var loaded := SaveManager.load_file(String(choice))
+	AudioManager.play_season(TimeManager.season)
+	EventBus.notification_requested.emit("Demo profile loaded (not saved)" if loaded else "Couldn't load the demo profile")
 
 
 ## Exit from a game in progress: offer to save first.
@@ -358,6 +394,7 @@ func _show_ending(kind: String) -> void:
 # --- New game, save, load ----------------------------------------------------
 
 func _new_game() -> void:
+	SaveManager.demo = false
 	GameState.new_game()
 	TimeManager.reset()
 	AudioManager.play_season(TimeManager.season)

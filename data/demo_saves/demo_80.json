@@ -1,0 +1,614 @@
+{
+	"demo": true,
+	"state": {
+		"animals": [
+			{
+				"age": 7,
+				"hungry": false,
+				"kind": "chicken",
+				"ready": true,
+				"since": 0
+			},
+			{
+				"age": 7,
+				"hungry": false,
+				"kind": "chicken",
+				"ready": true,
+				"since": 0
+			},
+			{
+				"age": 7,
+				"hungry": false,
+				"kind": "chicken",
+				"ready": true,
+				"since": 0
+			},
+			{
+				"age": 7,
+				"hungry": false,
+				"kind": "chicken",
+				"ready": true,
+				"since": 0
+			},
+			{
+				"age": 12,
+				"hungry": false,
+				"kind": "cow",
+				"ready": true,
+				"since": 0
+			},
+			{
+				"age": 12,
+				"hungry": false,
+				"kind": "cow",
+				"ready": true,
+				"since": 0
+			},
+			{
+				"age": 14,
+				"hungry": false,
+				"kind": "sheep",
+				"ready": true,
+				"since": 0
+			},
+			{
+				"age": 14,
+				"hungry": false,
+				"kind": "sheep",
+				"ready": true,
+				"since": 0
+			}
+		],
+		"avatar_accessories": {},
+		"avatar_colors": {},
+		"avatar_id": "avatar_4",
+		"energy": 270,
+		"farm": {
+			"22,35": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"22,36": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"22,37": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"22,38": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"22,39": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"22,40": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"23,35": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"23,36": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"23,37": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"23,38": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"23,39": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"23,40": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"24,35": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"24,36": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"24,37": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"24,38": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"24,39": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"24,40": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"25,35": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"25,36": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"25,37": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"25,38": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"25,39": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"25,40": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"26,35": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"26,36": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"26,37": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"26,38": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"26,39": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"26,40": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"27,35": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"27,36": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"27,37": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"27,38": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"27,39": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"27,40": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"28,35": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"28,36": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"28,37": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"28,38": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"28,39": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"28,40": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"29,35": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"29,36": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"29,37": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"29,38": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"29,39": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"29,40": {
+				"crop_id": "pumpkin",
+				"days_grown": 11,
+				"watered": true
+			},
+			"30,35": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"30,36": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"30,37": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"30,38": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"30,39": {
+				"crop_id": "pumpkin",
+				"days_grown": 10,
+				"watered": true
+			},
+			"30,40": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"31,35": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"31,36": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"31,37": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"31,38": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"31,39": {
+				"crop_id": "",
+				"days_grown": 0,
+				"watered": false
+			},
+			"31,40": {
+				"crop_id": "pumpkin",
+				"days_grown": 12,
+				"watered": true
+			},
+			"_debris": {},
+			"_debris_generated": true
+		},
+		"forage_taken": [],
+		"inventory": [
+			{
+				"count": 1,
+				"id": "hoe"
+			},
+			{
+				"count": 1,
+				"id": "watering_can"
+			},
+			{
+				"count": 15,
+				"id": "carrot_seeds"
+			},
+			{
+				"count": 1,
+				"id": "sickle"
+			},
+			{
+				"count": 1,
+				"id": "axe"
+			},
+			{
+				"count": 1,
+				"id": "fishing_rod"
+			},
+			{
+				"count": 1,
+				"id": "cultivator"
+			},
+			{
+				"count": 1,
+				"id": "lawn_mower"
+			},
+			{
+				"count": 1,
+				"id": "chainsaw"
+			},
+			{
+				"count": 1,
+				"id": "sprinkler"
+			},
+			{
+				"count": 20,
+				"id": "pumpkin_seeds"
+			},
+			{
+				"count": 2,
+				"id": "silver_sardine"
+			},
+			{
+				"count": 2,
+				"id": "coastal_mackerel"
+			},
+			{
+				"count": 2,
+				"id": "sand_perch"
+			},
+			{
+				"count": 24,
+				"id": "wood"
+			},
+			{
+				"count": 24,
+				"id": "stone"
+			},
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null
+		],
+		"money": 83500,
+		"player_name": "Robin",
+		"progress": {
+			"areas": [
+				"farm",
+				"village",
+				"beach",
+				"pier",
+				"campus",
+				"woods"
+			],
+			"crops": [
+				"beet",
+				"bell_pepper",
+				"blueberry",
+				"broccoli",
+				"cabbage",
+				"carrot",
+				"cauliflower",
+				"corn",
+				"cranberry",
+				"cucumber",
+				"eggplant",
+				"grape",
+				"green_pea",
+				"lettuce",
+				"potato",
+				"pumpkin",
+				"radish",
+				"strawberry",
+				"sunflower",
+				"sweet_potato",
+				"tomato",
+				"turnip",
+				"watermelon",
+				"wheat",
+				"brussels_sprout",
+				"garlic"
+			],
+			"discoveries": [
+				"tree_cut"
+			],
+			"fish": [
+				"silver_sardine",
+				"coastal_mackerel",
+				"sand_perch",
+				"prism_snapper",
+				"moonfin_flounder",
+				"crimson_salmon",
+				"neon_lionfish",
+				"solarfin_tuna",
+				"stormglass_eel",
+				"quantum_marlin",
+				"abyss_lanternfish"
+			],
+			"livestock": [
+				"chicken",
+				"egg",
+				"cow",
+				"milk",
+				"sheep",
+				"wool"
+			],
+			"quests": [
+				"SQ_SPR_01",
+				"SQ_SPR_02",
+				"SQ_SPR_03",
+				"SQ_SPR_04",
+				"SQ_SUM_01",
+				"SQ_SUM_02",
+				"SQ_SUM_03",
+				"SQ_SUM_04",
+				"SQ_AUT_01",
+				"SQ_AUT_02",
+				"SQ_AUT_03",
+				"SQ_AUT_04",
+				"SQ_WIN_01",
+				"SQ_WIN_02",
+				"SQ_WIN_03",
+				"SQ_WIN_04"
+			],
+			"tools": [
+				"hoe",
+				"watering_can",
+				"sickle",
+				"axe",
+				"fishing_rod",
+				"cultivator",
+				"lawn_mower",
+				"chainsaw",
+				"sprinkler",
+				"drone_range_2",
+				"drone_range_3",
+				"drone_link"
+			]
+		},
+		"quest_expiry_seen": [],
+		"quests": {
+			"SQ_AUT_01": "completed",
+			"SQ_AUT_02": "completed",
+			"SQ_AUT_03": "completed",
+			"SQ_AUT_04": "completed",
+			"SQ_SPR_01": "completed",
+			"SQ_SPR_02": "completed",
+			"SQ_SPR_03": "completed",
+			"SQ_SPR_04": "completed",
+			"SQ_SUM_01": "completed",
+			"SQ_SUM_02": "completed",
+			"SQ_SUM_03": "completed",
+			"SQ_SUM_04": "completed",
+			"SQ_WIN_01": "completed",
+			"SQ_WIN_02": "completed",
+			"SQ_WIN_03": "completed",
+			"SQ_WIN_04": "completed"
+		},
+		"relationships": {},
+		"saucer_debt": 0,
+		"selected_hotbar_slot": 0,
+		"shipping": [],
+		"story_flags": {
+			"first_crop_planted": true,
+			"first_shipment": true,
+			"first_sleep": true,
+			"fisherman_introduction_complete": true,
+			"inventor_deal_accepted": true,
+			"livestock_introduction_complete": true,
+			"main_quest_started": true,
+			"merchant_introduction_complete": true,
+			"village_introduction_complete": true
+		},
+		"trees_cut": {},
+		"trough": {
+			"chicken_feed": 6,
+			"cow_hay": 6,
+			"sheep_grass": 6
+		},
+		"upgrades": [
+			"drone_range_2",
+			"drone_range_3",
+			"drone_link"
+		]
+	},
+	"time": {
+		"day_of_year": 260,
+		"minutes": 660,
+		"year": 1
+	},
+	"version": 1,
+	"world": {
+		"level": "res://src/world/world.tscn",
+		"x": 360.0,
+		"y": 480.0
+	}
+}
