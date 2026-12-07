@@ -96,7 +96,8 @@ func _show_title() -> void:
 	_menu.add_option(&"leaderboard", "Leaderboard")
 	_menu.add_option(&"feedback", "Send Feedback")
 	_menu.add_option(&"credits", "Credits")
-	if _debug_keys and not demo_profiles().is_empty():
+	# Test mode only, and not while Godot records a video (the demo video).
+	if _debug_keys and not OS.has_feature("movie") and not demo_profiles().is_empty():
 		_menu.add_option(&"demo", "Demo Profiles")
 	if can_exit():
 		_menu.add_option(&"exit", "Exit Game")
