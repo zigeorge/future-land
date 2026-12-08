@@ -54,9 +54,9 @@ func _check() -> void:
 	if not _due():
 		return
 	_running = true
-	# Only near the farmhouse: if the player is elsewhere, it waits until they come back.
+	# Only on the farm: if the player is elsewhere, it waits until they come back.
 	var player := get_tree().get_first_node_in_group("player") as Node2D
-	while player and player.global_position.distance_to(landing) > NEAR:
+	while player and not FarmVisit.player_on_farm(player):
 		await get_tree().create_timer(1.0).timeout
 		if not _due_ignoring_running():
 			_running = false
@@ -75,6 +75,14 @@ func _arrive() -> void:
 		_running = false
 		return
 	player.scripted = true
+	# From far off on the farm, or out of sight of the road: a fade brings the
+	# player to the meeting spot to watch it land.
+	var view := get_viewport().get_visible_rect().grow(-16.0)
+	var canvas := get_viewport().get_canvas_transform()
+	if player.global_position.distance_to(meeting) > NEAR * 0.6 or not view.has_point(canvas * landing):
+		var main := get_tree().current_scene
+		if main and main.has_method("fade_player_to"):
+			await main.fade_player_to(meeting + Vector2(0, -24), Vector2.DOWN)
 	player.face_towards(player.global_position + Vector2.DOWN)
 	_make_saucer()
 	# The saucer flies in and settles on the road.

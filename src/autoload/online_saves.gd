@@ -55,6 +55,8 @@ func is_linked() -> bool:
 
 ## Why online saving can't be used here, or "".
 func unavailable_reason() -> String:
+	if SaveManager.demo:
+		return "Demo profile: not saved online."  # demos always start from the same state
 	if not Leaderboard.is_set_up():
 		return "Online saves aren't set up yet."
 	if not Leaderboard.can_post():

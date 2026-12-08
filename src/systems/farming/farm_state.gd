@@ -151,11 +151,14 @@ func remove_sprinkler(cell: Vector2i) -> bool:
 	return true
 
 
-## Cells a sprinkler waters: range 4 = the 4 neighbours, 8 = all 8 around it.
-static func sprinkler_cells(cell: Vector2i, reach: int) -> Array[Vector2i]:
-	var cells: Array[Vector2i] = [cell + Vector2i.UP, cell + Vector2i.DOWN, cell + Vector2i.LEFT, cell + Vector2i.RIGHT]
-	if reach >= 8:
-		cells.append_array([cell + Vector2i(-1, -1), cell + Vector2i(1, -1), cell + Vector2i(-1, 1), cell + Vector2i(1, 1)])
+## Cells a sprinkler waters: the 3 x 3 square around it (all 8 neighbours).
+## `reach` is kept in saves; older sprinklers (reach 4) water the square too.
+static func sprinkler_cells(cell: Vector2i, _reach: int) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			if x != 0 or y != 0:
+				cells.append(cell + Vector2i(x, y))
 	return cells
 
 

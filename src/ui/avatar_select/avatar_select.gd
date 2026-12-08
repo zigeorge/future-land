@@ -8,6 +8,8 @@ extends Control
 ## the choice on the current row, E or Enter continues.
 
 signal avatar_chosen(avatar_id: StringName)
+## Esc / Q / the X on the looks step: back to the title screen.
+signal cancelled
 
 ## Without a portrait the sprite is shown at exactly 5x so its pixels stay
 ## square. Portraits (assets/art/portraits/, named like the sheet) are shown at
@@ -16,7 +18,7 @@ const SPRITE_SIZE := Vector2(16, 32) * 5
 const PORTRAIT_SIZE := Vector2(88, 88)
 const SMALL_SPRITE_SIZE := Vector2(16, 32) * 2
 const WALK_FRAME_SECONDS := 0.15
-const LOOK_HINT := "A / D: choose  -  W / S: look, colours, accessories  -  E or Enter: continue"
+const LOOK_HINT := "A / D: choose  -  W / S: look, colours, accessories  -  E or Enter: continue  -  Esc: back"
 const NAME_HINT := "Enter to start  -  Esc to choose another look"
 
 var _avatars: Array[AvatarData] = []
@@ -56,6 +58,12 @@ func _ready() -> void:
 	name_edit.text_changed.connect(func(_text: String) -> void: _update_start_button())
 	start_button.pressed.connect(_start)
 	_update_start_button()
+	# The name box keeps the keys it's given, so Esc is caught there too.
+	name_edit.gui_input.connect(func(event: InputEvent) -> void:
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+			_back()
+			name_edit.accept_event())
+	(func() -> void: PopupClose.add_button(self, _back)).call_deferred()
 
 
 func _process(delta: float) -> void:
@@ -69,11 +77,13 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if name_row.visible:
-		if event.is_action_pressed("ui_cancel"):
-			_ask_for_look()
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+			_back()
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("move_right"):
+	if PopupClose.is_close(event):
+		_back()
+	elif event.is_action_pressed("move_right"):
 		_step(1)
 	elif event.is_action_pressed("move_left"):
 		_step(-1)
@@ -242,6 +252,15 @@ func _confirm() -> void:
 	name_row.show()
 	hint.text = NAME_HINT
 	name_edit.grab_focus()
+
+
+## One step back: from the name to the looks, from the looks to the title.
+func _back() -> void:
+	if name_row.visible:
+		_ask_for_look()
+	else:
+		cancelled.emit()
+		queue_free()
 
 
 func _ask_for_look() -> void:

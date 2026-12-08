@@ -403,7 +403,14 @@ func _new_game() -> void:
 	var screen := AVATAR_SELECT_SCENE.instantiate()
 	$UI.add_child(screen)
 	get_tree().paused = true
-	await screen.avatar_chosen
+	var chosen := [false, false]  # [chosen a look, went back]
+	screen.avatar_chosen.connect(func(_id: StringName) -> void: chosen[0] = true)
+	screen.cancelled.connect(func() -> void: chosen[1] = true)
+	while not chosen[0] and not chosen[1]:
+		await get_tree().process_frame
+	if chosen[1]:
+		_show_title()  # back out of the creator: the title again (paused, as it was)
+		return
 	get_tree().paused = false
 	if _debug_keys and OS.has_feature("web"):
 		EventBus.notification_requested.emit("Test mode: F6 = next day, F7 = last day of the year")
@@ -469,6 +476,23 @@ func _load_level(level_path: String, spawn_point: StringName) -> void:
 	world.add_child(_level)
 	_level.place_player(spawn_point)
 	Trees.refresh(_level)
+
+
+## Cutscenes: a quick fade out and back in with the player moved to `point`,
+## facing `facing` (a story visitor calls the player to the farmhouse).
+func fade_player_to(point: Vector2, facing: Vector2) -> void:
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player == null:
+		return
+	_transitioning = true
+	TimeManager.paused = true
+	await _fade_to(1.0)
+	player.teleport(point)
+	player.face_towards(point + facing)
+	await get_tree().create_timer(0.25).timeout
+	await _fade_to(0.0)
+	TimeManager.paused = false
+	_transitioning = false
 
 
 func _fade_to(alpha: float) -> void:

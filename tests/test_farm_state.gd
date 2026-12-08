@@ -67,15 +67,19 @@ func test_sprinkler_waters_neighbours_every_morning() -> void:
 	var farm := FarmState.new()
 	var sprinkler := Vector2i(5, 5)
 	farm.till(CELL)
-	for side in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+	var square: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT,
+		Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]
+	for side in square:
 		farm.till(sprinkler + side)
 		farm.plant(sprinkler + side, &"carrot")
-	assert_true(farm.place_sprinkler(sprinkler, 4))
+	farm.till(sprinkler + Vector2i(2, 0))
+	assert_true(farm.place_sprinkler(sprinkler, 4))  # an old save's reach: the 3 x 3 square all the same
 	assert_false(farm.till(sprinkler), "can't till under a sprinkler")
 	for day in Registry.get_crop(&"carrot").get_total_days():
 		farm.advance_day(SPRING)
-	for side in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-		assert_true(farm.can_harvest(sprinkler + side), "crop next to the sprinkler grew without watering")
+	for side in square:
+		assert_true(farm.can_harvest(sprinkler + side), "crop in the 3 x 3 square grew without watering (%s)" % side)
+	assert_false(farm.get_tile(sprinkler + Vector2i(2, 0)).watered, "two tiles away stays dry")
 	assert_false(farm.get_tile(CELL).watered, "tiles out of range stay dry")
 
 

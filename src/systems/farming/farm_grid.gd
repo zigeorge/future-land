@@ -454,7 +454,7 @@ func _place_sprinkler(item: ItemData, cell: Vector2i) -> bool:
 	if not GameState.farm.place_sprinkler(cell, item.effective_range):
 		return false
 	GameState.inventory.remove_item(item.id, 1)
-	EventBus.notification_requested.emit("Sprinkler placed: waters 4 tiles around it every morning (E: pick up)")
+	EventBus.notification_requested.emit("Sprinkler placed: waters the 8 tiles around it every morning (E: pick up)")
 	return true
 
 
