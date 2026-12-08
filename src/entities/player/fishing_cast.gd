@@ -2,8 +2,12 @@ class_name FishingCast
 extends Node2D
 ## One fishing attempt, drawn around the player: the rod (the tool's icon)
 ## swings, the bobber flies out on a line and floats; when a fish bites the
-## bobber is pulled under and "!" appears, and the player has REACT_SECONDS
-## to press the tool button (C / left click) or E to reel it in.
+## bobber is pulled under with a splash and a "!" pops up over the player's
+## head, and the player has REACT_SECONDS to press the tool button (C / left
+## click) or E to reel it in. The "!" is drawn as shapes, not text (no font
+## rendering involved), on its own layer that follows the camera: over
+## everything in the world, and bright yellow at dusk, at night and in rain
+## (the daylight tint darkened the old one to olive; GitHub #35).
 ## Emits `finished` with the caught fish, or null.
 
 signal finished(fish: ItemData)
@@ -15,7 +19,11 @@ const ICON_TIP := Vector2(0.97, 0.18)
 const HAND := Vector2(6, -20)
 const CAST_SECONDS := 0.45
 const WAIT_RANGE := Vector2(1.5, 4.0)
-const REACT_SECONDS := 0.9
+const REACT_SECONDS := 1.1
+## Where the "!" floats, above the player's head (and any hat).
+const ALERT_AT := Vector2(0, -50)
+const ALERT_FILL := Color(1, 0.85, 0.2)
+const ALERT_EDGE := Color(0.15, 0.05, 0)
 const LINE_COLOR := Color(0.95, 0.95, 0.95, 0.85)
 
 enum Phase { CASTING, WAITING, BITE, REELING, DONE }
@@ -28,7 +36,8 @@ var _target := Vector2.ZERO        # where the bobber lands
 var _bob_time := 0.0
 var _splash := 0.0                 # 0..1 ripple / splash animation
 var _rod: Sprite2D
-var _alert: Label
+var _alert: Node2D
+var _alert_layer: CanvasLayer
 
 
 ## rod: the fishing tool; target: world point in the water; fish: what will
@@ -50,15 +59,17 @@ func setup(rod: ItemData, facing: Vector2, target_world: Vector2, fish: ItemData
 	_rod.position = _hand()
 	_rod.z_index = -1 if facing == Vector2.UP else 1
 	add_child(_rod)
-	_alert = Label.new()
-	_alert.text = "!"
-	_alert.add_theme_font_size_override("font_size", 16)
-	_alert.add_theme_color_override("font_color", Color(1, 0.85, 0.2))
-	_alert.add_theme_color_override("font_outline_color", Color(0.15, 0.05, 0))
-	_alert.add_theme_constant_override("outline_size", 5)
-	_alert.position = Vector2(-4, -50)
+	_alert = Node2D.new()
+	_alert.name = "Bite"
+	_alert.position = ALERT_AT
 	_alert.visible = false
-	add_child(_alert)
+	_alert.draw.connect(_draw_alert)
+	# Below the HUD (layer 6), above the world and outside its daylight tint.
+	_alert_layer = CanvasLayer.new()
+	_alert_layer.layer = 1
+	_alert_layer.follow_viewport_enabled = true
+	add_child(_alert_layer)
+	_alert_layer.add_child(_alert)
 	z_index = 1
 	_run()
 
@@ -105,8 +116,12 @@ func _run() -> void:
 		return
 	# Bite!
 	_phase = Phase.BITE
+	_alert.position = global_position + ALERT_AT
 	_alert.visible = true
+	_alert.scale = Vector2.ONE * 0.3
+	create_tween().tween_property(_alert, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_splash = 1.0
+	AudioManager.play_effect(&"splash", 0.2)
 	await get_tree().create_timer(REACT_SECONDS).timeout
 	if _phase == Phase.BITE:
 		EventBus.notification_requested.emit("It got away! Press C faster when you see \"!\"")
@@ -153,8 +168,19 @@ func _reel(fish: ItemData) -> void:
 	queue_free()
 
 
+## The "!": a bar and a dot, yellow with a dark edge.
+func _draw_alert() -> void:
+	for pass_ in 2:
+		var grow := 1.5 if pass_ == 0 else 0.0
+		var color := ALERT_EDGE if pass_ == 0 else ALERT_FILL
+		_alert.draw_rect(Rect2(-2.0 - grow, -14.0 - grow, 4.0 + grow * 2.0, 10.0 + grow * 2.0), color)
+		_alert.draw_circle(Vector2(0, 0), 2.2 + grow, color)
+
+
 func _process(delta: float) -> void:
 	_bob_time += delta
+	if _alert and _alert.visible:
+		_alert.position = global_position + ALERT_AT + Vector2(0, sin(_bob_time * 12.0) * 1.0)
 	_splash = maxf(_splash - delta * 1.5, 0.0)
 	if _phase == Phase.WAITING:
 		_bobber = _target + Vector2(0, sin(_bob_time * 3.0) * 0.8)
