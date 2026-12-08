@@ -94,6 +94,14 @@ func _button(text: String, action: Callable, parent: Control) -> Button:
 	return button
 
 
+## Esc closes it even while the farm name or PIN box has the focus (the box
+## would take the first Esc; Tom's QA report on #32). Q still types a "q".
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		_close()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if PopupClose.is_close(event):
 		get_viewport().set_input_as_handled()

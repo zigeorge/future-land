@@ -61,7 +61,8 @@ func _due() -> bool:
 
 
 func _check() -> void:
-	if _running or npc == null:
+	# Its signals outlive it when the world is reloaded (Tom's QA report).
+	if _running or npc == null or not is_inside_tree():
 		return
 	if npc.should_be_present():
 		# Out of sight (and out of the way) until the visit starts.
